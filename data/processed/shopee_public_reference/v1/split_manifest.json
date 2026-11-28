@@ -1,0 +1,29 @@
+{
+  "input_file": "shopee_reviews_dataset.jsonl",
+  "input_sha256": "9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270",
+  "source": "shopee_vn",
+  "seed": 42,
+  "test_size": 0.2,
+  "input_rows": 9599,
+  "clean_rows": 9599,
+  "rating_missing_or_invalid_retained": 0,
+  "duplicate_key": "NFC + casefold + collapsed whitespace; exact only",
+  "splits": {
+    "train": {
+      "rows": 7679,
+      "labels": {
+        "positive": 2907,
+        "negative": 4772
+      },
+      "sha256": "3336b5a8e603788f9017d874e39bbc48c99ddbec7101eb194d8efc03db64cc61"
+    },
+    "test": {
+      "rows": 1920,
+      "labels": {
+        "positive": 727,
+        "negative": 1193
+      },
+      "sha256": "399eadf2879aacfec7965c753c7516797cc5361cefe31602d3c8942c0b8da779"
+    }
+  }
+}
