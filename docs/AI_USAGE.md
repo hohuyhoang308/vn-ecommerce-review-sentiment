@@ -1,0 +1,10 @@
+# Sử dụng công cụ AI
+
+Đề bài cho phép trợ lý AI để giải thích lỗi, tra cứu API và gợi ý cách tiếp cận. Nhóm không nộp phần mã hoặc phân tích do AI sinh toàn bộ. Dưới đây ghi hỗ trợ đã dùng cho giai đoạn chuẩn bị, không thay bảng đóng góp thực tế của từng thành viên.
+
+| Ngày | Công cụ và phạm vi hỗ trợ | Kiểm chứng đã chạy / việc nhóm cần tự làm |
+|---|---|---|
+| 28/11/2026 | Codex đối chiếu đề gốc, hỗ trợ soạn [bản nháp đăng ký](02_DANG_KY_VA_KHOI_DONG.md) và kiểm tệp nguồn Shopee v1. | Đã kiểm ZIP, số nhãn và SHA-256 của tệp gốc. Hoàng cần tự đối chiếu yêu cầu và duyệt nội dung trước khi gửi; Tuấn Anh tái kiểm nguồn và tự rà nhãn. |
+| 28/11/2026 | Codex hỗ trợ dựng khung kiểm tra hai CSV chia tập, CV/train/evaluate và bộ kiểm thử. | Đã chạy 15 kiểm thử tự động bằng dữ liệu giả lập, không có điểm Shopee. Tuấn Anh và Khoa cần đọc, chạy lại, chỉnh mã theo quyết định đã chốt và tự làm phần phân tích/diễn giải trên dữ liệu thật. |
+
+Chưa ghi nhận người trong nhóm đã kiểm chéo các mục trên. Khi có người kiểm, bổ sung tên, lệnh kiểm, commit và phần do thành viên tự thực hiện; không copy thông tin nhận diện hay nguyên văn review vào tài liệu này.

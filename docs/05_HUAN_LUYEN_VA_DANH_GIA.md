@@ -19,6 +19,21 @@
 4. **Chốt trước khi xem test:** ưu tiên macro-F1 CV cao nhất trong các pipeline thực sự dùng văn bản, gồm B1, M1, M2. Nếu chênh dưới 0,005 (quy ước đề xuất viết trước), ưu tiên cấu hình đơn giản hơn và ghi lý do; B0 chỉ để đối chứng. Ghi `selection.json` gồm seed, tập, cấu hình, quy tắc, lý do trước khi đo test.
 5. **Đánh giá test:** fit lại các pipeline với cấu hình đã chốt trên toàn train (hoặc dùng kết quả `refit`); đánh giá B0/B1/M1/M2 trên test khóa trong cùng lượt. Việc model khác tốt hơn tình cờ trên test không phải lý do đổi model demo. Lưu bài học và đề xuất kiểm tra lại bằng tập giữ riêng mới nếu nghiên cứu tiếp.
 
+### Chạy khung Python sau khi chốt phạm vi và split
+
+Từ thư mục gốc, trong môi trường Python đã tạo theo [02](02_DANG_KY_VA_KHOI_DONG.md), cài dependencies và kiểm tra như sau:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip check
+python scripts/validate_dataset.py
+python -m src.train --dataset shopee-kaggle-v1
+```
+
+`src.train` chỉ đọc train. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
+
+Khung hiện được kiểm tra bằng dữ liệu giả lập (`python -m unittest discover -s tests -v`); đó không phải kết quả mô hình trên Shopee.
+
 ## 2. Độ đo phải hiểu để trả lời khi bảo vệ
 
 - **Accuracy:** số đúng chia cho tổng; hữu ích phụ, dễ bị lớp chiếm đa số chi phối. Shopee gốc có khoảng 62,1% nhãn `negative`, nên đoán toàn lớp âm có thể có accuracy quanh tỷ lệ đó dù không bắt được lớp dương. Tỷ lệ test thực tế tính sau làm sạch và chia tập.

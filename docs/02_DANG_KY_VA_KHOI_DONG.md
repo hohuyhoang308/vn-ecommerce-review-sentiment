@@ -34,7 +34,7 @@ Hoàng bổ sung MSSV trực tiếp trong kênh đăng ký nếu được yêu c
 
 **Trước xác nhận:** Hoàng duyệt tin nhắn và gửi theo tuần giảng viên quy định; nhóm có thể kiểm tra nguồn hoặc thử môi trường bằng dữ liệu tự tạo. **Sau xác nhận:** Hoàng ghi lại phạm vi, hạn, đầu ra và phân công theo [08](08_PHAN_CONG_VA_TIEN_DO.md), rồi mới khóa split, chạy EDA/thí nghiệm chính thức và lấy số cho [báo cáo](07_BAO_CAO_SLIDE_VA_BAO_VE.md). Không ghi đăng ký thành công thay cho phản hồi thực tế.
 
-**Khai báo hỗ trợ AI ở mốc này:** Codex hỗ trợ đối chiếu PDF, kiểm tra số tổng hợp trong ZIP và soạn bản nháp đề cương. Hoàng cần rà lại đề gốc, tự đối chiếu số liệu nguồn và duyệt nội dung trước khi gửi; chưa ghi nhận đã có người kiểm chéo.
+Xem [khai báo hỗ trợ AI](AI_USAGE.md) và phần Hoàng cần tự kiểm trước khi gửi.
 
 ## Tạo repo và môi trường
 

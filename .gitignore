@@ -17,6 +17,9 @@ kaggle.json
 /data/raw/
 /data/processed/
 
+# Local experiment outputs (models, metrics and row-level predictions)
+/artifacts/
+
 # OS files
 .DS_Store
 Thumbs.db
