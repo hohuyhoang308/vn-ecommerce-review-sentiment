@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: huấn luyện →](05_HUAN_LUYEN_VA_DANH_GIA.md)
 
-**Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `notebooks/01_eda.ipynb`, `artifacts/eda/` và mã tiền xử lý dùng chung.
+**Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `src/eda.py`, `artifacts/eda/` và mã tiền xử lý dùng chung.
 
 ## 1. Vẽ từng hình và ghi nhận xét ngay
 
@@ -14,9 +14,11 @@
 | 04 — Số sao và nhãn | Bảng chéo `rating × label`; vẽ heatmap hoặc cột chồng theo % **trong từng mức sao**, kèm số lượng. | Tỷ lệ tích cực trong 1 sao/tiêu cực trong 5 sao; số sao và nhãn không đồng nhất. Không suy ra nhãn nào đúng chỉ từ sự không khớp. |
 | 05 — Cụm từ theo lớp | Đếm **số review chứa** cụm, chia cho số review lớp đó; lấy top n cụm 2 tiếng khác biệt, áp ngưỡng tối thiểu số review để tránh nhiễu. Lưu cả hai tỷ lệ từng cụm. | Chỉ ra 1–2 cụm nổi bật mỗi lớp, có số liệu; giải thích tương quan với nhãn, không khẳng định nguyên nhân. |
 
-Thêm bảng chất lượng dữ liệu (giá trị thiếu/sai, trùng, loại theo bước), có thể làm thêm biểu đồ nếu hữu ích. Mỗi hình phải có tiêu đề tiếng Việt, nhãn trục/đơn vị, chú giải nếu có nhiều nhóm và ghi rõ tập dữ liệu. Lưu PNG và CSV số liệu tương ứng, ví dụ `03_rating.png` và `03_rating.csv`. Đưa nhận xét vào notebook và báo cáo, không để ảnh tự nói.
+Thêm bảng chất lượng dữ liệu (giá trị thiếu/sai, trùng, loại theo bước), có thể làm thêm biểu đồ nếu hữu ích. Mỗi hình phải có tiêu đề tiếng Việt, nhãn trục/đơn vị, chú giải nếu có nhiều nhóm và ghi rõ tập dữ liệu. Lưu PNG và CSV số liệu tương ứng, ví dụ `03_rating.png` và `03_rating.csv`. Dùng `summary.md` làm số liệu đối chiếu, sau đó tự viết nhận xét cho báo cáo, không để ảnh tự nói.
 
 **Mẫu câu để điền sau khi chạy:** “Trong [N] review train, lớp [tên] chiếm [x]%. Khoảng cách [y] điểm phần trăm giữa hai lớp cho thấy accuracy riêng lẻ có thể che khuất lỗi của lớp ít mẫu.” Không điền số gốc 9.599 thay cho số train sau làm sạch.
+
+Chạy `python -m src.eda` sau khi chuẩn bị train. Module chỉ đọc `data/processed/train.csv`, tạo 5 ảnh, 5 CSV và `summary.md` trong `artifacts/eda/`. Cụm hai tiếng cần tối thiểu 5 review; không công bố cụm có thông tin nhận diện dù vượt ngưỡng.
 
 ## 2. Tiền xử lý tiếng Việt: làm gọn và đo tác động
 
