@@ -13,6 +13,11 @@ class EdaTest(unittest.TestCase):
         self.assertEqual(rows["không tốt"]["negative_count"], 5)
         self.assertEqual(rows["không tốt"]["positive_minus_negative_pp"], -100)
 
+    def test_does_not_join_words_across_numeric_tokens(self):
+        texts = {"negative": ["pin 5 sao"] * 5, "positive": ["giao nhanh"] * 5}
+        rows = phrase_stats(texts, {key: 5 for key in texts})
+        self.assertEqual([row["phrase"] for row in rows], ["giao nhanh"])
+
     def test_writes_five_figures_and_data_without_test(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

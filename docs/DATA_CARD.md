@@ -1,0 +1,9 @@
+# Thẻ dữ liệu — Shopee Việt Nam v1
+
+- **Nguồn:** [Shopee Vietnamese Product Reviews Sentiment](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment), Duong Nguyen (`dduongdev`), v1 công bố 24/03/2026; tệp đã đọc ngày 28/11/2026. Kaggle ghi Apache 2.0. Repo chỉ trỏ nguồn, không xác nhận quyền chia sẻ lại từng review và không chứa bản ghi thô.
+- **Một dòng:** một đánh giá sản phẩm. Tệp dùng là `shopee_reviews_dataset.jsonl`, không nối `aug_unaccented_reviews.jsonl` để tránh biến thể của cùng nguồn.
+- **Schema gốc:** `id`, `review`, `label` là chuỗi; `rating` là số nguyên 1–5. Tệp gốc có 9.599 dòng, 0 giá trị thiếu/rỗng ở bốn cột và 0 trùng chính xác theo ID hoặc khóa text được kiểm. Xem [SHA-256 và bảng xác minh](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc).
+- **Nhãn tham chiếu:** 5.965 `negative` (62,14%) và 3.634 `positive` (37,86%) do nguồn cung cấp. Chưa xác nhận nhãn do người hay công cụ gán; chưa đọc kiểm độc lập mẫu nhãn. Cùng mức 3 sao có cả hai nhãn. `rating` dùng mô tả, không đưa vào đầu vào mô hình và không dùng để sửa nhãn.
+- **Cách chuẩn bị:** loại dòng sai ID/text/nhãn, loại cả nhóm trùng xung đột, giữ lần xuất hiện hợp lệ đầu tiên khi trùng cùng nhãn; giữ review có sao thiếu/sai với giá trị sao rỗng. Khóa train/test phân tầng 80/20, seed 42; kiểm cả trùng ID và văn bản NFC/casefold/gộp khoảng trắng. Đây là quy tắc đã có mã, không phải tuyên bố đã khóa Shopee.
+- **Bằng chứng sau khi chạy thật:** `data/processed/cleaning_log.csv` cho số trước/sau từng bước; `split_manifest.json` cho hash, số mẫu và số từng lớp của hai tập. Ghi phiên bản nguồn và tóm tắt rà mẫu, không chép thông tin nhận diện của người viết review.
+- **Giới hạn:** chỉ một sàn và hai nhãn chung; không đại diện cho mọi ngành hàng hay các sàn khác. Chưa xác minh thời gian thu thập, tính đại diện và câu gần trùng. Phủ định, mỉa mai và đánh giá lẫn nhiều ý cần kiểm bằng tay; không kết luận điểm sao nào là nhãn đúng.

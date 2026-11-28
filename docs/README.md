@@ -5,7 +5,7 @@
 **Học phần:** Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)  
 **Nhóm:** Hồ Huy Hoàng · Trần Tuấn Anh · Nguyễn Hoàng Anh Khoa · Trần Trung Nguyên
 
-Bộ tài liệu này là kế hoạch làm đồ án từ đầu: có phạm vi, cách lấy dữ liệu, thí nghiệm, demo, phân công, báo cáo và checklist nộp. Các ô chưa đánh dấu là việc cần thực hiện.
+Xem [README của repo](../README.md#cài-và-chạy-thử-không-cần-tải-dữ-liệu) để chạy thử luồng đã có mà không cần dữ liệu thật. Bên dưới là hướng dẫn phạm vi, thí nghiệm, demo, phân công và checklist nộp. Xem [Data Card](DATA_CARD.md) cho thông tin đã kiểm chứng về tệp Shopee v1.
 
 ## Bắt đầu ở đây
 

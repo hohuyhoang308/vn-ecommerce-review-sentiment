@@ -16,7 +16,7 @@ from .modeling import LABELS, normalize_text, read_split, write_csv
 NAMES = {"negative": "Tiêu cực", "positive": "Tích cực"}
 COLORS = {"negative": "#AC4728", "positive": "#176A60"}
 RATINGS = ("1", "2", "3", "4", "5", "Thiếu/sai")
-WORD = re.compile(r"\b[^\W\d_]{2,}\b")
+WORD = re.compile(r"\b\w+\b")
 MIN_PHRASE_REVIEWS = 5
 
 
