@@ -73,7 +73,7 @@ Mỗi bước ghi `bước`, `điều kiện`, `số dòng trước`, `số bị
 - Kiểm không giao nhau cả theo `review_id` và khóa văn bản đã chuẩn hóa; cả hai nhãn phải có mặt ở mỗi tập. Nếu giữ nhiều biến thể cùng nguồn gốc, chia theo nhóm cả ở test và CV, kiểm tỷ lệ lớp và số nhóm. Nếu sau này có `product_id` đáng tin và mục tiêu là sản phẩm chưa thấy, có thể làm thí nghiệm chia theo sản phẩm riêng.
 - Dùng train để vẽ EDA, fit từ điển TF-IDF và chọn mô hình. Giữ test ngoài quá trình phát triển; chạy phép đánh giá sau khi chốt lựa chọn. Nếu xem biểu đồ phân bố nhãn của split để kiểm tra chia tầng, chỉ dùng nó xác nhận kỹ thuật.
 
-Khi đã tạo hai tệp chia tập, chạy `python scripts/validate_dataset.py` từ thư mục gốc. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
+Sau khi chốt phạm vi và có tệp gốc, chạy `python -m src.prepare_data` từ thư mục gốc. Module tạo `train.csv`, `test.csv`, `cleaning_log.csv` và `split_manifest.json` trong `data/processed/`; không ghi đè kết quả đã có. Điểm sao không hợp lệ giữ trống và được đếm trong manifest; log loại dòng không chứa nội dung review. Sau đó chạy `python scripts/validate_dataset.py`. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
 
 ## 5. Nếu muốn làm nhiều sàn hoặc giảng viên yêu cầu 3 nhãn
 

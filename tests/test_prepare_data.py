@@ -1,0 +1,58 @@
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.validate_dataset import find_overlap, read_split
+from src.prepare_data import prepare
+
+
+class PrepareDataTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.source = self.root / "reviews.jsonl"
+
+    def write_source(self, rows):
+        self.source.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+
+    def test_cleans_stratifies_and_reproduces_bytes(self):
+        rows = [{"id": str(i), "review": f"Bình luận {i}", "rating": 3,
+                 "label": "negative" if i < 15 else "positive"} for i in range(25)]
+        rows[0]["rating"] = 9
+        rows.extend([
+            {**rows[0], "id": "duplicate", "review": "  BÌNH  LUẬN 0 "},
+            {**rows[1], "label": "positive"},
+            {**rows[2], "id": "conflict", "review": "BÌNH LUẬN 2", "label": "positive"},
+            {**rows[3], "id": "blank", "review": " "},
+            {**rows[3], "id": "invalid", "label": "neutral"},
+        ])
+        self.write_source(rows)
+        output = self.root / "one"
+        manifest = prepare(self.source, output)
+        self.assertEqual(manifest, prepare(self.source, self.root / "two"))
+        self.assertEqual(manifest["input_rows"], 30)
+        self.assertEqual(manifest["clean_rows"], 23)
+        self.assertEqual(manifest["rating_missing_or_invalid_retained"], 1)
+        train = read_split(output / "train.csv", min_per_label=5)
+        test = read_split(output / "test.csv", min_per_label=1)
+        self.assertFalse(train.issues or test.issues or find_overlap(train, test))
+        with (output / "cleaning_log.csv").open(encoding="utf-8", newline="") as stream:
+            log = {row["step"]: int(row["removed"]) for row in csv.DictReader(stream)}
+        self.assertEqual(log, {"invalid_id": 0, "invalid_text": 1, "invalid_label": 1,
+                               "label_conflict": 4, "duplicate": 1})
+        with self.assertRaisesRegex(ValueError, "split cũ"):
+            prepare(self.source, output)
+
+    def test_bad_jsonl_reports_only_line_number_and_writes_nothing(self):
+        output = self.root / "out"
+        self.source.write_text("not JSON: do not display this content\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "hợp lệ ở dòng 1$"):
+            prepare(self.source, output)
+        self.assertFalse(output.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
