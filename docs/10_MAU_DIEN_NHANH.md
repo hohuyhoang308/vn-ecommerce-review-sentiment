@@ -15,7 +15,7 @@ Khi tổng hợp để nộp, ghi mỗi người đã viết/sửa, đã kiểm 
 ## Biên bản chạy lại bản nộp
 
 - Ngày, người chạy, máy/hệ điều hành, phiên bản Python: `[...]`
-- Commit, phiên bản dữ liệu và mã lượt chạy: `[...]`
+- Commit, phiên bản dữ liệu, hash manifest, số mẫu theo nguồn và mã lượt chạy: `[...]`
 - Cài mới và `pip check`; chuẩn bị, QA và split: `[lệnh/kết quả]`
 - CV, mô hình chọn trước test, macro-F1 và chỉ số đối chiếu: `[...]`
 - Demo nhập câu/CSV và file tải xuống: `[ca/kết quả]`

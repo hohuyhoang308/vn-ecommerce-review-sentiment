@@ -2,26 +2,22 @@
 
 Đề tài 10 · Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)
 
-Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực** hoặc **tiêu cực**. Nhóm chọn trực tiếp thu thập qua kênh được phép và tự gán nhãn từ nội dung; điểm sao không dùng để gán nhãn hoặc làm đầu vào mô hình.
+Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực** hoặc **tiêu cực**. Mô hình chỉ dùng nội dung review, không dùng điểm sao hay nguồn làm đặc trưng.
 
-## Trạng thái
-
-**Đã kiểm thử phần kỹ thuật và chạy được demo tham chiếu. Chưa đủ để nộp đồ án.**
+## Trạng thái dữ liệu
 
 | Hạng mục | Hiện trạng |
 |---|---|
-| Mã và kiểm thử | Đã có luồng gán nhãn, làm sạch/chia tập, 5 biểu đồ EDA, CV/đánh giá test và Streamlit cho một review hoặc CSV. `pip check`, 35/35 kiểm thử và kiểm toàn luồng bằng dữ liệu giả lập đã qua. |
-| Demo tham chiếu | Đã chạy với bộ Shopee công khai, độc lập với nghiên cứu tự thu. [Cách mở và tái tạo demo](#demo-tạm-với-bộ-shopee-công-khai). |
-| Dữ liệu nghiên cứu | **Chưa có: 0 review tự thu.** Đã được thông báo có quyền, nhưng repo chưa có thông tin kênh cụ thể hay tệp xuất được duyệt. Một lần thử trang sản phẩm không trả văn bản review; xem [ghi nhận thử truy cập](docs/03_DU_LIEU_VA_GAN_NHAN.md#1-kênh-thu-thập-trực-tiếp-và-quyền-sử-dụng). |
-| Kết quả và bộ nộp | Chưa có nhãn, biểu đồ hay điểm mô hình trên dữ liệu nhóm tự thu. [Báo cáo Word](reports/Bao_cao_nhap.docx) và [slide](reports/Slide_bao_ve_nhap.pptx) là bản nháp. Xác nhận đề tài/nguồn và lịch nộp của giảng viên chưa được ghi nhận. |
+| Bộ dữ liệu chính v1 | `data/raw/shopee_training.jsonl`: **9.599 review công khai, 0 review nhóm tự thu**. Nguồn: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) của Duong Nguyen (`dduongdev`), dùng nhãn bên công bố. |
+| Thí nghiệm v1 | 7.679 train / 1.920 test; 5 biểu đồ EDA trên train. Đã đánh giá bốn mô hình trên split v1. Kết quả này chỉ nói về bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
+| Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
+| Bộ nộp | [Báo cáo Word](reports/Bao_cao_nhap.docx) và [slide](reports/Slide_bao_ve_nhap.pptx) là bản nháp. Chưa ghi nhận xác nhận phương án dữ liệu/lịch nộp của giảng viên. |
 
-**Việc tiếp theo:** nhận file xuất CSV/JSONL hoặc chốt kênh được duyệt có trả nội dung review. Chốt cách lấy mẫu trong phạm vi được cấp; không cần gom toàn sàn và không suy rộng quá phạm vi mẫu. Không thay dữ liệu tự thu bằng bộ tham chiếu mà chưa chốt lại với giảng viên.
+[Checklist nộp bài](docs/09_CHECKLIST_NOP_BAI.md) · [Data Card](docs/DATA_CARD.md) · [Quy trình thu thập và gán nhãn](docs/03_DU_LIEU_VA_GAN_NHAN.md)
 
-**[Checklist: đã có và còn thiếu](docs/09_CHECKLIST_NOP_BAI.md)** · [Mục lục hướng dẫn](docs/README.md) · [Data Card](docs/DATA_CARD.md)
+## Cài và kiểm thử
 
-## Chạy kiểm tra không cần dữ liệu thật
-
-Cần Python 3.11 trở lên; đã kiểm trên Windows với Python 3.14. Chạy từ thư mục gốc bằng PowerShell:
+Cần Python 3.11 trở lên; đã kiểm trên Windows với Python 3.14. Từ thư mục gốc, dùng PowerShell:
 
 ```powershell
 py -m venv .venv
@@ -32,68 +28,45 @@ $python = '.\.venv\Scripts\python.exe'
 & $python scripts/smoke_test.py
 ```
 
-macOS/Linux: dùng `python3 -m venv .venv` và thay `& $python` bằng `.venv/bin/python`. Smoke test dùng thư mục tạm, không tạo mô hình để app dùng sau khi lệnh kết thúc. Nếu mở app khi chưa có model, app vẫn hiển thị giao diện và [CSV tự viết](data/samples/reviews_sample.csv), nhưng không dự đoán.
+macOS/Linux: dùng `python3 -m venv .venv` và `.venv/bin/python`. Smoke test không dùng hay thay đổi bộ dữ liệu chính.
 
-## Demo tạm với bộ Shopee công khai
+## Mở app và tái tạo bộ chính v1
 
-Có thể chạy thử bằng [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen (`dduongdev`) công bố trên Kaggle và ghi giấy phép Apache 2.0. Bộ này có 9.599 review; **chỉ dùng demo**, không thay dữ liệu tự thu hoặc dùng làm kết quả chính thức. Dùng nhãn của bên công bố, không tính là nhãn nhóm tự gán. Không commit review, split hay mô hình đã lưu.
+Nếu đã có mô hình trong `artifacts/`, chỉ cần chạy lệnh Streamlit ở cuối rồi mở địa chỉ **Local URL** trong terminal (mặc định [http://127.0.0.1:8501](http://127.0.0.1:8501)). Nếu cổng 8501 đang chạy một demo cũ, thêm `--server.port 8502` hoặc chọn cổng trống. Dùng terminal mới không đặt `SENTIMENT_ARTIFACTS` để app nạp mô hình chính. Tab **Đánh giá mô hình** cho biết nguồn và số review trên tập train.
 
-### Mở khi đã có mô hình trên máy
+Trên bản clone mới, tải ZIP từ trang Kaggle ở trên, chỉ giải nén `shopee_reviews_dataset.jsonl` vào `data/raw/shopee_public_reference/v1/`; không dùng file tăng cường. Lệnh đầu kiểm SHA-256 rồi tạo corpus chính, không ghi đè tệp đã có. Dừng nếu lệnh nào báo lỗi. Sau `src.train`, soát `artifacts/selection.json` trước khi chạy `src.evaluate`.
 
 ```powershell
-$python = '.\.venv\Scripts\python.exe'
-$env:SENTIMENT_ARTIFACTS = (Resolve-Path 'artifacts/shopee_public_reference/v1').Path
+& $python -m src.build_dataset --public
+& $python -m src.prepare_data
+& $python scripts/validate_dataset.py
+& $python -m src.eda
+& $python -m src.train --manifest data/processed/split_manifest.json --dataset shopee-vn-main-v1
+& $python -m src.evaluate
 & $python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Mở [http://127.0.0.1:8501](http://127.0.0.1:8501). Nếu demo đã chạy, chỉ cần mở trang, không khởi động thêm. App hiện cảnh báo khi nạp mô hình tham chiếu.
+## Bổ sung review tự thu vào cùng bộ dữ liệu
 
-### Tái tạo từ bản clone mới
-
-Cài môi trường như mục trên. Tải ZIP từ trang nguồn, chỉ giải nén `shopee_reviews_dataset.jsonl` vào `data/raw/shopee_public_reference/v1/`; không dùng tệp tăng cường. Đối chiếu [SHA-256 của bản v1](docs/03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc-tham-chiếu) trước khi chạy:
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-$raw = 'data/raw/shopee_public_reference/v1/shopee_reviews_dataset.jsonl'
-$split = 'data/processed/shopee_public_reference/v1'
-$model = 'artifacts/shopee_public_reference/v1'
-& $python -m src.prepare_data --input $raw --output-dir $split
-& $python scripts/validate_dataset.py --train "$split/train.csv" --test "$split/test.csv"
-& $python -m src.eda --train "$split/train.csv" --output-dir "$model/eda"
-& $python -m src.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-kaggle-dduongdev-v1-reference-only
-& $python -m src.evaluate --train "$split/train.csv" --test "$split/test.csv" --output-dir $model
-```
-
-Dừng khi một lệnh báo lỗi; không ghi đè split đã có. Sau khi tạo xong, chạy các lệnh ở **Mở khi đã có mô hình trên máy**. Dùng terminal mới cho luồng chính thức để không kéo theo biến `SENTIMENT_ARTIFACTS` của bản demo.
-
-## Chạy chính thức khi có dữ liệu được phép
-
-1. Rà thông tin riêng tư rồi đặt JSONL tại `data/raw/shopee_authorized_unlabeled.jsonl`. Mỗi dòng cần `id` nội bộ, `review` và `rating` (1–5 hoặc `null`). Nếu nhận CSV, xem [quy trình dữ liệu](docs/03_DU_LIEU_VA_GAN_NHAN.md) để truyền `--input` cho cả hai lệnh gán nhãn.
-2. Chạy `& $python -m src.label_reviews export`; hai người điền hai phiếu độc lập. Chạy `& $python -m src.label_reviews combine`; nếu có phiếu phân xử, người thứ ba điền rồi chạy `combine` lần nữa. Kiểm số nhãn, mức đồng thuận và số mẫu loại trước khi khóa dữ liệu.
-3. Chuẩn bị split, QA, EDA trên train và chọn mô hình bằng CV:
+1. Chuẩn bị lô đã rà riêng tư. Chạy `src.label_reviews export` và `combine` theo [hướng dẫn](docs/03_DU_LIEU_VA_GAN_NHAN.md#2-lấy-mẫu-và-gán-nhãn-khi-có-quyền). Lưu `shopee_authorized_labeled.jsonl` và `annotation_summary.json` cạnh nhau; mỗi lô giữ trong thư mục riêng.
+2. Khi đã kiểm nhãn, chạy lệnh dưới đây. Lệnh đối chiếu hash và số nhãn của lô, từ chối ID đã nhập, rồi bổ sung vào **chính** `data/raw/shopee_training.jsonl`. Không cần sửa các dòng Kaggle bằng tay.
 
    ```powershell
-   & $python -m src.prepare_data
-   & $python scripts/validate_dataset.py
-   & $python -m src.eda
-   & $python -m src.train --dataset shopee-vn-authorized-v1 --manifest data/processed/split_manifest.json
+   & $python -m src.build_dataset --collected 'data/raw/batch-01/shopee_authorized_labeled.jsonl' --append
    ```
 
-4. Soát `artifacts/cv_results.csv` và `artifacts/selection.json`, sau đó mới đánh giá test đã khóa. Không chọn lại mô hình theo điểm test.
+3. Tạo split và artifacts mới để giữ nguyên v1. Đổi `v2` thành phiên bản tiếp theo ở mỗi lần chạy. Sau khi `src.train` xong, soát `selection.json` rồi mới chạy `src.evaluate`.
 
    ```powershell
-   & $python -m src.evaluate
-   & $python -m streamlit run app.py
+   $split = 'data/processed/v2'
+   $model = 'artifacts/v2'
+   & $python -m src.prepare_data --output-dir $split
+   & $python scripts/validate_dataset.py --train "$split/train.csv" --test "$split/test.csv"
+   & $python -m src.eda --train "$split/train.csv" --output-dir "$model/eda"
+   & $python -m src.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-main-v2
+   & $python -m src.evaluate --train "$split/train.csv" --test "$split/test.csv" --output-dir $model
+   $env:SENTIMENT_ARTIFACTS = (Resolve-Path $model).Path
+   & $python -m streamlit run app.py --server.address 127.0.0.1
    ```
 
-   Mở `http://localhost:8501`. App nạp mô hình đã lưu; không huấn luyện lại khi dự đoán.
-
-| Đầu ra local | Dùng để |
-|---|---|
-| `data/raw/annotation_summary.json` | Đối chiếu đồng thuận, số mẫu loại và hash gán nhãn. |
-| `data/processed/cleaning_log.csv`, `split_manifest.json` | Đối chiếu số liệu làm sạch, phân bố lớp và hash hai tập. |
-| `artifacts/eda/` | 5 ảnh và CSV trên train để nhóm viết nhận xét. |
-| `artifacts/cv_results.csv`, `selection.json`, `test_metrics.csv`, `confusion_matrix.png` | So sánh baseline/mô hình, kiểm quyết định trước test và báo kết quả. |
-| `artifacts/test_predictions.csv`, `error_analysis.md` | Đọc lỗi thật. `error_analysis.md` liệt kê lỗi để nhóm đọc và bổ sung diễn giải. |
-
-Repo public không lưu review gốc, phiếu nhãn, dữ liệu chia tập, dự đoán từng dòng hoặc bí mật truy cập. Chỉ đưa dẫn chứng đã rà quyền chia sẻ và thông tin nhận diện vào bộ nộp.
+`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Không đưa dữ liệu gốc, phiếu nhãn, dữ liệu chia tập, mô hình hoặc dự đoán từng dòng lên repo public.

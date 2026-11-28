@@ -4,7 +4,7 @@
 
 **Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `src/eda.py`, `artifacts/eda/` và mã tiền xử lý dùng chung.
 
-**Trạng thái:** đã có module và đã xuất đủ 5 hình trên dữ liệu giả lập và trên bộ demo tham chiếu. Chưa có hình hoặc nhận xét từ mẫu Shopee tự thu.
+**Trạng thái:** đã có module và đã xuất đủ 5 hình trên bộ Shopee Kaggle. Chỉ dùng EDA khớp split của bản được chốt; nhóm cần đối chiếu số và tự viết nhận xét.
 
 ## 1. Vẽ từng hình và ghi nhận xét ngay
 
@@ -18,7 +18,7 @@
 
 Thêm bảng chất lượng dữ liệu (giá trị thiếu/sai, trùng, loại theo bước), có thể làm thêm biểu đồ nếu hữu ích. Mỗi hình phải có tiêu đề tiếng Việt, nhãn trục/đơn vị, chú giải nếu có nhiều nhóm và ghi rõ tập dữ liệu. Lưu PNG và CSV số liệu tương ứng, ví dụ `03_rating.png` và `03_rating.csv`. Dùng `summary.md` làm số liệu đối chiếu, sau đó tự viết nhận xét cho báo cáo, không để ảnh tự nói.
 
-**Mẫu câu để điền sau khi chạy:** “Trong [N] review train, lớp [tên] chiếm [x]%. Khoảng cách [y] điểm phần trăm giữa hai lớp cho thấy accuracy riêng lẻ có thể che khuất lỗi của lớp ít mẫu.” Không dùng số của bộ tham chiếu hoặc tệp nguồn thay cho số train sau làm sạch.
+**Mẫu câu để điền sau khi chạy:** “Trong [N] review train, lớp [tên] chiếm [x]%. Khoảng cách [y] điểm phần trăm giữa hai lớp cho thấy accuracy riêng lẻ có thể che khuất lỗi của lớp ít mẫu.” Không dùng tổng 9.599 dòng của tệp nguồn thay cho số train sau làm sạch.
 
 Chạy `python -m src.eda` sau khi chuẩn bị train. Module chỉ đọc `data/processed/train.csv`, tạo 5 ảnh, 5 CSV và `summary.md` trong `artifacts/eda/`. Cụm hai tiếng cần tối thiểu 5 review; không công bố cụm có thông tin nhận diện dù vượt ngưỡng.
 

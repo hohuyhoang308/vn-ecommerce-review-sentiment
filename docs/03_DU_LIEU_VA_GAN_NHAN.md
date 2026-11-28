@@ -2,9 +2,17 @@
 
 [← Về mục lục](README.md) · [Tiếp: EDA →](04_EDA_VA_TIEN_XU_LY.md)
 
-**Phạm vi:** đánh giá tiếng Việt trên Shopee Việt Nam, không giới hạn trước ngành hàng; tập nghiên cứu là mẫu trong phạm vi kênh được cấp, không phải toàn sàn. **Trạng thái:** đã được thông báo có quyền, chưa nhận chi tiết kênh/quyền sử dụng và chưa thu trực tiếp bản ghi nào. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
+**Phạm vi:** đánh giá tiếng Việt trên Shopee Việt Nam, không giới hạn trước ngành hàng, nhưng corpus không đại diện mặc nhiên cho toàn sàn. **Hiện có:** 9.599 review Kaggle có nhãn và 0 review tự thu. Dùng một corpus chính, giữ nguồn mỗi dòng và chỉ bổ sung mẫu tự thu đã gán nhãn khi có kênh được phép. Xem [Data Card](DATA_CARD.md).
 
-## 1. Kênh thu thập trực tiếp và quyền sử dụng
+## 1. Bộ chính v1 và kênh bổ sung
+
+### Kết quả kiểm tra tệp gốc Kaggle
+
+Bộ chính v1 dùng [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen (`dduongdev`) công bố trên Kaggle. Tệp `shopee_reviews_dataset.jsonl` có **9.599** dòng, gồm **5.965** `negative` và **3.634** `positive`; giữ nhãn do nguồn cung cấp, không gọi là nhóm tự gán. SHA-256 của JSONL gốc: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`.
+
+Theo [README](../README.md#mở-app-và-tái-tạo-bộ-chính-v1), giải nén tệp gốc, không lấy bản tăng cường. Chạy `python -m src.build_dataset --public` để kiểm hash và khởi tạo `data/raw/shopee_training.jsonl`. Thao tác này không ghi đè corpus có sẵn. Mỗi dòng được đánh nguồn `kaggle_dduongdev_v1` và tiền tố ID `kaggle:`. Chỉ dẫn nguồn/công bố tổng hợp; không mặc định được tái phát hành review trên Git.
+
+### Kênh bổ sung review tự thu
 
 - [Điều khoản Dịch vụ Shopee, mục 3.1](https://help.shopee.vn/portal/4/article/77243) yêu cầu đồng ý trước bằng văn bản để thu thập hoặc sao chép nội dung, tự động hay thủ công. `robots.txt`, sitemap hoặc trang mở được không thay thế sự đồng ý này. Chỉ chạy thu thập theo kênh và giới hạn đã được cấp; không dùng API nội bộ hoặc vượt chặn.
 - Hỏi Shopee về **kênh được phép** (tệp xuất hoặc tích hợp chính thức) và phạm vi shop/sản phẩm/thời gian được cấp. Nếu dùng [Shopee Open Platform](https://open.shopee.com/), phải xác nhận tính sẵn có tại Việt Nam, quyền lấy đánh giá và điều kiện dùng cho nghiên cứu; việc một shop đồng ý không thay cho quyền cần có từ Shopee. Không cam kết có endpoint hay quyền truy cập nếu chưa xác nhận.
@@ -23,13 +31,11 @@
 
 Nếu kênh được phép xuất CSV, có thể chuẩn hóa thành CSV UTF-8/BOM có cột `id,review,rating` (bỏ trống sao nếu thiếu), rồi truyền `--input data/raw/shopee_authorized_unlabeled.csv` **trước** `export` và `combine`. Các lệnh chỉ xử lý tệp cục bộ, không lấy dữ liệu trên mạng.
 
-### Kết quả kiểm tra tệp gốc tham chiếu
-
-**Không phải dữ liệu nhóm tự thu và không trộn vào nghiên cứu này:** [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen công bố trên Kaggle. Trước khi đổi kế hoạch, nhóm đã đọc tệp `shopee_reviews_dataset.jsonl`: 9.599 dòng gồm 5.965 `negative` và 3.634 `positive`. SHA-256 JSONL: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Bộ này được chạy trong [demo tham chiếu riêng](../README.md#demo-tạm-với-bộ-shopee-công-khai), giữ nhãn của bên công bố. Số mẫu, nhãn và điểm test tham chiếu không được dùng cho nghiên cứu tự thu.
+5. Khi đã kiểm lô, lưu tệp nhãn và `annotation_summary.json` cạnh nhau; chạy `python -m src.build_dataset --collected data/raw/batch-01/shopee_authorized_labeled.jsonl --append`. Lệnh đối chiếu hash và số nhãn, từ chối ID đã nhập và thêm dòng vào **cùng corpus chính**, với `source=shopee_vn_collected` và tiền tố `collected:`. Giữ ID nội bộ ổn định qua các lô. Sau mỗi lần bổ sung, dùng thư mục split/artifacts mới theo [README](../README.md#bổ-sung-review-tự-thu-vào-cùng-bộ-dữ-liệu); không thay số hoặc hiện vật của v1.
 
 ## 3. Chuẩn hóa và làm sạch theo thứ tự
 
-Schema đầu ra: `review_id` (đổi tên từ `id`, giữ string), `text` (từ `review`), `label`, `source` (`shopee_vn`), `rating` (chỉ dùng EDA; có thể rỗng). **X chỉ gồm `text`**, y = `label`. Không để ID, tên sàn, rating hoặc đường dẫn lọt vào X. Không đổi Shopee 3 sao thành `neutral`; bộ này chỉ có nhãn dương/âm.
+Schema đầu ra: `review_id` (đổi tên từ `id`, giữ string), `text` (từ `review`), `label`, `source` (`kaggle_dduongdev_v1` hoặc `shopee_vn_collected`), `rating` (chỉ dùng EDA; có thể rỗng). **X chỉ gồm `text`**, y = `label`. Không để ID, tên sàn, rating hoặc đường dẫn lọt vào X. Không đổi Shopee 3 sao thành `neutral`; bộ này chỉ có nhãn dương/âm.
 
 | Kiểm tra | Cách xử lý và ghi lại |
 |---|---|
@@ -43,10 +49,10 @@ Mỗi bước ghi `bước`, `điều kiện`, `số dòng trước`, `số bị
 
 ## 4. Chia tập và khóa test
 
-- Mặc định **80% train / 20% test**, stratify theo nhãn, `random_state=42`, sau khi lọc trùng. Khoa dùng **5-fold StratifiedKFold trên train** để tuning; không cần thêm validation ngoài CV. Lưu các ID, số lượng theo lớp, seed, hash/phiên bản dữ liệu và quy tắc lọc trong manifest.
+- Mặc định **80% train / 20% test**, stratify theo nhãn, `random_state=42`, sau khi lọc trùng. Khoa dùng **5-fold StratifiedKFold trên train** để tuning; không cần thêm validation ngoài CV. CSV giữ ID từng tập; manifest lưu seed, quy tắc lọc, hash tệp và số dòng theo nhãn/nguồn. Chia phân tầng theo nhãn, không cam kết cùng tỷ lệ nguồn nếu lô mới quá nhỏ.
 - Kiểm không giao nhau cả theo `review_id` và khóa văn bản đã chuẩn hóa; cả hai nhãn phải có mặt ở mỗi tập. Nếu giữ nhiều biến thể cùng nguồn gốc, chia theo nhóm cả ở test và CV, kiểm tỷ lệ lớp và số nhóm. Nếu sau này có `product_id` đáng tin và mục tiêu là sản phẩm chưa thấy, có thể làm thí nghiệm chia theo sản phẩm riêng.
 - Dùng train để vẽ EDA, fit từ điển TF-IDF và chọn mô hình. Giữ test ngoài quá trình phát triển; chạy phép đánh giá sau khi chốt lựa chọn. Nếu xem biểu đồ phân bố nhãn của split để kiểm tra chia tầng, chỉ dùng nó xác nhận kỹ thuật.
 
-Sau khi chốt phạm vi và có tệp gốc, chạy `python -m src.prepare_data` từ thư mục gốc. Module tạo `train.csv`, `test.csv`, `cleaning_log.csv` và `split_manifest.json` trong `data/processed/`; không ghi đè kết quả đã có. Điểm sao không hợp lệ giữ trống và được đếm trong manifest; log loại dòng không chứa nội dung review. Sau đó chạy `python scripts/validate_dataset.py`. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
+Sau khi khởi tạo corpus chính, chạy `python -m src.prepare_data` từ thư mục gốc. Module tạo `train.csv`, `test.csv`, `cleaning_log.csv` và `split_manifest.json` trong `data/processed/`; không ghi đè kết quả đã có. Điểm sao không hợp lệ giữ trống và được đếm trong manifest; log loại dòng không chứa nội dung review. Sau đó chạy `python scripts/validate_dataset.py`. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
 
 **Đủ để bàn giao:** quyền và nguồn được ghi rõ, nhãn có định nghĩa, `X` chỉ có text, nhật ký có số dòng, train/test đã khóa và không giao nhau.

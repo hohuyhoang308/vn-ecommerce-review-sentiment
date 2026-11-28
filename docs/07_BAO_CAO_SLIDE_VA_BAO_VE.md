@@ -9,7 +9,7 @@
 - [Báo cáo DOCX](../reports/Bao_cao_nhap.docx) đã có phần giới thiệu, tình trạng nguồn, phương pháp, bảng trống cho kết quả và mục đối chiếu năm hình. Mở bằng Word để điền số từ cùng một lần chạy và viết nhận xét của nhóm.
 - [Slide PPTX](../reports/Slide_bao_ve_nhap.pptx) có 10 slide: bài toán, nguồn, EDA, phương pháp, đánh giá, đọc lỗi, demo, kết luận và nguồn tham khảo. Chèn số/hình sau khi có kết quả thật.
 
-Hai tệp đều ghi **bản nháp**, chưa dùng để nộp. Không lấy điểm của smoke test hoặc demo tham chiếu để điền kết quả tự thu; không điền đóng góp hay xác nhận của người chưa thực hiện. Thêm MSSV vào bản gửi riêng nếu giảng viên yêu cầu.
+Hai tệp đều là **bản nháp**, chưa đủ để nộp. Dùng artifacts của bộ chính đã đối chiếu; ghi v1 có 9.599 review Kaggle, nhãn do bên công bố cấp và 0 tự thu. Không dùng điểm smoke hoặc suy rộng điểm v1 sang mẫu tự thu. Chỉ ghi đóng góp đã thực hiện; thêm MSSV vào bản gửi riêng nếu cần.
 
 ## 1. Dàn ý bám cấu trúc mục 7 trong PDF
 

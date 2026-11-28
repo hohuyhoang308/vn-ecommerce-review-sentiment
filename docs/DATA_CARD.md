@@ -1,15 +1,14 @@
 # Thẻ dữ liệu — Shopee Việt Nam
 
-**Trạng thái:** đã được thông báo có quyền, chưa nhận chi tiết về kênh; **0 bản ghi tự thu**. Lần thử một trang sản phẩm công khai không trả văn bản đánh giá. Chưa có tập train/test hoặc kết quả huấn luyện trên nguồn nghiên cứu.
+**Bộ dữ liệu chính:** `data/raw/shopee_training.jsonl`. Phiên bản v1 có **9.599 review công khai từ Kaggle và 0 review tự thu**. Khi có dữ liệu tự thu đã gán nhãn, bổ sung vào cùng corpus và tạo phiên bản đánh giá mới.
 
-| Mục | Đã chốt hoặc cần ghi khi có dữ liệu |
-|---|---|
-| Phạm vi | Đối tượng là đánh giá tiếng Việt trên Shopee Việt Nam; phân tích trên mẫu trong phạm vi được cấp, chưa biết mức bao phủ thực tế. Một bản ghi là một đánh giá. Ghi shop/sản phẩm, thời kỳ và cách chọn mẫu khi có nguồn. |
-| Nguồn và quyền | Ưu tiên kênh xuất dữ liệu hoặc tích hợp chính thức được phép; lưu đồng ý bằng văn bản, phạm vi xử lý và giới hạn công bố theo [quy trình thu thập](03_DU_LIEU_VA_GAN_NHAN.md). Chưa có chi tiết kênh hoặc giới hạn được cấp. |
-| Schema | `id` nội bộ, `review` đã rà thông tin riêng tư, `rating` 1–5 hoặc `null`, `label` do nhóm gán. Mô hình chỉ dùng văn bản. |
-| Gán nhãn | Hai lớp `negative`/`positive`; ghi hướng dẫn, số bản ghi đọc độc lập, mức đồng thuận, hệ số Cohen kappa, bất đồng và số mẫu `neutral`/`unclear` không đưa vào mô hình; tổng hợp trong `annotation_summary.json`. Không dùng sao để gán nhãn. |
-| Quy mô và chia tập | Chưa có số thật. Ghi hash, tỷ lệ thiếu, số dòng trước/sau lọc và phân bố nhãn. Kế hoạch: kiểm trùng theo ID/text; split phân tầng 80/20, seed 42; ghi `cleaning_log.csv` và `split_manifest.json`. |
-| Bảo vệ dữ liệu | Không đưa văn bản thô, định danh người dùng hoặc tệp xuất lên Git. Chỉ công bố nội dung đã được cho phép và ẩn thông tin nhận diện. |
-| Giới hạn | Mẫu được cấp có thể lệch theo shop, ngành hàng hoặc thời điểm; không suy rộng ra toàn bộ Shopee nếu chưa có bằng chứng. |
+| Nguồn trong tệp (`source`) | Dòng ở v1 | Xuất xứ và nhãn |
+|---|---:|---|
+| `kaggle_dduongdev_v1` | 9.599 | [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment), Duong Nguyen (`dduongdev`). Nhà công bố ghi Apache 2.0 và cung cấp nhãn có sẵn: 5.965 `negative`, 3.634 `positive`. Không tính là nhóm tự thu hoặc tự gán nhãn. |
+| `shopee_vn_collected` | 0 | Chưa có tệp tự thu. Chỉ bổ sung khi có nguồn được phép và lô đã rà riêng tư, gán nhãn độc lập, phân xử nếu cần. |
 
-Bộ Shopee v1 trên Kaggle chỉ dùng cho [demo tham chiếu](../README.md#demo-tạm-với-bộ-shopee-công-khai) chạy riêng; [xem kiểm tra nguồn và SHA-256](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc-tham-chiếu). Không tính review/nhãn tham chiếu vào bảng trên và không dùng điểm demo làm kết quả nghiên cứu tự thu.
+- **Schema:** `id` (có tiền tố theo nguồn), `review`, `rating` (1–5 hoặc `null`), `label` (`negative` hoặc `positive`), `source`. Mô hình chỉ dùng `review`; không dùng `rating`, `source` hoặc `id` để dự đoán.
+- **Kiểm đầu vào:** v1 dùng tệp gốc, không dùng file tăng cường; [xem SHA-256 nguồn](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc-kaggle). Khi ghép lô tự thu, giữ `annotation_summary.json` gốc và dùng [quy trình bổ sung](../README.md#bổ-sung-review-tự-thu-vào-cùng-bộ-dữ-liệu) để đối chiếu hash và các nhãn.
+- **Chia tập v1:** 7.679 train / 1.920 test, phân tầng theo nhãn, seed 42. Kiểm trùng theo ID và văn bản chuẩn hóa. `split_manifest.json` ghi số sau lọc và phân bố nguồn/nhãn ở từng tập; tạo phiên bản tách biệt khi thành phần thay đổi.
+- **Giới hạn:** v1 chưa có dữ liệu nhóm tự thu và không đại diện cho toàn bộ Shopee Việt Nam. Nguồn công khai và các lô tự thu có thể khác nhau về cách lấy mẫu hoặc gán nhãn; không suy rộng điểm v1 sang dữ liệu tự thu.
+- **Riêng tư:** giữ văn bản, ID và tệp chia tập trong các thư mục local đã ignore. Không đưa dữ liệu thô, phiếu gán nhãn hoặc dự đoán từng dòng lên Git.

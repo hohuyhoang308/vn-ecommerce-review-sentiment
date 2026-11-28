@@ -27,12 +27,12 @@ Từ thư mục gốc, trong môi trường Python đã tạo theo [02](02_DANG_
 python -m pip install -r requirements.txt
 python -m pip check
 python scripts/validate_dataset.py
-python -m src.train --dataset shopee-vn-authorized-v1 --manifest data/processed/split_manifest.json
+python -m src.train --dataset shopee-vn-main-v1 --manifest data/processed/split_manifest.json
 ```
 
 `src.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
 
-Luồng đã qua kiểm thử giả lập và có một lần chạy riêng với [bộ Shopee công khai cho demo](../README.md#demo-tạm-với-bộ-shopee-công-khai). Bảng bên dưới chỉ điền khi chạy trên dữ liệu nhóm tự thu.
+Luồng v1 chạy trên [bộ chính Kaggle](../README.md#mở-app-và-tái-tạo-bộ-chính-v1). Khi điền bảng, đối chiếu `selection.json`, `test_metrics.csv` và hash manifest của đúng lượt chạy; không dùng điểm smoke hoặc suy rằng điểm v1 là điểm trên review tự thu.
 
 ## 2. Độ đo phải hiểu để trả lời khi bảo vệ
 

@@ -10,7 +10,7 @@ Hai bảng dưới đây là bản đồ nội dung, không xác nhận báo cá
 
 | Câu hỏi trong hướng dẫn (trang 5) | Nhóm trả lời bằng gì? | Đầu mối |
 |---|---|---|
-| Dữ liệu bình luận/đánh giá lấy từ đâu; nhãn cảm xúc có sẵn hay nhóm tự gán? | Data card: nguồn Shopee Việt Nam, tên tệp gốc, số dòng, định nghĩa hai nhãn, quy trình nhóm tự gán và kết quả đọc độc lập. | Tuấn Anh |
+| Dữ liệu bình luận/đánh giá lấy từ đâu; nhãn cảm xúc có sẵn hay nhóm tự gán? | Data card: nguồn Shopee Việt Nam, tên tệp gốc, số dòng, định nghĩa hai nhãn, nhãn do Kaggle cung cấp cho v1; chỉ ghi quy trình tự gán và đồng thuận khi có lô tự thu. | Tuấn Anh |
 | Văn bản được biểu diễn bằng gì? Baseline TF-IDF + Logistic Regression cho kết quả ra sao? | Giải thích TF-IDF, lưu kết quả riêng của pipeline Logistic Regression trên CV và test. Đo thêm Dummy để thấy mức tối thiểu, rồi đối chiếu LinearSVC và ComplementNB. | Khoa |
 | Nếu dùng tiếng Việt, tách từ và xử lý dấu có gì khác? | Ví dụ “không hài lòng”, “chất lượng”, “khong tot”; giải thích giữ dấu, khoảng trắng giữa các tiếng, word 1–2 gram và/hoặc char n-gram. Ghi rõ có dùng bộ tách từ tiếng Việt hay chưa. | Tuấn Anh + Khoa |
 | Những mẫu nào mô hình hay nhầm (câu mỉa mai, câu phủ định)? | Confusion matrix và bảng lỗi thật đã ẩn thông tin riêng tư, có dự đoán và giải thích dự kiến. Nếu tập test không có mỉa mai rõ ràng, dùng ví dụ thử riêng và ghi là ngoài tập test. | Khoa + Nguyên |
@@ -53,7 +53,7 @@ Dùng hai bảng trên làm danh sách 13 mục khi duyệt báo cáo. Mỗi câ
 
 ## 4. Các lựa chọn do nhóm đề xuất
 
-- **Phạm vi:** Shopee Việt Nam, hai nhãn `negative`/`positive`. Không mở rộng sang nền tảng khác; dữ liệu nhóm tự thu khi được cấp quyền. PDF ở phần Đề tài 10 không ấn định nền tảng, số nhãn, số trang hay bắt buộc mạng nơ-ron.
+- **Phạm vi:** Shopee Việt Nam, hai nhãn `negative`/`positive`. Không mở rộng sang nền tảng khác; bộ Kaggle v1 làm nguồn hiện tại; dữ liệu nhóm tự thu được phép có thể bổ sung ở phiên bản sau. PDF ở phần Đề tài 10 không ấn định nền tảng, số nhãn, số trang hay bắt buộc mạng nơ-ron.
 - **Cách đo:** macro-F1, split 80/20, seed 42, 5-fold trên train. Đây là phương án kỹ thuật có thể thay trước khi bắt đầu thí nghiệm nếu có lý do rõ.
 - **Triển khai:** chạy Streamlit local, nhập một câu và CSV. Không cần tài khoản, cơ sở dữ liệu hay thuê hosting để bảo vệ.
 - **Ưu tiên khi thiếu thời gian:** làm đúng dữ liệu, Logistic Regression, hai mô hình so sánh và phân tích lỗi; cắt tính năng mở rộng. Chốt deadline, mẫu và đầu ra nộp với giảng viên.
