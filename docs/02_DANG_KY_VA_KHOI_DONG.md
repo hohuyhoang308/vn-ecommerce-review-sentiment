@@ -8,7 +8,7 @@
 
 **Tiêu đề:** Đăng ký Đề tài 10 — Phân tích cảm xúc bình luận, đánh giá sản phẩm (04224)
 
-> Kính chào Thầy/Cô, em là Hồ Huy Hoàng. Nhóm em gồm Hồ Huy Hoàng, Trần Tuấn Anh, Nguyễn Hoàng Anh Khoa và Trần Trung Nguyên. Nhóm xin đăng ký Đề tài 10 — Phân tích cảm xúc bình luận, đánh giá sản phẩm.
+> Kính chào Thầy/Cô, em là Hồ Huy Hoàng, lớp CT07PM. Nhóm em gồm Hồ Huy Hoàng, Trần Tuấn Anh, Nguyễn Hoàng Anh Khoa và Trần Trung Nguyên. Nhóm xin đăng ký Đề tài 10 — Phân tích cảm xúc bình luận, đánh giá sản phẩm.
 >
 > Nhóm đề xuất phân loại cảm xúc chung của một review tiếng Việt trên Shopee thành tích cực hoặc tiêu cực, chỉ dựa trên nội dung review. Nguồn dự kiến là [Shopee Vietnamese Product Reviews Sentiment – Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment). Nhóm đã kiểm tra khả năng đọc tệp gốc: 9.599 review, gồm 5.965 nhãn tiêu cực và 3.634 nhãn tích cực do bộ dữ liệu cung cấp. Nhóm không lấy điểm sao làm đầu vào hay dùng điểm sao để gán lại nhãn.
 >
@@ -19,7 +19,7 @@
 >
 > Nhóm xin Thầy/Cô xác nhận còn suất đăng ký Đề tài 10 không và phạm vi một sàn, hai nhãn có sẵn, một nhãn chung cho mỗi review có phù hợp không. Nếu học phần yêu cầu nhãn trung tính, tự gán nhãn, nhiều sàn hoặc phân tích theo khía cạnh, nhóm xin biết trước để điều chỉnh. Nhờ Thầy/Cô cho nhóm xin mốc nộp, mẫu báo cáo hoặc BM06 (nếu có), yêu cầu demo và hình thức nộp. Em cảm ơn Thầy/Cô.
 
-Hoàng bổ sung lớp/MSSV trực tiếp trong kênh đăng ký nếu được yêu cầu; không đưa MSSV, ảnh trao đổi hay thông tin liên hệ riêng vào repo công khai. Số liệu trong tin nhắn là [kiểm tra tệp gốc](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc), không phải số sau làm sạch.
+Hoàng bổ sung MSSV trực tiếp trong kênh đăng ký nếu được yêu cầu; không đưa MSSV, ảnh trao đổi hay thông tin liên hệ riêng vào repo công khai. Số liệu trong tin nhắn là [kiểm tra tệp gốc](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc), không phải số sau làm sạch.
 
 ## Phạm vi đề xuất và cách kiểm chứng
 
