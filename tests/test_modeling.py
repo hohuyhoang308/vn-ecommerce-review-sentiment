@@ -127,6 +127,8 @@ class ModelingTest(unittest.TestCase):
         self.assertEqual(selection["models"]["B1"]["params"]["tfidf__ngram_range"], [1, 1])
         self.assertNotEqual(selection["selected_model_id"], "B0")
         self.assertEqual(selection["split_lock"]["test_sha256"], test_hash)
+        self.assertIsNone(selection["models"]["B0"]["tfidf_features"])
+        self.assertTrue(all(selection["models"][key]["tfidf_features"] > 0 for key in ("B1", "M1", "M2")))
 
         write_split(self.test, [("T1", "Sản phẩm bị hỏng", "negative"), locked_rows[1]])
         with self.assertRaisesRegex(ValueError, "Test file does not match the split manifest"):
@@ -141,6 +143,7 @@ class ModelingTest(unittest.TestCase):
         evaluation = json.loads((self.output / "evaluation.json").read_text(encoding="utf-8"))
         self.assertEqual(evaluation["split_manifest_sha256"], selection["split_lock"]["manifest_sha256"])
         model = joblib.load(self.output / metadata["pipeline"])
+        self.assertEqual(metadata["tfidf_features"], len(model.named_steps["tfidf"].vocabulary_))
         self.assertIn(model.predict(["Hàng đẹp"])[0], LABELS)
         metrics = read_rows(self.output / metadata["evaluation"]["metrics"])
         self.assertEqual(len(metrics), 4)

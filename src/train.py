@@ -126,6 +126,9 @@ def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs
         fitted[model_id] = search.best_estimator_
 
     selected, reason = choose_model(best)
+    best["B0"]["tfidf_features"] = None  # Dummy does not use text features.
+    for model_id, pipeline in fitted.items():
+        best[model_id]["tfidf_features"] = len(pipeline.named_steps["tfidf"].vocabulary_)
     versions = {package: version(package) for package in ("scikit-learn", "numpy", "scipy", "joblib")}
     versions["python"] = platform.python_version()
     selection = {
@@ -163,6 +166,7 @@ def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs
         "seed": SEED,
         "versions": versions,
         "params": best[selected]["params"],
+        "tfidf_features": best[selected]["tfidf_features"],
         "pipeline": FILENAME,
         "selection": "selection.json",
         "cv_results": "cv_results.csv",
