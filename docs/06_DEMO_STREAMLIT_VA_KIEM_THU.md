@@ -2,9 +2,9 @@
 
 [← Về mục lục](README.md) · [Tiếp: báo cáo và bảo vệ →](07_BAO_CAO_SLIDE_VA_BAO_VE.md)
 
-**Chủ trì:** Trần Trung Nguyên. **Đầu vào:** hợp đồng `text` → nhãn, pipeline `.joblib` và metadata của Khoa. **Đã có:** `app.py`, `src/predict.py`, CSV tự viết và kiểm thử bằng dữ liệu giả lập. **Còn thiếu:** nghiệm thu, ghi bằng chứng và chụp ảnh với mô hình trên mẫu tự thu.
+**Chủ trì:** Trần Trung Nguyên. **Đầu vào:** hợp đồng `text` → nhãn, pipeline `.joblib` và metadata của Khoa. **Đã có:** `app.py`, `src/predict.py`, CSV tự viết, kiểm thử giả lập và [demo tham chiếu đã chạy](../README.md#demo-tạm-với-bộ-shopee-công-khai). Demo hiển thị cảnh báo khi dùng mô hình tham chiếu. **Còn thiếu:** nghiệm thu, ghi bằng chứng và chụp ảnh với mô hình trên mẫu tự thu.
 
-Chạy `python -m streamlit run app.py` từ thư mục gốc. Mô hình và kết quả test được đọc từ `artifacts/`; chỉ nạp tệp do nhóm tạo. Nếu chưa có pipeline, app vẫn mở, cho tải CSV mẫu và báo chưa thể dự đoán.
+Chạy `python -m streamlit run app.py` từ thư mục gốc. Mặc định đọc mô hình/kết quả từ `artifacts/`; `SENTIMENT_ARTIFACTS` chọn thư mục riêng cho bản tham chiếu. Chỉ nạp tệp do nhóm tạo. Nếu chưa có pipeline, app vẫn mở, cho tải CSV mẫu và báo chưa thể dự đoán.
 
 ## 1. Các chức năng cần nghiệm thu
 

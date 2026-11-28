@@ -4,7 +4,7 @@
 
 **Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `src/eda.py`, `artifacts/eda/` và mã tiền xử lý dùng chung.
 
-**Trạng thái:** đã có module và đã thử trên dữ liệu giả lập. Chưa có hình hoặc nhận xét từ mẫu Shopee tự thu.
+**Trạng thái:** đã có module và đã xuất đủ 5 hình trên dữ liệu giả lập và trên bộ demo tham chiếu. Chưa có hình hoặc nhận xét từ mẫu Shopee tự thu.
 
 ## 1. Vẽ từng hình và ghi nhận xét ngay
 

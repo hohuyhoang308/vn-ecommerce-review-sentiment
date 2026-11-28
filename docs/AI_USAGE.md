@@ -9,6 +9,6 @@
 | 28/11/2026 | Codex hỗ trợ triển khai chức năng chuẩn bị dữ liệu, EDA, demo và kiểm thử tích hợp; soạn khung báo cáo/slide để nhóm điền bằng chứng. | Đã chạy kiểm thử tự động trên dữ liệu giả lập; chưa có kết quả Shopee. Các thành viên cần tự đọc/chỉnh mã, xác nhận mẫu nhãn, chạy lại và tự viết diễn giải trước khi nộp. |
 | 28/11/2026 | Codex đối chiếu Điều khoản Dịch vụ Shopee, đồng bộ phạm vi chỉ Shopee Việt Nam và chuẩn bị mẫu xin quyền thu thập. | Đã đọc mục 3.1; chưa gửi yêu cầu và chưa thu trực tiếp. Cần xác nhận và lưu phạm vi quyền/kênh lấy dữ liệu trước khi lấy dữ liệu thật. |
 
-Codex cũng hỗ trợ chuẩn bị luồng hai phiếu nhãn, phân xử, khóa nguồn và dọn README/docs. Đã chạy lại 34 kiểm thử và một lần kiểm toàn luồng bằng dữ liệu giả lập; phần diễn giải kết quả thật và ba vai trò gán/phân xử nhãn vẫn do nhóm thực hiện.
+Codex hỗ trợ luồng hai phiếu nhãn, phân xử, khóa nguồn, dọn README/docs và lắp demo tham chiếu có cảnh báo phân biệt nguồn. Đã chạy 35 kiểm thử, kiểm toàn luồng giả lập và kiểm app trên mô hình tham chiếu. Việc thu, gán/phân xử nhãn và diễn giải kết quả nghiên cứu tự thu vẫn chưa thực hiện.
 
 Chưa ghi nhận người trong nhóm đã kiểm chéo các mục trên. Khi có người kiểm, bổ sung tên, lệnh kiểm, commit và phần do thành viên tự thực hiện; không copy thông tin nhận diện hay nguyên văn review vào tài liệu này.

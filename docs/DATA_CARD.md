@@ -12,4 +12,4 @@
 | Bảo vệ dữ liệu | Không đưa văn bản thô, định danh người dùng hoặc tệp xuất lên Git. Chỉ công bố nội dung đã được cho phép và ẩn thông tin nhận diện. |
 | Giới hạn | Mẫu được cấp có thể lệch theo shop, ngành hàng hoặc thời điểm; không suy rộng ra toàn bộ Shopee nếu chưa có bằng chứng. |
 
-Bộ Shopee v1 trên Kaggle đã được đọc để đối chiếu trước đó; [xem số kiểm tham chiếu](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc-tham-chiếu). Bộ này không phải dữ liệu tự thu và không dùng để điền số liệu nghiên cứu trực tiếp.
+Bộ Shopee v1 trên Kaggle chỉ dùng cho [demo tham chiếu](../README.md#demo-tạm-với-bộ-shopee-công-khai) chạy riêng; [xem kiểm tra nguồn và SHA-256](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc-tham-chiếu). Không tính review/nhãn tham chiếu vào bảng trên và không dùng điểm demo làm kết quả nghiên cứu tự thu.

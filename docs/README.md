@@ -2,7 +2,7 @@
 
 [← Về README dự án](../README.md)
 
-**Đọc trước:** [Checklist nộp bài](09_CHECKLIST_NOP_BAI.md) là nơi đánh dấu tiến độ. Mã đã chạy qua dữ liệu giả lập; phần đang chờ là kênh/tệp Shopee được duyệt để bắt đầu gán nhãn thật. Xem [Data Card](DATA_CARD.md) để biết tình trạng nguồn và số liệu nào chưa có.
+**Đọc trước:** [Checklist nộp bài](09_CHECKLIST_NOP_BAI.md) là nơi đánh dấu tiến độ. Phần kỹ thuật đã qua kiểm thử và [demo tham chiếu](../README.md#demo-tạm-với-bộ-shopee-công-khai) đã chạy. Phần nghiên cứu vẫn chờ kênh/tệp Shopee được duyệt để nhóm thu và gán nhãn. Xem [Data Card](DATA_CARD.md) để biết tình trạng nguồn và số liệu nào chưa có.
 
 | Tài liệu | Khi nào dùng |
 |---|---|

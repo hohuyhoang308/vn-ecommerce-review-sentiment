@@ -25,7 +25,7 @@ Nếu kênh được phép xuất CSV, có thể chuẩn hóa thành CSV UTF-8/B
 
 ### Kết quả kiểm tra tệp gốc tham chiếu
 
-**Không phải dữ liệu nhóm tự thu và không trộn vào nghiên cứu này:** [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen công bố trên Kaggle. Trước khi đổi kế hoạch, nhóm đã đọc tệp `shopee_reviews_dataset.jsonl`: 9.599 dòng gồm 5.965 `negative` và 3.634 `positive`. SHA-256 JSONL: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Đây chỉ là số kiểm bộ tham chiếu, không dùng làm số cho dữ liệu trực tiếp hoặc điểm trên tập test.
+**Không phải dữ liệu nhóm tự thu và không trộn vào nghiên cứu này:** [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen công bố trên Kaggle. Trước khi đổi kế hoạch, nhóm đã đọc tệp `shopee_reviews_dataset.jsonl`: 9.599 dòng gồm 5.965 `negative` và 3.634 `positive`. SHA-256 JSONL: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Bộ này được chạy trong [demo tham chiếu riêng](../README.md#demo-tạm-với-bộ-shopee-công-khai), giữ nhãn của bên công bố. Số mẫu, nhãn và điểm test tham chiếu không được dùng cho nghiên cứu tự thu.
 
 ## 3. Chuẩn hóa và làm sạch theo thứ tự
 
