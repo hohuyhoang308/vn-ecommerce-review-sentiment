@@ -1,0 +1,22 @@
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kaggle.json
+
+# Downloaded datasets; use the documented source and preparation steps
+/data/raw/
+/data/processed/
+
+# OS files
+.DS_Store
+Thumbs.db
