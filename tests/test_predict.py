@@ -74,16 +74,17 @@ class PredictTest(unittest.TestCase):
             self.assertFalse(ui.exception)
             self.assertTrue(any("không đọc được kết quả test" in item.value for item in ui.warning))
 
-    def test_ui_labels_public_reference_model_as_temporary(self):
+    def test_ui_displays_training_sources_without_reference_banner(self):
         metadata_path = self.artifacts / "metadata.json"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        metadata["dataset"] = "shopee-vn-kaggle-dduongdev-v1-reference-only"
+        metadata["dataset"] = "shopee-vn-main-v1"
+        metadata["split_lock"] = {"train_source_counts": {"kaggle_dduongdev_v1": 15}}
         metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
         with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts)}):
             ui = AppTest.from_file(str(ROOT / "app.py")).run()
-            self.assertFalse(ui.exception)
+            self.assertFalse(ui.exception or ui.warning)
             self.assertFalse(ui.button[0].disabled)
-            self.assertTrue(any("không phải dữ liệu nhóm tự thu" in item.value for item in ui.warning))
+            self.assertTrue(any("Kaggle" in item.value and "Nhóm tự thu: 0" in item.value for item in ui.caption))
 
     def test_ui_no_model_and_no_stale_prediction(self):
         with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts / "missing")}):

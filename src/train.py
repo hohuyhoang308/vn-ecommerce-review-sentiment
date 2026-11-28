@@ -75,6 +75,14 @@ def read_split_lock(manifest_path: Path, train_sha256: str) -> dict:
             "train_sha256": manifest["splits"]["train"]["sha256"],
             "test_sha256": manifest["splits"]["test"]["sha256"],
         }
+        train_entry = manifest["splits"]["train"]
+        if "source_counts" in train_entry:
+            counts = train_entry["source_counts"]
+            if (not isinstance(counts, dict) or not counts
+                    or any(not key or type(value) is not int or value <= 0 for key, value in counts.items())
+                    or sum(counts.values()) != train_entry["rows"]):
+                raise ValueError("Invalid training review counts by source")
+            lock["train_source_counts"] = counts
         if not isinstance(lock["source"], str) or not lock["source"].strip():
             raise ValueError("Missing source")
         for key in ("input_sha256", "train_sha256", "test_sha256"):
@@ -95,6 +103,8 @@ def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs
         raise ValueError("Output already contains test results; use a new run directory")
     split = read_split(train_path, min_per_label=FOLDS)
     lock = read_split_lock(manifest_path, split.sha256) if manifest_path is not None else None
+    if lock is not None and lock.get("train_source_counts", split.source_counts) != split.source_counts:
+        raise ValueError("Training CSV sources do not match the split manifest")
     cv = StratifiedKFold(n_splits=FOLDS, shuffle=True, random_state=SEED)
     rows, best, fitted = [], {}, {}
     for model_id, params, use_for_selection in FIXED_RUNS:

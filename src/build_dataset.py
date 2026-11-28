@@ -1,0 +1,112 @@
+"""Build and extend the local Shopee training corpus without losing source labels."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from .label_reviews import SUMMARY
+from .prepare_data import (
+    COLLECTED_ORIGIN,
+    MAIN_DATASET,
+    PUBLIC_ORIGIN,
+    annotation_reference,
+    load_source,
+)
+
+PUBLIC_INPUT = Path("data/raw/shopee_public_reference/v1/shopee_reviews_dataset.jsonl")
+PUBLIC_SHA256 = "9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270"
+PREFIXES = {PUBLIC_ORIGIN: "kaggle:", COLLECTED_ORIGIN: "collected:"}
+
+
+def serialize(rows, stream):
+    for row in rows:
+        record = {"id": row["review_id"], "review": row["text"], "label": row["label"],
+                  "rating": row["rating"], "source": row["source"]}
+        stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def namespace(rows, origin):
+    return [{**row, "review_id": PREFIXES[origin] + row["review_id"]} for row in rows]
+
+
+def validate_rows(rows, invalid, *, origin=None):
+    if not rows or invalid:
+        raise ValueError("Nguồn rỗng hoặc có review/nhãn không hợp lệ; không thay đổi corpus.")
+    if origin is not None and any(row["source"] != origin for row in rows):
+        raise ValueError("Nguồn từng review không khớp thao tác đang thực hiện.")
+    if len({row["review_id"] for row in rows}) != len(rows):
+        raise ValueError("Trùng ID review; không thay đổi corpus.")
+
+
+def initialize(source: Path, output: Path) -> int:
+    if output.exists():
+        raise FileExistsError("Corpus đã tồn tại; không ghi đè. Dùng --collected ... --append để bổ sung.")
+    rows, invalid, digest = load_source(source, default_source=PUBLIC_ORIGIN)
+    if digest != PUBLIC_SHA256:
+        raise ValueError("SHA-256 không khớp bộ Shopee công khai v1 của dduongdev.")
+    validate_rows(rows, invalid, origin=PUBLIC_ORIGIN)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8", newline="\n") as stream:
+        serialize(namespace(rows, PUBLIC_ORIGIN), stream)
+    return len(rows)
+
+
+def append_collected(source: Path, output: Path, *, summary_path: Path | None = None) -> int:
+    if source.resolve() == output.resolve():
+        raise ValueError("Tệp đã gán nhãn phải khác tệp corpus chính.")
+    current, invalid, digest = load_source(output, default_source=None)
+    validate_rows(current, invalid)
+    if (not any(row["source"] == PUBLIC_ORIGIN for row in current)
+            or any(not row["review_id"].startswith(PREFIXES.get(row["source"], "\x00")) for row in current)):
+        raise ValueError("Corpus chưa khởi tạo từ dữ liệu công khai hoặc nguồn/ID không đúng định dạng.")
+    new, invalid, labeled_hash = load_source(source, default_source=COLLECTED_ORIGIN)
+    validate_rows(new, invalid, origin=COLLECTED_ORIGIN)
+    annotation_reference(summary_path or source.with_name(SUMMARY), labeled_hash, new, invalid)
+    merged = current + namespace(new, COLLECTED_ORIGIN)
+    validate_rows(merged, {})
+
+    pending = None
+    try:
+        with NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=output.parent,
+                                prefix=".shopee-training-", suffix=".tmp", delete=False) as stream:
+            pending = Path(stream.name)
+            serialize(merged, stream)
+        _, _, latest_digest = load_source(output, default_source=None)
+        if latest_digest != digest:
+            raise ValueError("Corpus đã thay đổi trong lúc bổ sung; chạy lại sau khi lưu xong.")
+        os.replace(pending, output)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+    return len(new)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--public", type=Path, nargs="?", const=PUBLIC_INPUT,
+                      help="Tạo mới từ JSONL công khai v1; mặc định đọc tệp đã tải trong data/raw/.")
+    mode.add_argument("--collected", type=Path, help="Tệp JSONL tự thu đã hoàn tất gán nhãn.")
+    parser.add_argument("--append", action="store_true", help="Bổ sung một lô đã gán nhãn vào corpus hiện có.")
+    parser.add_argument("--annotation-summary", type=Path, help="Mặc định dùng tệp tổng hợp cạnh lô tự thu.")
+    parser.add_argument("--output", type=Path, default=MAIN_DATASET)
+    args = parser.parse_args()
+    if args.public is not None and (args.append or args.annotation_summary):
+        parser.error("--append và --annotation-summary chỉ dùng với --collected.")
+    if args.collected is not None and not args.append:
+        parser.error("Thêm --append để xác nhận bổ sung vào corpus hiện có.")
+    try:
+        if args.public is not None:
+            count = initialize(args.public, args.output)
+            print(f"Đã tạo corpus chính với {count} review công khai.")
+        else:
+            count = append_collected(args.collected, args.output, summary_path=args.annotation_summary)
+            print(f"Đã bổ sung {count} review tự thu vào corpus chính.")
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"Không cập nhật được corpus: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

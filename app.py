@@ -86,6 +86,10 @@ def evaluation_view(predictor):
         return
     st.write(f"**{predictor.metadata.get('model_name', 'Mô hình')}**")
     st.caption(f"Dữ liệu huấn luyện: {predictor.metadata.get('dataset', 'chưa ghi nguồn')}")
+    counts = predictor.metadata.get("split_lock", {}).get("train_source_counts", {})
+    if any(source in counts for source in ("kaggle_dduongdev_v1", "shopee_vn_collected")):
+        st.caption(f"Nguồn trên tập train: Kaggle — dduongdev v1: {counts.get('kaggle_dduongdev_v1', 0):,} · "
+                   f"Nhóm tự thu: {counts.get('shopee_vn_collected', 0):,}.")
     if not predictor.metadata.get("evaluation"):
         st.info("Chưa có kết quả test đã lưu cho pipeline này.")
         return
@@ -120,11 +124,7 @@ def main():
         st.warning("Chưa có pipeline. Tạo mô hình theo README rồi tải lại trang; ứng dụng không tạo nhãn giả.")
     except Exception:
         st.error("Không nạp được pipeline tin cậy hoặc metadata không khớp. Kiểm tra artifacts và dependencies.")
-    if predictor is not None:
-        dataset = predictor.metadata.get("dataset")
-        if isinstance(dataset, str) and dataset.endswith("-reference-only"):
-            st.warning("Demo tạm dùng dữ liệu tham chiếu công khai, không phải dữ liệu nhóm tự thu. "
-                       "Không dùng điểm đánh giá này làm kết quả chính thức.")
+
     single, batch, evaluation = st.tabs(["Một review", "Tệp CSV", "Đánh giá mô hình"])
     with single:
         single_view(predictor, stamp)

@@ -14,7 +14,7 @@ import joblib
 
 from src.evaluate import evaluate
 from src.modeling import LABELS, check_disjoint, normalize_text, read_split
-from src.train import choose_model, read_split_lock
+from src.train import choose_model, read_split_lock, train
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -90,6 +90,22 @@ class ModelingTest(unittest.TestCase):
         manifest.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Invalid test_sha256"):
             read_split_lock(manifest, "b" * 64)
+
+    def test_training_checks_manifest_source_counts_against_csv(self):
+        with self.train.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(("review_id", "text", "label", "source"))
+            writer.writerows((str(i), f"Mẫu {i}", ("negative", "positive")[i % 2], "public")
+                             for i in range(12))
+        manifest = self.root / "split_manifest.json"
+        manifest.write_text(json.dumps({
+            "source": "synthetic", "input_sha256": "a" * 64,
+            "splits": {"train": {"sha256": hashlib.sha256(self.train.read_bytes()).hexdigest(),
+                                 "rows": 12, "source_counts": {"public": 11, "collected": 1}},
+                       "test": {"sha256": "c" * 64}},
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "sources do not match"):
+            train(self.train, self.output, manifest_path=manifest)
 
     def test_train_and_evaluate_from_independent_processes(self):
         write_split(self.train, [

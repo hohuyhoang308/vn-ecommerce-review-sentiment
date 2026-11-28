@@ -15,13 +15,17 @@ from .modeling import FOLDS, LABELS, SEED, text_key, write_csv, write_json
 COLUMNS = ("review_id", "text", "label", "source", "rating")
 REQUIRED = {"id", "review", "label", "rating"}
 TEST_SIZE = 0.2
+MAIN_DATASET = Path("data/raw/shopee_training.jsonl")
+PUBLIC_ORIGIN = "kaggle_dduongdev_v1"
+COLLECTED_ORIGIN = "shopee_vn_collected"
+ORIGINS = {"shopee_vn", PUBLIC_ORIGIN, COLLECTED_ORIGIN}
 
 
 def valid_rating(value):
     return value if type(value) is int and 1 <= value <= 5 else None
 
 
-def load_source(path: Path):
+def load_source(path: Path, *, default_source: str | None = "shopee_vn"):
     rows, invalid = [], Counter()
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -33,6 +37,9 @@ def load_source(path: Path):
                 raise ValueError(f"JSONL không hợp lệ ở dòng {line}") from error
             if not isinstance(item, dict) or not REQUIRED <= item.keys():
                 raise ValueError(f"Thiếu cột bắt buộc hoặc sai schema ở dòng {line}")
+            origin = item.get("source", default_source)
+            if not isinstance(origin, str) or origin not in ORIGINS:
+                raise ValueError(f"Nguồn review không hợp lệ ở dòng {line}.")
             review_id, text, label = item["id"], item["review"], item["label"]
             if not isinstance(review_id, str) or not review_id.strip():
                 invalid["invalid_id"] += 1
@@ -42,7 +49,7 @@ def load_source(path: Path):
                 invalid["invalid_label"] += 1
             else:
                 rows.append({"review_id": review_id.strip(), "text": text.strip(),
-                             "label": label.strip().casefold(), "source": "shopee_vn",
+                             "label": label.strip().casefold(), "source": origin,
                              "rating": valid_rating(item["rating"])})
     return rows, invalid, digest.hexdigest()
 
@@ -89,10 +96,11 @@ def prepare(source: Path, output: Path, *, annotation_summary: Path | None = Non
     names = ("train.csv", "test.csv", "cleaning_log.csv", "split_manifest.json")
     if any((output / name).exists() for name in names):
         raise ValueError("Đã có kết quả trong thư mục đích; chọn --output-dir mới để giữ nguyên split cũ")
-    rows, invalid, input_hash = load_source(source)
     summary_path = annotation_summary
     if summary_path is None and source.name == DATASET:
         summary_path = source.with_name(SUMMARY)
+    default_source = None if source.name == MAIN_DATASET.name else COLLECTED_ORIGIN if summary_path else "shopee_vn"
+    rows, invalid, input_hash = load_source(source, default_source=default_source)
     annotation = annotation_reference(summary_path, input_hash, rows, invalid) if summary_path else None
     clean, duplicates = deduplicate(rows)
     if set(row["label"] for row in clean) != set(LABELS):
@@ -125,10 +133,12 @@ def prepare(source: Path, output: Path, *, annotation_summary: Path | None = Non
         "seed": SEED, "test_size": TEST_SIZE, "input_rows": before, "clean_rows": len(clean),
         "rating_missing_or_invalid_retained": sum(row["rating"] is None for row in clean),
         "duplicate_key": "NFC + casefold + collapsed whitespace; exact only",
+        "source_counts": dict(Counter(row["source"] for row in clean)),
         "splits": {
-            name: {"rows": sum(counts[name].values()), "labels": dict(counts[name]),
+            name: {"rows": len(data), "labels": dict(counts[name]),
+                   "source_counts": dict(Counter(row["source"] for row in data)),
                    "sha256": hashlib.sha256((output / f"{name}.csv").read_bytes()).hexdigest()}
-            for name in counts
+            for name, data in (("train", train), ("test", test))
         },
     }
     if annotation is not None:
@@ -139,10 +149,10 @@ def prepare(source: Path, output: Path, *, annotation_summary: Path | None = Non
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/raw") / DATASET)
+    parser.add_argument("--input", type=Path, default=MAIN_DATASET)
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--annotation-summary", type=Path,
-                        help="Đối chiếu SHA-256 và số nhãn; tự dùng tệp cạnh nguồn nếu tên mặc định.")
+                        help="Đối chiếu SHA-256 và số nhãn; tự dùng tệp cạnh nguồn shopee_authorized_labeled.jsonl.")
     args = parser.parse_args()
     try:
         manifest = prepare(args.input, args.output_dir, annotation_summary=args.annotation_summary)

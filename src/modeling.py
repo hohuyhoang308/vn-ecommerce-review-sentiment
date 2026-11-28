@@ -6,7 +6,7 @@ import io
 import json
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from sklearn.dummy import DummyClassifier
@@ -42,6 +42,7 @@ class Split:
     texts: list[str]
     labels: list[str]
     sha256: str
+    source_counts: Counter[str] = field(default_factory=Counter)
 
 
 def read_split(path: Path, min_per_label: int = 1) -> Split:
@@ -67,6 +68,8 @@ def read_split(path: Path, min_per_label: int = 1) -> Split:
         split.ids.append(review_id)
         split.texts.append(text)
         split.labels.append(label)
+        if "source" in row:
+            split.source_counts[row["source"]] += 1
     counts = Counter(split.labels)
     if any(counts[label] < min_per_label for label in LABELS):
         raise ValueError(f"{path.name}: needs at least {min_per_label} review(s) per label")
