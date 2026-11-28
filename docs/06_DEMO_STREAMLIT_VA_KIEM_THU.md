@@ -4,6 +4,8 @@
 
 **Chủ trì:** Trần Trung Nguyên. **Đầu vào:** hợp đồng `text` → nhãn, pipeline `.joblib` và metadata của Khoa. **Đầu ra:** `app.py`, `src/predict.py` nếu cần, CSV mẫu, log/ảnh nghiệm thu và hướng dẫn chạy.
 
+Chạy `python -m streamlit run app.py` từ thư mục gốc. Mô hình và kết quả test được đọc từ `artifacts/`; chỉ nạp tệp do nhóm tạo. Nếu chưa có pipeline, app vẫn mở, cho tải CSV mẫu và báo chưa thể dự đoán.
+
 ## 1. Thứ tự xây app
 
 1. **Tổng quan gọn:** nêu mục đích “Phân tích cảm xúc review Shopee Việt Nam”; ghi hai nhãn, dữ liệu huấn luyện và giới hạn đối với câu trung tính, trộn ý hoặc sàn khác. Đặt mã phiên bản/mô hình đang chạy trong phần thông tin.
@@ -28,7 +30,7 @@ A04,""
 A05,"khong nhu mo ta, that vong"
 ```
 
-Đầu ra đề xuất: `review_id,text,predicted_label,status,error_reason`. Hai câu rõ ý ở đầu dùng để giải thích; nếu model dự đoán sai, dùng làm bài học về giới hạn. Không hard-code nhãn để demo trông đúng.
+Đầu ra: `review_id` (nếu có), `text`, `predicted_label`, `status`, `error_reason`. CSV xuất theo UTF-8 BOM; ô giống công thức bảng tính được thêm dấu nháy đơn để mở an toàn. Hai câu rõ ý ở đầu dùng để giải thích; nếu model dự đoán sai, dùng làm bài học về giới hạn. Không hard-code nhãn để demo trông đúng.
 
 ## 3. Bảng kiểm nghiệm thu có người khác chạy
 
