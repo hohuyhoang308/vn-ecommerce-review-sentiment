@@ -1,0 +1,22 @@
+model_id,model_name,params_json,best_for_model,mean_accuracy,std_accuracy,mean_f1_macro,std_f1_macro,mean_fit_seconds
+B0,Dummy (most frequent),{},True,0.6214350909337676,0.0002928688318312824,0.3832623715761616,0.00011140032392069533,0.0073811054229736325
+B1,TF-IDF + Logistic Regression,"{""model__C"": 1, ""model__max_iter"": 2000, ""tfidf__ngram_range"": [1, 1]}",True,0.9283771885179153,0.00497832110778499,0.9234522138454018,0.005327622512350882,0.19183335304260254
+B1,TF-IDF + Logistic Regression,"{""model__C"": 1, ""model__max_iter"": 2000, ""tfidf__ngram_range"": [1, 2]}",False,0.9302006141422368,0.005785720735934975,0.9254552848169709,0.006163416561308578,0.4466111660003662
+M1,TF-IDF + LinearSVC,"{""model__C"": 0.1, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 1]}",False,0.930721023344191,0.005320267584686835,0.926007726795439,0.005708700975659349,0.16709203720092775
+M1,TF-IDF + LinearSVC,"{""model__C"": 0.1, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 2]}",False,0.9333260382736157,0.00593387859290965,0.928886384772486,0.006285242884974873,0.3596749782562256
+M1,TF-IDF + LinearSVC,"{""model__C"": 0.1, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 1]}",False,0.9265532539359391,0.005061943031037943,0.9226816164482887,0.005186364384091118,0.17127723693847657
+M1,TF-IDF + LinearSVC,"{""model__C"": 0.1, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 2]}",False,0.9295492331704669,0.005424932876554437,0.9258613400909903,0.0055657424884927595,0.3606515407562256
+M1,TF-IDF + LinearSVC,"{""model__C"": 1, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 1]}",False,0.9316319727198696,0.005702506888367637,0.9272247747683571,0.006114669645731814,0.1698124885559082
+M1,TF-IDF + LinearSVC,"{""model__C"": 1, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 2]}",True,0.9440034609120522,0.0032365994322015256,0.940499928455554,0.0034335282784085895,0.36443071365356444
+M1,TF-IDF + LinearSVC,"{""model__C"": 1, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 1]}",False,0.9296782539359392,0.005401261188292916,0.925781460320143,0.005705620722338698,0.172932767868042
+M1,TF-IDF + LinearSVC,"{""model__C"": 1, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 2]}",False,0.9429618790716612,0.0029477981942540067,0.9396731263163136,0.003081329174890035,0.3698731422424316
+M1,TF-IDF + LinearSVC,"{""model__C"": 10, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 1]}",False,0.9120978386264929,0.005417225959055446,0.9068770447125811,0.005495666327313795,0.17773833274841308
+M1,TF-IDF + LinearSVC,"{""model__C"": 10, ""model__class_weight"": null, ""tfidf__ngram_range"": [1, 2]}",False,0.9420502510857764,0.00275219699007198,0.9384694332276666,0.0029300119414898966,0.3919392108917236
+M1,TF-IDF + LinearSVC,"{""model__C"": 10, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 1]}",False,0.9118374219598262,0.005394716825063549,0.9068417554096172,0.00547156904657816,0.18034601211547852
+M1,TF-IDF + LinearSVC,"{""model__C"": 10, ""model__class_weight"": ""balanced"", ""tfidf__ngram_range"": [1, 2]}",False,0.9416597109120521,0.0032472597748236984,0.9381157352987047,0.0034545591928381012,0.39122896194458007
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 0.1, ""tfidf__ngram_range"": [1, 1]}",False,0.9118376764386535,0.004125674312591525,0.9078299914851927,0.004185801199067438,0.16790194511413575
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 0.1, ""tfidf__ngram_range"": [1, 2]}",False,0.926163137893594,0.0053986069448879,0.9228779522573107,0.005546999004584623,0.34477939605712893
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 0.5, ""tfidf__ngram_range"": [1, 1]}",False,0.9117077225841477,0.0038654247239519927,0.907954929049955,0.003951673855198252,0.15748777389526367
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 0.5, ""tfidf__ngram_range"": [1, 2]}",False,0.9255123507057548,0.005876185187250711,0.922127220509703,0.006131273727295847,0.3440950870513916
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 1, ""tfidf__ngram_range"": [1, 1]}",False,0.9113166734527688,0.003802831433089392,0.907564841609734,0.00378863556830876,0.15987424850463866
+M2,TF-IDF + ComplementNB,"{""model__alpha"": 1, ""tfidf__ngram_range"": [1, 2]}",True,0.9273350977198698,0.004621274271680236,0.9236343264049509,0.004804224511070481,0.35108137130737305

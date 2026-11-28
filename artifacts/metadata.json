@@ -1,0 +1,52 @@
+{
+  "model_name": "TF-IDF + LinearSVC",
+  "model_id": "M1",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "input_column": "text",
+  "dataset": "shopee-vn-main-v1",
+  "train_file": "train.csv",
+  "train_sha256": "7d9222efecaee7cac6ad0f70f3a3762a1c3bbb198fd722c74f833193f29b8f0f",
+  "pipeline_sha256": "cd0924b9decec0c2dcded0583aaa43674fc1a00a17a52085d48cffe4506d0527",
+  "seed": 42,
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "python": "3.14.7"
+  },
+  "params": {
+    "model__C": 1,
+    "model__class_weight": null,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ]
+  },
+  "tfidf_features": 25894,
+  "pipeline": "sentiment_pipeline.joblib",
+  "selection": "selection.json",
+  "cv_results": "cv_results.csv",
+  "split_lock": {
+    "manifest_file": "split_manifest.json",
+    "manifest_sha256": "f426ca04848e65b87572bd5faae0af909ba6fd9729355f573119013d7302b038",
+    "source": "shopee_vn",
+    "input_sha256": "8a6f790b5daebed7a2d953ddc34afe9cdad6c928d06574e354f7c024b37dbe1d",
+    "train_sha256": "7d9222efecaee7cac6ad0f70f3a3762a1c3bbb198fd722c74f833193f29b8f0f",
+    "test_sha256": "b1b90ecf9f399fe93f818624678b4b46b832025d095b5916df145aa3bd988346",
+    "train_source_counts": {
+      "kaggle_dduongdev_v1": 7679
+    }
+  },
+  "evaluation": {
+    "manifest": "evaluation.json",
+    "metrics": "test_metrics.csv",
+    "predictions": "test_predictions.csv",
+    "confusion_matrix": "confusion_matrix.png",
+    "confusion_matrix_csv": "confusion_matrix.csv",
+    "error_analysis": "error_analysis.md"
+  }
+}

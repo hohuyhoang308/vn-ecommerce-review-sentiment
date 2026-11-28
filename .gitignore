@@ -20,8 +20,20 @@ kaggle.json
 /data/raw/
 /data/processed/
 
-# Local experiment outputs (models, metrics and row-level predictions)
-/artifacts/
+# Track only the checked v1 demo and aggregate evidence; keep all row outputs local.
+/artifacts/*
+!/artifacts/sentiment_pipeline.joblib
+!/artifacts/metadata.json
+!/artifacts/selection.json
+!/artifacts/cv_results.csv
+!/artifacts/test_metrics.csv
+!/artifacts/confusion_matrix.csv
+!/artifacts/confusion_matrix.png
+!/artifacts/eda/
+/artifacts/eda/*
+!/artifacts/eda/0[1-5]_*.png
+!/artifacts/eda/0[1-5]_*.csv
+!/artifacts/eda/summary.md
 
 # OS files
 .DS_Store

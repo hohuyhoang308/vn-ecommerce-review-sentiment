@@ -1,0 +1,92 @@
+{
+  "selected_model_id": "M1",
+  "seed": 42,
+  "cv_folds": 5,
+  "dataset": "shopee-vn-main-v1",
+  "train_file": "train.csv",
+  "train_sha256": "7d9222efecaee7cac6ad0f70f3a3762a1c3bbb198fd722c74f833193f29b8f0f",
+  "train_rows": 7679,
+  "train_labels": {
+    "positive": 2907,
+    "negative": 4772
+  },
+  "rule": "Rank B1/M1/M2 by mean CV macro-F1. Within <0.005 of the best, prefer unigrams, then B1, M2, M1. B0 is comparison only.",
+  "reason": "Highest mean CV macro-F1; exact ties favor the simpler configuration.",
+  "models": {
+    "B0": {
+      "params": {},
+      "mean_accuracy": 0.6214350909337676,
+      "std_accuracy": 0.0002928688318312824,
+      "mean_f1_macro": 0.3832623715761616,
+      "std_f1_macro": 0.00011140032392069533,
+      "mean_fit_seconds": 0.0073811054229736325,
+      "tfidf_features": null
+    },
+    "B1": {
+      "params": {
+        "tfidf__ngram_range": [
+          1,
+          1
+        ],
+        "model__C": 1,
+        "model__max_iter": 2000
+      },
+      "mean_accuracy": 0.9283771885179153,
+      "std_accuracy": 0.00497832110778499,
+      "mean_f1_macro": 0.9234522138454018,
+      "std_f1_macro": 0.005327622512350882,
+      "mean_fit_seconds": 0.19183335304260254,
+      "tfidf_features": 3306
+    },
+    "M1": {
+      "params": {
+        "model__C": 1,
+        "model__class_weight": null,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "mean_accuracy": 0.9440034609120522,
+      "std_accuracy": 0.0032365994322015256,
+      "mean_f1_macro": 0.940499928455554,
+      "std_f1_macro": 0.0034335282784085895,
+      "mean_fit_seconds": 0.36443071365356444,
+      "tfidf_features": 25894
+    },
+    "M2": {
+      "params": {
+        "model__alpha": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "mean_accuracy": 0.9273350977198698,
+      "std_accuracy": 0.004621274271680236,
+      "mean_f1_macro": 0.9236343264049509,
+      "std_f1_macro": 0.004804224511070481,
+      "mean_fit_seconds": 0.35108137130737305,
+      "tfidf_features": 25894
+    }
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "python": "3.14.7"
+  },
+  "split_lock": {
+    "manifest_file": "split_manifest.json",
+    "manifest_sha256": "f426ca04848e65b87572bd5faae0af909ba6fd9729355f573119013d7302b038",
+    "source": "shopee_vn",
+    "input_sha256": "8a6f790b5daebed7a2d953ddc34afe9cdad6c928d06574e354f7c024b37dbe1d",
+    "train_sha256": "7d9222efecaee7cac6ad0f70f3a3762a1c3bbb198fd722c74f833193f29b8f0f",
+    "test_sha256": "b1b90ecf9f399fe93f818624678b4b46b832025d095b5916df145aa3bd988346",
+    "train_source_counts": {
+      "kaggle_dduongdev_v1": 7679
+    }
+  },
+  "pipeline_sha256": "cd0924b9decec0c2dcded0583aaa43674fc1a00a17a52085d48cffe4506d0527"
+}

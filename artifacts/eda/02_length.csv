@@ -1,0 +1,3 @@
+label,count,min,q1,median,q3,max
+negative,4772,20,66.0,108.0,180.0,2021
+positive,2907,20,75.0,103.0,137.0,832

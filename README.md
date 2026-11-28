@@ -32,18 +32,25 @@ macOS/Linux: dùng `python3 -m venv .venv` và `.venv/bin/python`. Smoke test kh
 
 ## Mở app và tái tạo bộ chính v1
 
-Nếu đã có mô hình trong `artifacts/`, chỉ cần chạy lệnh Streamlit ở cuối rồi mở địa chỉ **Local URL** trong terminal (mặc định [http://127.0.0.1:8501](http://127.0.0.1:8501)). Nếu cổng 8501 đang chạy một demo cũ, thêm `--server.port 8502` hoặc chọn cổng trống. Dùng terminal mới không đặt `SENTIMENT_ARTIFACTS` để app nạp mô hình chính. Tab **Đánh giá mô hình** cho biết nguồn và số review trên tập train.
-
-Trên bản clone mới, tải ZIP từ trang Kaggle ở trên, chỉ giải nén `shopee_reviews_dataset.jsonl` vào `data/raw/shopee_public_reference/v1/`; không dùng file tăng cường. Lệnh đầu kiểm SHA-256 rồi tạo corpus chính, không ghi đè tệp đã có. Dừng nếu lệnh nào báo lỗi. Sau `src.train`, soát `artifacts/selection.json` trước khi chạy `src.evaluate`.
+Repo có sẵn [pipeline v1](artifacts/sentiment_pipeline.joblib), [5 biểu đồ EDA](artifacts/eda), [bảng CV](artifacts/cv_results.csv), [điểm test](artifacts/test_metrics.csv) và [ma trận nhầm lẫn](artifacts/confusion_matrix.png). Sau khi cài dependencies, **không cần tải dữ liệu hoặc train lại để mở demo**:
 
 ```powershell
-& $python -m src.build_dataset --public
-& $python -m src.prepare_data
-& $python scripts/validate_dataset.py
-& $python -m src.eda
-& $python -m src.train --manifest data/processed/split_manifest.json --dataset shopee-vn-main-v1
-& $python -m src.evaluate
 & $python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Mở **Local URL** (mặc định [http://127.0.0.1:8501](http://127.0.0.1:8501)); thêm `--server.port 8502` nếu cổng bị chiếm. Dùng terminal mới không đặt `SENTIMENT_ARTIFACTS` để app nạp mô hình v1. Tab **Đánh giá mô hình** cho biết nguồn và số review trên tập train.
+
+**Để tái huấn luyện:** [tải bộ review nguyên văn từ Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment/data). Tệp văn bản gốc không được sao chép vào GitHub public vì có dấu hiệu chứa thông tin liên hệ/địa chỉ. Chỉ giải nén `shopee_reviews_dataset.jsonl` vào `data/raw/shopee_public_reference/v1/`; không dùng file tăng cường. Lệnh đầu kiểm SHA-256 và tạo corpus chính cục bộ nếu chưa có. Dùng thư mục mới để không ghi đè demo đã khóa; dừng nếu lệnh nào báo lỗi, và soát `selection.json` trước khi đánh giá.
+
+```powershell
+$split = 'data/processed/reproduce-v1'
+$model = 'artifacts/reproduce-v1'
+& $python -m src.build_dataset --public
+& $python -m src.prepare_data --output-dir $split
+& $python scripts/validate_dataset.py --train "$split/train.csv" --test "$split/test.csv"
+& $python -m src.eda --train "$split/train.csv" --output-dir "$model/eda"
+& $python -m src.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-main-v1
+& $python -m src.evaluate --train "$split/train.csv" --test "$split/test.csv" --output-dir $model
 ```
 
 ## Bổ sung review tự thu vào cùng bộ dữ liệu
@@ -69,4 +76,4 @@ Trên bản clone mới, tải ZIP từ trang Kaggle ở trên, chỉ giải né
    & $python -m streamlit run app.py --server.address 127.0.0.1
    ```
 
-`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Không đưa dữ liệu gốc, phiếu nhãn, dữ liệu chia tập, mô hình hoặc dự đoán từng dòng lên repo public.
+`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Tệp review gốc, phiếu nhãn, train/test, dự đoán từng dòng và các lượt chạy nháp không đưa lên GitHub public. Chỉ bundle demo v1 và số liệu tổng hợp đã kiểm được theo dõi trong `artifacts/`.

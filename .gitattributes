@@ -1,0 +1,5 @@
+# Keep generated aggregate tables and metadata consistent across operating systems.
+/artifacts/**/*.csv text eol=lf
+/artifacts/**/*.json text eol=lf
+/artifacts/**/*.md text eol=lf
+/artifacts/sentiment_pipeline.joblib binary

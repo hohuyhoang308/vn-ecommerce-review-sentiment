@@ -9,7 +9,7 @@
 - [x] Chỉ nghiên cứu Shopee Việt Nam. Bộ chính v1 có **9.599 review Kaggle**, nhãn do bên công bố cung cấp; **0 review tự thu**. Có [Data Card](DATA_CARD.md) và đường dẫn/SHA-256 của tệp nguồn.
 - [x] Bản chạy local ghi nhận 7.679 train / 1.920 test; manifest và metadata lưu hash và nguồn. Có lệnh QA kiểm giao ID/text và lệnh tái tạo bộ chính trong [README](../README.md#mở-app-và-tái-tạo-bộ-chính-v1).
 - [x] Đã tạo 5 biểu đồ EDA trên train và đầu ra CV/test cho Dummy, baseline TF-IDF + Logistic Regression, LinearSVC và ComplementNB. Có pipeline và ma trận của mô hình đã chốt trên train. Điểm của v1 chỉ mô tả bộ Kaggle, không phải điểm đo trên review tự thu.
-- [x] Có app chạy local, kiểm dự đoán câu và CSV, tách dòng lỗi và xuất CSV. `pip check`, 39/39 kiểm thử và smoke tích hợp giả lập đều đạt; không dùng số smoke làm kết quả đồ án.
+- [x] Có app và bundle v1 trong Git, mở được sau khi cài dependencies mà không cần tải dữ liệu hay train lại. Đã kiểm dự đoán câu, xử lý lỗi theo dòng và CSV đầu ra. `pip check`, 39/39 kiểm thử và smoke tích hợp giả lập đều đạt; không dùng số smoke làm kết quả đồ án.
 - [x] Có mã gán nhãn độc lập, phân xử và thống kê đồng thuận/kappa để dùng cho lô tự thu sau này; đã kiểm bằng dữ liệu giả lập, chưa thực hiện trên review tự thu thật.
 - [x] Có [báo cáo Word nháp](../reports/Bao_cao_nhap.docx), [slide nháp](../reports/Slide_bao_ve_nhap.pptx) và bảng đối chiếu 5 câu đề tài + 8 câu chung.
 
