@@ -53,7 +53,7 @@ Dùng điểm nhất quán; ví dụ 0,05 chênh lệch F1 = 5 điểm phần tr
 
 ## 3. Đọc lỗi trước khi sửa tiếp
 
-- Lưu `test_predictions.csv`: `review_id`, nhãn thật, nhãn dự đoán, tên mô hình; chỉ thêm văn bản nếu quyền sử dụng cho phép. Đếm từng hướng nhầm trước.
+- Dùng `test_predictions.csv` và danh sách ID trong `error_analysis.md` để đối chiếu với test local. Không công bố ID hoặc văn bản chưa được phép. Đếm từng hướng nhầm trước.
 - Chọn khoảng **10–20 lỗi thật** theo quy tắc có thể lặp (chẳng hạn tối đa 5 mỗi hướng và thêm nhóm đặc biệt nếu thấy). Lập bảng `ID`, trích đoạn đã ẩn thông tin, nhãn thật, nhãn đoán, nhóm lỗi, lý giải và cách thử cải thiện.
 - Nhóm lỗi gợi ý: câu phủ định (“không đáng tiền”), mỉa mai (“đóng gói rất có tâm, mở ra vỡ hết”), đánh giá nhiều khía cạnh (“hàng tốt nhưng giao trễ”), teencode/không dấu, câu quá ngắn, lệch nhãn. Các ví dụ trong ngoặc là ví dụ minh họa, không ghi như mẫu sai thật.
 - Ghi hạn chế của nhãn, review trùng gần và giới hạn khi suy rộng từ những shop/ngành hàng được phép lấy dữ liệu. Không đánh giá độ chính xác trên batch không có nhãn thật; tỷ lệ nhãn dự đoán chỉ là thống kê đầu ra.
@@ -65,6 +65,6 @@ Dùng điểm nhất quán; ví dụ 0,05 chênh lệch F1 = 5 điểm phần tr
 | `artifacts/sentiment_pipeline.joblib` | Cả quy trình tiền xử lý và mô hình, nhận danh sách `str`, trả nhãn. |
 | `artifacts/metadata.json` | `model_name`, `labels`, `input_column`, nguồn/train split, seed, phiên bản, cấu hình; tham chiếu bộ kết quả đã công bố. |
 | `artifacts/{cv_results.csv,selection.json,test_metrics.csv,confusion_matrix.png,test_predictions.csv,error_analysis.md}` | Số liệu CV, quyết định chọn, bảng/ảnh test, dự đoán và phân tích lỗi. |
-| README hoặc notebook chạy từ đầu | Thứ tự chuẩn bị dữ liệu → huấn luyện → đánh giá. `python -m src.train` chỉ ghi khi module đã hỗ trợ đúng CLI. |
+| README hoặc notebook chạy từ đầu | Thứ tự chuẩn bị dữ liệu → huấn luyện → đánh giá. Dùng các lệnh đã có trong [README](../README.md). |
 
 **Đủ để bàn giao:** người khác có thể đọc cùng dữ liệu và tái tạo gần đúng số liệu, biết pipeline nào được chọn trước test, nạp pipeline trong một tiến trình Python mới và dự đoán được ít nhất một câu.

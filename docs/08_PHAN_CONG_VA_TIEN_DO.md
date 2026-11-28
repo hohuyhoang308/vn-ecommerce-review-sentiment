@@ -1,36 +1,15 @@
-# 08 — Phân công bốn thành viên và lịch bàn giao
+# 08 — Phân công và bàn giao
 
-[← Về mục lục](README.md) · [Tiếp: checklist nộp →](09_CHECKLIST_NOP_BAI.md)
+[← Về mục lục](README.md) · [Checklist tiến độ](09_CHECKLIST_NOP_BAI.md)
 
-Phân công dưới đây là điểm bắt đầu. Khi đổi việc, sửa bảng và ghi người thực hiện thật trong nhật ký. Điền deadline chính thức ngay khi có; lịch 14 ngày là gợi ý tính từ ngày nhóm bắt đầu.
+Đây là **đầu mối đề xuất** để không bỏ sót việc, không phải bảng công lao đã hoàn thành. Các thành viên có thể nhận chéo phần. Hạn và tình trạng thực tế xem [checklist](09_CHECKLIST_NOP_BAI.md), không dùng lịch giả định.
 
-## 1. Mỗi người có phần riêng và đầu ra cụ thể
-
-| Thành viên | Chịu trách nhiệm | File/đầu ra | Người nhận và kiểm |
-|---|---|---|---|
-| **Hồ Huy Hoàng** | Tạo repo/issue, đăng ký, khóa phạm vi, kiểm đủ yêu cầu, viết giới thiệu/kết luận, tổng hợp báo cáo/slide, nghiệm thu gói nộp. | Đề cương và phản hồi, `docs/TEAM_LOG.md`, báo cáo, slide, checklist đã soát. | Nguyên thử nộp/chạy theo README; cả nhóm đối chiếu báo cáo. |
-| **Trần Tuấn Anh** | Lấy dữ liệu, trích nguồn, rà nhãn, viết làm sạch, khóa chia tập và làm EDA; chuẩn bị phần tiếng Việt cùng Khoa. | `src/prepare_data.py`, [Data Card](DATA_CARD.md), log/split manifest, `src/eda.py`, ≥5 hình + CSV nguồn. | Khoa đọc schema/reproduce split; Hoàng đối số hình. |
-| **Nguyễn Hoàng Anh Khoa** | Viết pipeline, baseline Dummy + LR, LinearSVC/CNB, CV/tuning, test, đọc lỗi, xuất model và metadata. | `src/train.py`, `src/evaluate.py` hoặc notebook chạy được, bảng CV/test, ảnh, pipeline, phân tích lỗi. | Nguyên nạp pipeline; Tuấn Anh đọc chéo phần chống rò rỉ và nhãn. |
-| **Trần Trung Nguyên** | Chốt giao diện nhập câu/file, tích hợp model, test, chuẩn bị demo và kiểm trên máy khác; viết phần triển khai. | `app.py`, CSV mẫu, kiểm thử/ảnh, hướng dẫn chạy demo, slide demo. | Hoàng dùng README để chạy trên máy khác; Khoa đối nhãn từ app và pipeline. |
-| **Cả nhóm** | Tự viết và kiểm phần mình, đóng góp thực, khai báo AI, tập bảo vệ; hai người gán nhãn độc lập trên mẫu chung và người thứ ba phân xử. | Log việc đã thực hiện, ghi chú review chéo, lần chạy đã chốt, câu trả lời và minh chứng. | Cả bốn xác nhận bản cuối. |
-
-## 2. Lịch đề xuất 14 ngày
-
-| Ngày | Việc song song | Khi nào coi như qua mốc |
+| Đầu mối | Bàn giao | Kiểm chéo |
 |---|---|---|
-| 1 | Hoàng đăng ký/tạo repo; Tuấn Anh kiểm điều kiện và chuẩn bị xin quyền lấy dữ liệu Shopee; Khoa cài Python; Nguyên chốt hợp đồng CSV và khung app. | Có kế hoạch nguồn được phép và hiểu hai nhãn. Có câu hỏi nghiên cứu, danh sách trách nhiệm và lịch. |
-| 2–4 | Tuấn Anh kiểm dữ liệu/nhãn, làm sạch/chia tập, vẽ nháp EDA. Khoa dựng pipeline và chạy nhỏ trên phần train được bàn giao. Nguyên dựng nhập câu/CSV. Hoàng tạo dàn báo cáo. | Data Card/log có số thực, ID/text không giao train/test; schema đọc được, ít nhất hình EDA khởi đầu đã chạy. |
-| 5–7 | Tuấn Anh hoàn thiện 5 hình; Khoa chạy Dummy, LR, LinearSVC và CNB, tune trên CV, chốt mô hình. Nguyên kiểm thông báo lỗi CSV. Hoàng viết phần yêu cầu và đọc chéo. | Có bảng CV đủ 4 hàng, config/seed, `selection.json` trước test. |
-| 8–9 | Khoa đánh giá test và bàn giao đúng pipeline; Nguyên tích hợp/demo; Tuấn Anh và Khoa đọc lỗi thật, Hoàng ghép số liệu. | App nạp được model; bảng test, confusion matrix và `error_analysis.md` đi kèm cùng phiên bản. |
-| 10–11 | Mỗi người viết phần báo cáo; Hoàng tổng hợp. Đối chiếu Data Card và giới hạn của mẫu Shopee đã lấy. | Báo cáo trả lời 5 câu riêng, có đủ bảng, biểu đồ và giới hạn. Phân biệt kết quả quan sát với phạm vi chưa đo. |
-| 12–13 | Chạy trên máy thứ hai/môi trường sạch, chỉnh README, chụp bằng chứng, xây slide và luyện vấn đáp ít nhất một vòng. | Người không viết phần cài đặt chạy được, câu hỏi yếu đã có câu trả lời, báo cáo/slide trùng số. |
-| 14 | Khóa bản nộp, tạo Git link hoặc ZIP, mở tệp đã đóng gói kiểm lần cuối. | Checklist [09](09_CHECKLIST_NOP_BAI.md) đạt, cả nhóm lưu được bản nộp và mã phiên bản. |
+| Hồ Huy Hoàng | Xác nhận đề tài/nguồn, chốt phạm vi, gom báo cáo và slide, kiểm bản nộp. | Cả nhóm đối chiếu số liệu và yêu cầu môn học. |
+| Trần Tuấn Anh | Xác nhận kênh/tệp được phép, lấy mẫu và rà thông tin riêng tư; hoàn thiện Data Card, log, split và EDA. | Khoa kiểm schema, split và số lớp. |
+| Nguyễn Hoàng Anh Khoa | Chốt trước test, báo baseline/CV/test, giải thích lỗi và bàn giao pipeline đúng phiên bản. | Tuấn Anh kiểm chống rò rỉ; Nguyên nạp pipeline. |
+| Trần Trung Nguyên | Demo, ca nhập câu/CSV, ảnh minh chứng và kiểm clone sạch/máy khác. | Hoàng hoặc người không viết phần cài đặt chạy theo README. |
+| Cả nhóm | Chọn hai người gán nhãn độc lập và người thứ ba phân xử; viết diễn giải, ghi đóng góp thực và luyện bảo vệ. | Người phân xử khác hai người gán; cả bốn duyệt bản cuối. |
 
-**Điểm phụ thuộc:** mốc lấy dữ liệu thật đợi quyền Shopee; pipeline chính thức đợi split khóa; app hoàn thiện đợi pipeline/metadata; báo cáo kết quả đợi artifacts. App khung, báo cáo lý thuyết và hướng dẫn cài có thể làm từ ngày 1. Khi chậm, hoãn nâng cấp UI và thử model phức tạp; giữ dữ liệu, EDA, baseline, hai mô hình, test, lỗi và bộ nộp.
-
-## 3. Cách giao việc và theo dõi
-
-- Mỗi issue ghi: mục tiêu, đầu vào, một người phụ trách, file bàn giao, điều kiện đạt, deadline, người kiểm. Ví dụ: “T-03 khóa split: chạy từ JSONL, tạo train/test và manifest; không giao nhau theo ID/text; Khoa kiểm đọc.”
-- Mỗi khi bàn giao, gửi ở kênh nhóm hoặc issue: `đã làm → link commit/file → cách kiểm → vướng gì`. Chốt phiên bản theo commit hoặc mã lần chạy.
-- Nếu phải đổi nguồn, nhãn hoặc schema sau khi chia tập, họp nhanh và ghi lý do, tạo phiên bản dữ liệu mới và chạy lại các bước chịu ảnh hưởng. Giữ số liệu và ảnh cùng phiên bản.
-- Mẫu điền Data Card, nhật ký, issue và AI usage ở [10](10_MAU_DIEN_NHANH.md).
+Khi bàn giao, ghi `đã làm → đường dẫn/commit → cách kiểm → vướng mắc/người nhận`. Nếu đổi nguồn, nhãn hoặc schema sau khi chia tập, ghi lý do và tạo phiên bản dữ liệu mới; không dùng lại số cũ cho phiên bản mới. Dùng [mẫu ghi nhanh](10_MAU_DIEN_NHANH.md) khi bắt đầu có việc thật để ghi.

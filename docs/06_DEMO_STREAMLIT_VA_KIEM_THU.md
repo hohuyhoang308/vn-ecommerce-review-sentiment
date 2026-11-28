@@ -2,11 +2,11 @@
 
 [← Về mục lục](README.md) · [Tiếp: báo cáo và bảo vệ →](07_BAO_CAO_SLIDE_VA_BAO_VE.md)
 
-**Chủ trì:** Trần Trung Nguyên. **Đầu vào:** hợp đồng `text` → nhãn, pipeline `.joblib` và metadata của Khoa. **Đầu ra:** `app.py`, `src/predict.py` nếu cần, CSV mẫu, log/ảnh nghiệm thu và hướng dẫn chạy.
+**Chủ trì:** Trần Trung Nguyên. **Đầu vào:** hợp đồng `text` → nhãn, pipeline `.joblib` và metadata của Khoa. **Đã có:** `app.py`, `src/predict.py`, CSV tự viết và kiểm thử bằng dữ liệu giả lập. **Còn thiếu:** nghiệm thu, ghi bằng chứng và chụp ảnh với mô hình trên mẫu tự thu.
 
 Chạy `python -m streamlit run app.py` từ thư mục gốc. Mô hình và kết quả test được đọc từ `artifacts/`; chỉ nạp tệp do nhóm tạo. Nếu chưa có pipeline, app vẫn mở, cho tải CSV mẫu và báo chưa thể dự đoán.
 
-## 1. Thứ tự xây app
+## 1. Các chức năng cần nghiệm thu
 
 1. **Tổng quan gọn:** nêu mục đích “Phân tích cảm xúc review Shopee Việt Nam”; ghi hai nhãn, dữ liệu huấn luyện và giới hạn đối với câu trung tính, trộn ý hoặc khác nhóm sản phẩm được lấy mẫu. Đặt mã phiên bản/mô hình đang chạy trong phần thông tin.
 2. **Một review:** `st.text_area`, nút Phân tích, hiện “Tích cực”/“Tiêu cực”. Khi người dùng sửa câu, kết quả cũ cần được xóa hoặc ghi rõ đó là kết quả của lần chạy trước. Dùng ví dụ tự viết có dấu, không dấu và phủ định.
@@ -19,7 +19,7 @@ Chạy `python -m streamlit run app.py` từ thư mục gốc. Mô hình và k�
 - `predict(texts)` phải trả cùng số nhãn và đúng thứ tự, đọc thứ tự nhãn từ metadata để kiểm. App không fit lại model. Với `LinearSVC`, không có `predict_proba` mặc định; demo chỉ cần nhãn. Kể cả khi có score, không gọi đó là phần trăm chắc chắn nếu chưa hiệu chuẩn và đánh giá.
 - Giới hạn đề xuất: 2 MB, tối đa 2.000 hàng/CSV, tối đa 5.000 ký tự/review. Code và hướng dẫn dùng cùng giới hạn. Thông báo lỗi tệp rỗng, thiếu cột, sai encoding hoặc model thiếu bằng tiếng Việt; không tạo nhãn giả. Khi xử lý CSV có dấu phẩy trong review, đọc/ghi bằng pandas hoặc thư viện CSV; không `split(',')` thủ công.
 
-Tự tạo `data/samples/reviews_sample.csv` bằng nội dung minh họa, ví dụ:
+Dùng [CSV tự viết trong repo](../data/samples/reviews_sample.csv). Cấu trúc minh họa:
 
 ```csv
 review_id,text
@@ -45,7 +45,7 @@ A05,"khong nhu mo ta, that vong"
 | Pipeline thiếu hoặc không tải được | Thông báo cách tạo/nạp model theo README, không hiện kết quả giả. |
 | Chạy máy khác | Cài theo requirements, nạp cùng pipeline, chạy demo local, tải CSV được. |
 
-Lưu `reports/evidence/demo_check.md` (ngày, người chạy, máy/Python, ca và kết quả), ảnh nhập một câu, CSV và đánh giá. Lệnh Windows sau khi tạo `app.py`:
+Lưu `reports/evidence/demo_check.md` (ngày, người chạy, máy/Python, ca và kết quả), ảnh nhập một câu, CSV và đánh giá. Lệnh chạy demo trên Windows:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py

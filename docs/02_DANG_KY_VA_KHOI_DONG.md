@@ -1,8 +1,8 @@
-# 02 — Đăng ký đề tài, phạm vi và dựng repo
+# 02 — Đăng ký đề tài và xác nhận phạm vi
 
 [← Về mục lục](README.md) · [Tiếp: dữ liệu →](03_DU_LIEU_VA_GAN_NHAN.md)
 
-**Đầu mối:** Hồ Huy Hoàng. **Trạng thái:** đã đối chiếu đề gốc và chốt phạm vi chỉ Shopee Việt Nam; chưa có xác nhận đăng ký hoặc quyền thu thập trực tiếp được ghi trong repo. PDF yêu cầu nêu nguồn và ít nhất ba mục tiêu/câu hỏi trước khi triển khai (tr. 1, mục 2); năm câu hướng dẫn riêng của Đề tài 10 ở tr. 5 vẫn phải trả lời trong báo cáo và vấn đáp.
+**Đầu mối:** Hồ Huy Hoàng. **Trạng thái:** đã đối chiếu đề gốc và chốt phạm vi chỉ Shopee Việt Nam; chưa ghi nhận xác nhận của giảng viên. Nhóm đã được thông báo có quyền thu review nhưng chưa có kênh/tệp được duyệt để bắt đầu. PDF yêu cầu nêu nguồn và ít nhất ba mục tiêu/câu hỏi trước khi triển khai (tr. 1, mục 2); năm câu hướng dẫn riêng của Đề tài 10 ở tr. 5 vẫn phải trả lời trong báo cáo và vấn đáp.
 
 ## Bản nháp để Hoàng duyệt và gửi giảng viên
 
@@ -17,7 +17,7 @@
 > 3. Mô hình bỏ sót bao nhiêu review tiêu cực? Những lỗi nào liên quan đến câu phủ định, mỉa mai hoặc lẫn nhiều ý?
 > 4. Thêm cụm hai tiếng vào TF-IDF có cải thiện macro-F1 so với chỉ dùng từng tiếng không?
 >
-> Nhóm xin Thầy/Cô xác nhận còn suất Đề tài 10 và thiết kế một sàn Shopee Việt Nam, hai nhãn do nhóm gán cho toàn đánh giá có phù hợp không. Nếu chưa được cấp quyền dữ liệu đúng hạn, nhóm xin báo lại để thống nhất phương án trước khi huấn luyện. Nhờ Thầy/Cô cho nhóm xin mốc nộp, mẫu báo cáo hoặc BM06 (nếu có), yêu cầu demo và hình thức nộp. Em cảm ơn Thầy/Cô.
+> Nhóm xin Thầy/Cô xác nhận còn suất Đề tài 10 và thiết kế một sàn Shopee Việt Nam, hai nhãn do nhóm gán cho toàn đánh giá có phù hợp không. Nếu chưa nhận được dữ liệu qua kênh được duyệt đúng hạn, nhóm xin báo lại để thống nhất phương án trước khi huấn luyện. Nhờ Thầy/Cô cho nhóm xin mốc nộp, mẫu báo cáo hoặc BM06 (nếu có), yêu cầu demo và hình thức nộp. Em cảm ơn Thầy/Cô.
 
 **Trước khi gửi:** Hoàng kiểm mốc đăng ký và điền MSSV trực tiếp trong kênh riêng nếu cần. Không đưa MSSV, ảnh trao đổi hoặc thông tin liên hệ riêng lên repo. Xem [kế hoạch xin phép thu thập](03_DU_LIEU_VA_GAN_NHAN.md).
 
@@ -36,37 +36,8 @@
 
 Xem [khai báo hỗ trợ AI](AI_USAGE.md) và phần Hoàng cần tự kiểm trước khi gửi.
 
-## Tạo repo và môi trường
+## Việc làm sau khi có phản hồi
 
-Dùng repo `vn-ecommerce-review-sentiment` của nhóm. Mã và hướng dẫn đã có trong repo; tệp dữ liệu, artifacts và kết quả thật được tạo ở lần chạy của nhóm sau xác nhận. Đưa bốn thành viên vào repo, có nhánh `main`, mỗi người làm nhánh riêng; trước khi gộp có một thành viên khác đọc thử, chạy lại được càng tốt. Ghi phiên bản Python chung sau khi cả nhóm cài được (đề xuất 3.11 hoặc 3.12 nếu máy có sẵn; dùng bản khác nếu thư viện tương thích).
-
-```text
-vn-ecommerce-review-sentiment/
-  README.md                         # Cài đặt, dữ liệu, train, demo và tái lập
-  requirements.txt                  # Phiên bản đã dùng, có thể cài trên máy khác
-  .gitignore                        # .venv, cache, dữ liệu thô nếu không chia sẻ được
-  app.py                            # Demo Streamlit
-  data/
-    raw/                            # Dữ liệu gốc hoặc lệnh tải trong README
-    processed/                      # Bản đã lọc và chia train/test, có manifest
-    samples/reviews_sample.csv      # Tự viết, dùng cho demo
-  src/{prepare_data,eda,train,evaluate,predict}.py
-  scripts/{validate_dataset,smoke_test}.py
-  artifacts/                        # Kết quả local: pipeline, metadata, bảng/ảnh
-  reports/                          # Bản nháp báo cáo và slide chỉnh sửa được
-  tests/                            # Các ca quan trọng nếu viết test tự động
-  docs/
-    README.md                       # Mục lục bộ hướng dẫn
-    01_*.md … 10_*.md               # Các tài liệu triển khai đã có
-    {DATA_CARD,TEAM_LOG,AI_USAGE}.md # Nhóm bổ sung sau khi làm
-```
-
-Cài nhanh trên Windows PowerShell từ repo mới (không cần đổi execution policy):
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-```
-
-Khi môi trường đã chạy ổn, ghi lại `python --version`, thử `pip install -r requirements.txt` trên máy thứ hai và so khớp các phiên bản trong metadata lần chạy. Trước khi merge code, cập nhật README nếu đổi tên cột, đường dẫn hoặc cách chạy. Đặt hai quy ước chung ngay đầu: ID là `review_id`, thứ tự nhãn trong mọi bảng là `negative`, `positive`.
+- Ghi xác nhận đề tài/nguồn, hạn và cách nộp ở nơi nhóm có thể đối chiếu. Chỉ bổ sung thông tin cá nhân vào bản gửi riêng.
+- Đối chiếu mục kênh thu ở [checklist](09_CHECKLIST_NOP_BAI.md). Chỉ chạy chính thức khi có nguồn được phép và phạm vi đã rõ.
+- Cài và chạy theo [README dự án](../README.md); không cần tạo lại repo hay sao chép cấu trúc thư mục từ tài liệu này.

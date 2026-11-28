@@ -13,7 +13,10 @@ __pycache__/
 .streamlit/secrets.toml
 kaggle.json
 
-# Downloaded datasets; use the documented source and preparation steps
+# Local course handout (not part of the public repository)
+/docs/Huong_Dan_Do_An_CuoiKy.pdf
+
+# Local research data and annotation sheets
 /data/raw/
 /data/processed/
 

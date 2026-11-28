@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: EDA →](04_EDA_VA_TIEN_XU_LY.md)
 
-**Phạm vi:** đánh giá tiếng Việt của mọi ngành hàng và sản phẩm trên Shopee Việt Nam; độ bao phủ thực tế phụ thuộc nguồn được cấp. **Trạng thái:** đã được thông báo có quyền, chưa nhận chi tiết kênh/quyền sử dụng và chưa thu trực tiếp bản ghi nào. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
+**Phạm vi:** đánh giá tiếng Việt trên Shopee Việt Nam, không giới hạn trước ngành hàng; tập nghiên cứu là mẫu trong phạm vi kênh được cấp, không phải toàn sàn. **Trạng thái:** đã được thông báo có quyền, chưa nhận chi tiết kênh/quyền sử dụng và chưa thu trực tiếp bản ghi nào. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
 
 ## 1. Kênh thu thập trực tiếp và quyền sử dụng
 
@@ -10,7 +10,7 @@
 - Hỏi Shopee về **kênh được phép** (tệp xuất hoặc tích hợp chính thức) và phạm vi shop/sản phẩm/thời gian được cấp. Nếu dùng [Shopee Open Platform](https://open.shopee.com/), phải xác nhận tính sẵn có tại Việt Nam, quyền lấy đánh giá và điều kiện dùng cho nghiên cứu; việc một shop đồng ý không thay cho quyền cần có từ Shopee. Không cam kết có endpoint hay quyền truy cập nếu chưa xác nhận.
 - Lưu văn bản cho phép và thông tin nguồn nội bộ. Xác nhận riêng quyền lưu, dùng để huấn luyện, trích ngắn và chia sẻ; không đưa bản ghi, ID nguồn, thông tin tài khoản hay bí mật API lên Git. Chỉ công bố số liệu tổng hợp nếu quyền cho phép.
 
-**Mẫu xin phép** (chưa gửi): “Nhóm em thực hiện đồ án phân loại cảm xúc đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. Nhóm xin Shopee hướng dẫn và đồng ý bằng văn bản cho việc nhận nội dung đánh giá và điểm sao qua kênh được hỗ trợ, chỉ trong phạm vi sản phẩm/shop và thời gian Shopee cho phép. Nhóm không cần tên tài khoản, ảnh, thông tin đơn hàng hay thông tin liên hệ; dữ liệu được dùng nội bộ và chỉ công bố kết quả tổng hợp nếu được phép. Xin Shopee cho biết kênh lấy dữ liệu, giới hạn và điều kiện sử dụng.”
+**Mẫu liên hệ nếu cần xác nhận kênh/phạm vi** (mẫu tham khảo, không phải bằng chứng đã gửi): “Nhóm em thực hiện đồ án phân loại cảm xúc đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. Nhóm xin Shopee hướng dẫn và đồng ý bằng văn bản cho việc nhận nội dung đánh giá và điểm sao qua kênh được hỗ trợ, chỉ trong phạm vi sản phẩm/shop và thời gian Shopee cho phép. Nhóm không cần tên tài khoản, ảnh, thông tin đơn hàng hay thông tin liên hệ; dữ liệu được dùng nội bộ và chỉ công bố kết quả tổng hợp nếu được phép. Xin Shopee cho biết kênh lấy dữ liệu, giới hạn và điều kiện sử dụng.”
 
 **Thử truy cập ngày 28/11/2026:** gửi một yêu cầu tới một trang sản phẩm từ sitemap công khai. Trang trả HTTP 200, không cung cấp văn bản review trong HTML và có dấu hiệu CAPTCHA. Dừng sau lần thử, không gọi API nội bộ; thu được **0 review**. Một lần thử không đại diện cho mọi sản phẩm. Sitemap liệt kê URL, không phải nguồn tập review hay bảo đảm bao phủ toàn sàn.
 
@@ -33,7 +33,7 @@ Schema đầu ra: `review_id` (đổi tên từ `id`, giữ string), `text` (t�
 
 | Kiểm tra | Cách xử lý và ghi lại |
 |---|---|
-| Thiếu, sai kiểu, rỗng | Kiểm `isna()` trước khi đổi string để không sinh chữ `nan`; strip, loại dòng không có nội dung đọc được hoặc ID/nhãn không hợp lệ theo quy tắc đã chốt. Không bỏ chỉ vì thiếu sao nếu text và nhãn vẫn hợp lệ. |
+| Thiếu, sai kiểu, rỗng | Kiểm giá trị thiếu và kiểu trước khi chuẩn hóa; không biến giá trị thiếu thành chuỗi. Kiểm nội dung, ID và nhãn theo quy tắc đã chốt. Không bỏ chỉ vì thiếu sao nếu text và nhãn vẫn hợp lệ. |
 | Nhãn | Chuẩn hóa khoảng trắng và chữ thường, xác nhận chỉ `negative`/`positive`. Nếu gặp nhãn khác, đếm và tra định nghĩa; không tự gom về một lớp. |
 | Trùng | Tạo khóa từ text Unicode NFC, chữ thường/casefold, gộp khoảng trắng. Nếu nội dung trùng cùng nhãn, giữ một dòng theo thứ tự cố định. Nếu ID hoặc text giống nhưng nhãn xung đột, tách nhóm để kiểm; mặc định loại nhóm xung đột khỏi thí nghiệm và ghi số lượng. |
 | Cực ngắn/dài | Thống kê phân vị và đọc mẫu. Giữ câu ngắn có nghĩa như “tệ”, “ổn”, emoji nếu phù hợp. Nếu loại rác hoặc đặt giới hạn độ dài, ghi lý do và số dòng. |

@@ -6,7 +6,7 @@
 
 ## Bản nháp chỉnh sửa được
 
-- [Báo cáo DOCX](../reports/Bao_cao_nhap.docx) đã có phần giới thiệu, nguồn đã xác minh, phương pháp, bảng trống cho kết quả và mục đối chiếu năm hình. Mở bằng Word để điền số từ cùng một lần chạy và viết nhận xét của nhóm.
+- [Báo cáo DOCX](../reports/Bao_cao_nhap.docx) đã có phần giới thiệu, tình trạng nguồn, phương pháp, bảng trống cho kết quả và mục đối chiếu năm hình. Mở bằng Word để điền số từ cùng một lần chạy và viết nhận xét của nhóm.
 - [Slide PPTX](../reports/Slide_bao_ve_nhap.pptx) có 10 slide: bài toán, nguồn, EDA, phương pháp, đánh giá, đọc lỗi, demo, kết luận và nguồn tham khảo. Chèn số/hình sau khi có kết quả thật.
 
 Hai tệp đều ghi **bản nháp**, chưa dùng để nộp. Không thay số mô hình bằng kết quả giả lập; không điền đóng góp hay xác nhận của người chưa thực hiện. Thêm MSSV vào bản gửi riêng nếu giảng viên yêu cầu.
@@ -15,9 +15,9 @@ Hai tệp đều ghi **bản nháp**, chưa dùng để nộp. Không thay số 
 
 | Phần | Nội dung cụ thể và hình/bảng nên có | Người viết chính |
 |---|---|---|
-| 1. Bìa | Tên trường, khoa, học phần, tên đề tài, họ tên/MSSV/lớp, giảng viên, học kỳ. | Hoàng |
+| 1. Bìa | Điền thông tin theo mẫu giảng viên ở bản gửi riêng; không công khai MSSV trên repo. | Hoàng |
 | 2. Giới thiệu | Bài toán phân lớp văn bản, ví dụ đầu vào/đầu ra, mục tiêu và câu hỏi nghiên cứu; phạm vi Shopee và kết quả kỳ vọng. | Hoàng |
-| 3. Dữ liệu và làm sạch | Nguồn, bên công bố, cách gán nhãn theo mô tả nguồn, vấn đề riêng tư, bảng cột, số dòng và tỷ lệ thiếu; nhật ký lọc, chia tập và chống trùng. | Tuấn Anh |
+| 3. Dữ liệu và làm sạch | Kênh thu được phép, cách chọn mẫu, cách nhóm gán nhãn theo nội dung, vấn đề riêng tư, bảng cột, số dòng và tỷ lệ thiếu; nhật ký lọc, chia tập và chống trùng. | Tuấn Anh |
 | 4. EDA | Ít nhất 5 hình có tên, nhãn trục, số liệu và diễn giải. Nói rõ hình nào từ train, mẫu số nào được dùng. | Tuấn Anh |
 | 5. Phương pháp | Giải thích xử lý dấu/tách từ, TF-IDF, pipeline, B0/B1/M1/M2, split, CV, tuning và tại sao macro-F1. Sơ đồ `text → tiền xử lý → TF-IDF → model → nhãn`. | Khoa + Tuấn Anh |
 | 6. Kết quả | Bảng CV và test; kết quả TF-IDF + Logistic Regression tách riêng; cấu hình chọn trước test; ma trận nhầm lẫn, precision/recall/F1/support từng lớp. | Khoa |

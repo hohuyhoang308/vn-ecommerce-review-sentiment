@@ -1,39 +1,21 @@
-# Đề tài 10 — Phân tích cảm xúc bình luận, đánh giá sản phẩm
+# Tài liệu đồ án · Đề tài 10
 
-[← Về trang chính của repo](../README.md)
+[← Về README dự án](../README.md)
 
-**Học phần:** Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)  
-**Nhóm:** Hồ Huy Hoàng · Trần Tuấn Anh · Nguyễn Hoàng Anh Khoa · Trần Trung Nguyên
+**Đọc trước:** [Checklist nộp bài](09_CHECKLIST_NOP_BAI.md) là nơi đánh dấu tiến độ. Mã đã chạy qua dữ liệu giả lập; phần đang chờ là kênh/tệp Shopee được duyệt để bắt đầu gán nhãn thật. Xem [Data Card](DATA_CARD.md) để biết tình trạng nguồn và số liệu nào chưa có.
 
-Xem [README của repo](../README.md#cài-và-chạy-thử-không-cần-tải-dữ-liệu) để chạy thử luồng đã có mà không cần dữ liệu thật. Bên dưới là hướng dẫn phạm vi, thí nghiệm, demo, phân công và checklist nộp. Xem [Data Card](DATA_CARD.md) cho trạng thái xin quyền và kế hoạch dữ liệu Shopee Việt Nam.
+| Tài liệu | Khi nào dùng |
+|---|---|
+| [01 — Yêu cầu Đề tài 10](01_YEU_CAU_DE_TAI_10.md) | Đối chiếu 5 câu riêng, 8 câu chung và yêu cầu học phần. |
+| [02 — Đăng ký và khởi động](02_DANG_KY_VA_KHOI_DONG.md) | Xác nhận nguồn, phạm vi, câu hỏi và cách nộp với giảng viên. |
+| [03 — Dữ liệu và gán nhãn](03_DU_LIEU_VA_GAN_NHAN.md) | Chốt kênh/lấy mẫu, rà thông tin riêng tư, gán nhãn độc lập và khóa split. |
+| [04 — EDA và tiền xử lý](04_EDA_VA_TIEN_XU_LY.md) | Tạo và diễn giải 5 hình, giải thích tiền xử lý tiếng Việt. |
+| [05 — Huấn luyện và đánh giá](05_HUAN_LUYEN_VA_DANH_GIA.md) | Đọc kết quả baseline, CV, test và phân tích lỗi thật. |
+| [06 — Demo và kiểm thử](06_DEMO_STREAMLIT_VA_KIEM_THU.md) | Chạy demo, kiểm nhập câu/CSV và chuẩn bị bằng chứng. |
+| [07 — Báo cáo, slide và bảo vệ](07_BAO_CAO_SLIDE_VA_BAO_VE.md) | Hoàn thiện Word/PPTX và luyện vấn đáp từ kết quả đã khóa. |
+| [08 — Phân công và bàn giao](08_PHAN_CONG_VA_TIEN_DO.md) | Chọn đầu mối và người kiểm chéo từng mốc. |
+| [09 — Checklist nộp bài](09_CHECKLIST_NOP_BAI.md) | Đánh dấu phần đã kiểm và điều kiện hoàn thành phần còn thiếu. |
+| [10 — Mẫu điền nhanh](10_MAU_DIEN_NHANH.md) | Ghi việc thực tế và bằng chứng tái lập khi đã có kết quả. |
+| [Data Card](DATA_CARD.md) · [Khai báo AI](AI_USAGE.md) | Cập nhật mô tả nguồn và công cụ đã sử dụng. |
 
-## Bắt đầu ở đây
-
-**Buổi đầu tiên, khoảng 60–90 phút:**
-
-1. **Cả nhóm (15 phút):** Đọc [01 — Đọc yêu cầu của học phần](01_YEU_CAU_DE_TAI_10.md), chốt mục tiêu dự đoán cảm xúc từ **nội dung** đánh giá sản phẩm chỉ trên Shopee Việt Nam. Hoàng ghi các câu hỏi còn thiếu và gửi giảng viên theo [02 — Đăng ký đề tài](02_DANG_KY_VA_KHOI_DONG.md).
-2. **Hoàng + Tuấn Anh (25 phút):** Kiểm [điều kiện thu thập Shopee](03_DU_LIEU_VA_GAN_NHAN.md), chuẩn bị xin phép và thống nhất quy tắc gán nhãn. Chỉ dùng dữ liệu mẫu tự viết để kiểm kỹ thuật khi chưa có quyền.
-3. **Khoa + Nguyên (25 phút, có thể song song):** Khoa cài Python/thư viện, chuẩn bị notebook thử baseline TF-IDF + Logistic Regression; Nguyên chốt tên cột CSV `text`, lên luồng demo và tự viết 5 đánh giá mẫu. Có thể dựng màn hình trước khi có mô hình; chỉ hiển thị kết quả khi mô hình thật sẵn sàng.
-4. **Cả nhóm (15 phút):** Ghi nguồn, số liệu đã kiểm tra, quyết định về phạm vi hai nhãn và người phụ trách mỗi đầu ra trong `docs/TEAM_LOG.md` của repo mới. Tạo issue cho từng mốc theo [08 — Phân công và tiến độ](08_PHAN_CONG_VA_TIEN_DO.md).
-
-**Kết thúc buổi đầu cần có:** repo có README nháp, 4 người có quyền làm việc, một lần đọc dữ liệu thành công (hoặc đã ghi rõ lỗi cần xử lý), danh sách câu hỏi nghiên cứu, mốc họp tiếp theo và người chịu trách nhiệm từng phần.
-
-## Bản đồ tài liệu A–Z
-
-| Đọc | Tài liệu | Dùng để làm gì |
-|---|---|---|
-| 1 | [Yêu cầu chính thức của Đề tài 10](01_YEU_CAU_DE_TAI_10.md) | Đối chiếu PDF của học phần, năm câu hỏi của đề tài và đầu ra cần có. |
-| 2 | [Đăng ký và khởi động](02_DANG_KY_VA_KHOI_DONG.md) | Chốt phạm vi, câu hỏi nghiên cứu, thông tin gửi giảng viên và cấu trúc repo. |
-| 3 | [Dữ liệu và gán nhãn](03_DU_LIEU_VA_GAN_NHAN.md) | Lấy dữ liệu thật, kiểm quyền sử dụng, quy đổi số sao, làm sạch và khóa tập chia. |
-| 4 | [EDA và chuẩn bị văn bản](04_EDA_VA_TIEN_XU_LY.md) | Vẽ 5 biểu đồ có nhận xét và xây quy trình TF-IDF tránh rò rỉ. |
-| 5 | [Huấn luyện và đánh giá](05_HUAN_LUYEN_VA_DANH_GIA.md) | Chạy baseline + 2 mô hình, tuning, chốt mô hình, đánh giá và đọc lỗi. |
-| 6 | [Demo Streamlit và kiểm thử](06_DEMO_STREAMLIT_VA_KIEM_THU.md) | Chốt giao diện nhập câu/CSV, cách nạp pipeline và ca demo. |
-| 7 | [Báo cáo, slide và bảo vệ](07_BAO_CAO_SLIDE_VA_BAO_VE.md) | Viết từng chương, lưu bằng chứng và chuẩn bị vấn đáp. |
-| 8 | [Phân công và tiến độ](08_PHAN_CONG_VA_TIEN_DO.md) | Giao đúng người, đúng file và đúng thời điểm bàn giao. |
-| 9 | [Checklist trước khi nộp](09_CHECKLIST_NOP_BAI.md) | Kiểm độ đầy đủ, cài thử trên máy khác và chốt repo/ZIP. |
-| 10 | [Mẫu điền nhanh](10_MAU_DIEN_NHANH.md) | Copy mẫu Data Card, issue, nhật ký, khai báo AI và kiểm tái lập. |
-
-**Lộ trình kỹ thuật:** Chốt nguồn và nhãn → làm sạch, chia tập → EDA trên train → hai mốc baseline và hai mô hình so sánh → chọn bằng CV trên train → đánh giá test → đưa đúng pipeline lên demo → nghiệm thu bài nộp. Nhóm có thể làm khung app, báo cáo và README song song.
-
-- **Bản tối thiểu nhóm nên nhắm tới:** chỉ đánh giá Shopee Việt Nam, hai nhãn (tích cực/tiêu cực), năm biểu đồ, baseline TF-IDF + Logistic Regression, Dummy đối chứng và hai mô hình so sánh, kết quả đánh giá có phân tích lỗi, notebook hoặc mã chạy lại được, demo local, báo cáo/slide và nhật ký nhóm.
-- **Việc cần chốt với giảng viên:** yêu cầu riêng của Đề tài 10 (ngôn ngữ, nguồn, số nhãn, phân tích theo khía cạnh nếu có), mẫu báo cáo, cách chấm, thời hạn và cách nộp. Nguồn là dữ liệu được Shopee cho phép; không thay bằng dữ liệu bộ tham chiếu mà không chốt lại với giảng viên. Kế hoạch đã đối chiếu trực tiếp `Huong_Dan_Do_An_CuoiKy.pdf`: yêu cầu chung ở trang 1–3, Đề tài 10 ở trang 5.
+Tài liệu hướng dẫn học phần do nhóm cung cấp được giữ local; xem [đối chiếu theo trang](01_YEU_CAU_DE_TAI_10.md) thay vì đưa PDF gốc lên GitHub.

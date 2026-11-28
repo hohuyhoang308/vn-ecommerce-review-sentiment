@@ -2,7 +2,9 @@
 
 [← Về mục lục](README.md) · [Tiếp: đăng ký và khởi động →](02_DANG_KY_VA_KHOI_DONG.md)
 
-**Nguồn chính:** `Huong_Dan_Do_An_CuoiKy.pdf`, Trường Đại học Hùng Vương TP. Hồ Chí Minh, Khoa Kỹ thuật Công nghệ; học phần Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224), học kỳ I năm học 2026–2027. Phần A và câu hỏi chung ở trang 1–3; câu hỏi Đề tài 10 ở trang 5. Lịch chính thức và thang điểm chi tiết BM06 theo giảng viên.
+**Nguồn chính:** `Huong_Dan_Do_An_CuoiKy.pdf` (bản local), học phần Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224). Phần A và câu hỏi chung ở trang 1–3; câu hỏi Đề tài 10 ở trang 5. Lịch chính thức và thang điểm chi tiết BM06 theo giảng viên.
+
+Hai bảng dưới đây là bản đồ nội dung, không xác nhận báo cáo đã có kết quả. Theo dõi đầu ra còn thiếu ở [checklist](09_CHECKLIST_NOP_BAI.md).
 
 ## 1. Năm câu hỏi Đề tài 10 phải trả lời trong báo cáo và khi vấn đáp
 
