@@ -58,4 +58,6 @@ macOS/Linux: tạo môi trường bằng `python3 -m venv .venv` rồi dùng `.v
 | `artifacts/cv_results.csv`, `selection.json`, `test_metrics.csv`, `confusion_matrix.png` | Đối chiếu baseline, quyết định trước test và kết quả đánh giá. |
 | `artifacts/test_predictions.csv`, `error_analysis.md` | Chọn lỗi để đọc thủ công. Không đưa ID nguồn, bản ghi riêng tư hoặc review chưa ẩn danh lên GitHub. |
 
+Bản nháp chỉnh sửa: [báo cáo Word](reports/Bao_cao_nhap.docx) · [slide PowerPoint](reports/Slide_bao_ve_nhap.pptx). Chưa phải bản nộp; cần điền kết quả thật và diễn giải đã được nhóm kiểm.
+
 [Xem mục lục tài liệu](docs/README.md) · [Checklist nộp và bảo vệ](docs/09_CHECKLIST_NOP_BAI.md) · [Khai báo hỗ trợ AI](docs/AI_USAGE.md)

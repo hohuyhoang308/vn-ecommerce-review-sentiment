@@ -38,7 +38,7 @@ Xem [khai báo hỗ trợ AI](AI_USAGE.md) và phần Hoàng cần tự kiểm t
 
 ## Tạo repo và môi trường
 
-Dùng repo `vn-ecommerce-review-sentiment` của nhóm. README gốc và bộ hướng dẫn trong `docs/` đã có; các tệp mã nguồn và kết quả bên dưới là **đầu ra cần tạo khi triển khai**. Đưa bốn thành viên vào repo, có nhánh `main`, mỗi người làm nhánh riêng; trước khi gộp có một thành viên khác đọc thử, chạy lại được càng tốt. Ghi phiên bản Python chung sau khi cả nhóm cài được (đề xuất 3.11 hoặc 3.12 nếu máy có sẵn; dùng bản khác nếu thư viện tương thích).
+Dùng repo `vn-ecommerce-review-sentiment` của nhóm. Mã và hướng dẫn đã có trong repo; tệp dữ liệu, artifacts và kết quả thật được tạo ở lần chạy của nhóm sau xác nhận. Đưa bốn thành viên vào repo, có nhánh `main`, mỗi người làm nhánh riêng; trước khi gộp có một thành viên khác đọc thử, chạy lại được càng tốt. Ghi phiên bản Python chung sau khi cả nhóm cài được (đề xuất 3.11 hoặc 3.12 nếu máy có sẵn; dùng bản khác nếu thư viện tương thích).
 
 ```text
 vn-ecommerce-review-sentiment/
@@ -50,10 +50,10 @@ vn-ecommerce-review-sentiment/
     raw/                            # Dữ liệu gốc hoặc lệnh tải trong README
     processed/                      # Bản đã lọc và chia train/test, có manifest
     samples/reviews_sample.csv      # Tự viết, dùng cho demo
-  notebooks/01_eda.ipynb
-  src/{prepare_data,train,evaluate,predict}.py
-  artifacts/                        # Pipeline, metadata, bảng/ảnh đánh giá
-  reports/                          # Báo cáo, slide, bằng chứng phù hợp quyền sử dụng
+  src/{prepare_data,eda,train,evaluate,predict}.py
+  scripts/{validate_dataset,smoke_test}.py
+  artifacts/                        # Kết quả local: pipeline, metadata, bảng/ảnh
+  reports/                          # Bản nháp báo cáo và slide chỉnh sửa được
   tests/                            # Các ca quan trọng nếu viết test tự động
   docs/
     README.md                       # Mục lục bộ hướng dẫn
@@ -65,8 +65,8 @@ Cài nhanh trên Windows PowerShell từ repo mới (không cần đổi executi
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pandas pyarrow scikit-learn matplotlib seaborn streamlit joblib jupyter
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Khi môi trường đã chạy ổn, ghi lại `python --version`, lưu phiên bản đã dùng trong `requirements.txt` và thử `pip install -r requirements.txt` trên máy thứ hai. Trước khi merge code, cập nhật README nếu đổi tên cột, đường dẫn hoặc cách chạy. Đặt hai quy ước chung ngay đầu: ID là `review_id`, thứ tự nhãn trong mọi bảng là `negative`, `positive`.
+Khi môi trường đã chạy ổn, ghi lại `python --version`, thử `pip install -r requirements.txt` trên máy thứ hai và so khớp các phiên bản trong metadata lần chạy. Trước khi merge code, cập nhật README nếu đổi tên cột, đường dẫn hoặc cách chạy. Đặt hai quy ước chung ngay đầu: ID là `review_id`, thứ tự nhãn trong mọi bảng là `negative`, `positive`.
