@@ -2,15 +2,17 @@
 
 [← Về mục lục](README.md) · [Tiếp: EDA →](04_EDA_VA_TIEN_XU_LY.md)
 
-**Phạm vi:** chỉ đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. **Trạng thái:** chưa thu trực tiếp bản ghi nào và chưa có quyền thu thập được xác nhận. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
+**Phạm vi:** đánh giá tiếng Việt của mọi ngành hàng và sản phẩm trên Shopee Việt Nam; độ bao phủ thực tế phụ thuộc nguồn được cấp. **Trạng thái:** đã được thông báo có quyền, chưa nhận chi tiết kênh/quyền sử dụng và chưa thu trực tiếp bản ghi nào. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
 
 ## 1. Kênh thu thập trực tiếp và quyền sử dụng
 
-- [Điều khoản Dịch vụ Shopee, mục 3.1](https://help.shopee.vn/portal/4/article/77243) yêu cầu đồng ý trước bằng văn bản để thu thập hoặc sao chép nội dung, tự động hay thủ công. `robots.txt`, sitemap hoặc trang mở được không thay thế sự đồng ý này. Không chạy crawler, dùng API nội bộ hoặc vượt chặn để lấy dữ liệu.
+- [Điều khoản Dịch vụ Shopee, mục 3.1](https://help.shopee.vn/portal/4/article/77243) yêu cầu đồng ý trước bằng văn bản để thu thập hoặc sao chép nội dung, tự động hay thủ công. `robots.txt`, sitemap hoặc trang mở được không thay thế sự đồng ý này. Chỉ chạy thu thập theo kênh và giới hạn đã được cấp; không dùng API nội bộ hoặc vượt chặn.
 - Hỏi Shopee về **kênh được phép** (tệp xuất hoặc tích hợp chính thức) và phạm vi shop/sản phẩm/thời gian được cấp. Nếu dùng [Shopee Open Platform](https://open.shopee.com/), phải xác nhận tính sẵn có tại Việt Nam, quyền lấy đánh giá và điều kiện dùng cho nghiên cứu; việc một shop đồng ý không thay cho quyền cần có từ Shopee. Không cam kết có endpoint hay quyền truy cập nếu chưa xác nhận.
 - Lưu văn bản cho phép và thông tin nguồn nội bộ. Xác nhận riêng quyền lưu, dùng để huấn luyện, trích ngắn và chia sẻ; không đưa bản ghi, ID nguồn, thông tin tài khoản hay bí mật API lên Git. Chỉ công bố số liệu tổng hợp nếu quyền cho phép.
 
 **Mẫu xin phép** (chưa gửi): “Nhóm em thực hiện đồ án phân loại cảm xúc đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. Nhóm xin Shopee hướng dẫn và đồng ý bằng văn bản cho việc nhận nội dung đánh giá và điểm sao qua kênh được hỗ trợ, chỉ trong phạm vi sản phẩm/shop và thời gian Shopee cho phép. Nhóm không cần tên tài khoản, ảnh, thông tin đơn hàng hay thông tin liên hệ; dữ liệu được dùng nội bộ và chỉ công bố kết quả tổng hợp nếu được phép. Xin Shopee cho biết kênh lấy dữ liệu, giới hạn và điều kiện sử dụng.”
+
+**Thử truy cập ngày 28/11/2026:** gửi một yêu cầu tới một trang sản phẩm từ sitemap công khai. Trang trả HTTP 200, không cung cấp văn bản review trong HTML và có dấu hiệu CAPTCHA. Dừng sau lần thử, không gọi API nội bộ; thu được **0 review**. Một lần thử không đại diện cho mọi sản phẩm. Sitemap liệt kê URL, không phải nguồn tập review hay bảo đảm bao phủ toàn sàn.
 
 ## 2. Lấy mẫu và gán nhãn khi có quyền
 
