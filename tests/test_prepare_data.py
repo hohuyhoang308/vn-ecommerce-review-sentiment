@@ -1,10 +1,12 @@
 import csv
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts.validate_dataset import find_overlap, read_split
+from src.label_reviews import DATASET, SUMMARY
 from src.prepare_data import prepare
 
 
@@ -45,6 +47,32 @@ class PrepareDataTest(unittest.TestCase):
                                "label_conflict": 4, "duplicate": 1})
         with self.assertRaisesRegex(ValueError, "split cũ"):
             prepare(self.source, output)
+
+    def test_authorized_split_binds_exact_annotation_summary(self):
+        self.source = self.root / DATASET
+        self.write_source([{"id": f"R{i}", "review": f"Bình luận {i}", "rating": 3,
+                            "label": "positive" if i % 2 else "negative"} for i in range(20)])
+        output = self.root / "output"
+        with self.assertRaises(FileNotFoundError):
+            prepare(self.source, output)
+        path = self.source.with_name(SUMMARY)
+        summary = {"input_sha256": "a" * 64, "labeled_sha256": "b" * 64,
+                   "binary_rows": 20, "final_label_counts": {"negative": 10, "positive": 10}}
+        path.write_text(json.dumps(summary), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "không khớp"):
+            prepare(self.source, output)
+        self.assertFalse(output.exists())
+        summary["labeled_sha256"] = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        summary["final_label_counts"]["positive"] = 11
+        path.write_text(json.dumps(summary), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Số dòng hoặc số nhãn"):
+            prepare(self.source, output)
+        self.assertFalse(output.exists())
+        summary["final_label_counts"]["positive"] = 10
+        path.write_text(json.dumps(summary), encoding="utf-8")
+        result = prepare(self.source, output)
+        self.assertEqual(result["annotation"]["summary_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(result["annotation"]["raw_input_sha256"], summary["input_sha256"])
 
     def test_bad_jsonl_reports_only_line_number_and_writes_nothing(self):
         output = self.root / "out"

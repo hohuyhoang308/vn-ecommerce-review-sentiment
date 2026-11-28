@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 
+from .label_reviews import DATASET, SUMMARY
 from .modeling import FOLDS, LABELS, SEED, text_key, write_csv, write_json
 
 COLUMNS = ("review_id", "text", "label", "source", "rating")
@@ -66,11 +68,32 @@ def deduplicate(rows):
     return kept, removed
 
 
-def prepare(source: Path, output: Path) -> dict:
+def annotation_reference(path: Path, input_hash: str, rows: list[dict], invalid: Counter) -> dict:
+    payload = path.read_bytes()
+    summary = json.loads(payload.decode("utf-8-sig"))
+    if not isinstance(summary, dict) or summary.get("labeled_sha256") != input_hash:
+        raise ValueError("Hash tệp đã gán nhãn không khớp annotation_summary.json.")
+    raw_hash = summary.get("input_sha256")
+    if not isinstance(raw_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", raw_hash):
+        raise ValueError("Thiếu hash tệp đầu vào trong annotation_summary.json.")
+    counts = Counter(row["label"] for row in rows)
+    declared = summary.get("final_label_counts")
+    if (invalid or summary.get("binary_rows") != len(rows) or not isinstance(declared, dict)
+            or any(declared.get(label) != counts[label] for label in LABELS)):
+        raise ValueError("Số dòng hoặc số nhãn không khớp annotation_summary.json.")
+    return {"summary_file": path.name, "summary_sha256": hashlib.sha256(payload).hexdigest(),
+            "raw_input_sha256": raw_hash}
+
+
+def prepare(source: Path, output: Path, *, annotation_summary: Path | None = None) -> dict:
     names = ("train.csv", "test.csv", "cleaning_log.csv", "split_manifest.json")
     if any((output / name).exists() for name in names):
         raise ValueError("Đã có kết quả trong thư mục đích; chọn --output-dir mới để giữ nguyên split cũ")
     rows, invalid, input_hash = load_source(source)
+    summary_path = annotation_summary
+    if summary_path is None and source.name == DATASET:
+        summary_path = source.with_name(SUMMARY)
+    annotation = annotation_reference(summary_path, input_hash, rows, invalid) if summary_path else None
     clean, duplicates = deduplicate(rows)
     if set(row["label"] for row in clean) != set(LABELS):
         raise ValueError("Dữ liệu sau làm sạch phải có đủ hai nhãn")
@@ -108,17 +131,21 @@ def prepare(source: Path, output: Path) -> dict:
             for name in counts
         },
     }
+    if annotation is not None:
+        manifest["annotation"] = annotation
     write_json(output / "split_manifest.json", manifest)
     return manifest
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/raw/shopee_authorized_labeled.jsonl"))
+    parser.add_argument("--input", type=Path, default=Path("data/raw") / DATASET)
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
+    parser.add_argument("--annotation-summary", type=Path,
+                        help="Đối chiếu SHA-256 và số nhãn; tự dùng tệp cạnh nguồn nếu tên mặc định.")
     args = parser.parse_args()
     try:
-        manifest = prepare(args.input, args.output_dir)
+        manifest = prepare(args.input, args.output_dir, annotation_summary=args.annotation_summary)
     except (OSError, ValueError) as error:
         parser.exit(2, f"Không chuẩn bị được dữ liệu: {error}\n")
     sizes = manifest["splits"]

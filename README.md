@@ -55,7 +55,7 @@ macOS/Linux: tạo môi trường bằng `python3 -m venv .venv` rồi dùng `.v
 | Đầu ra local | Dùng để |
 |---|---|
 | `data/raw/annotation_summary.json` | Đối chiếu mức đồng thuận, số mẫu loại và hash trước/sau gán nhãn. |
-| `data/processed/cleaning_log.csv`, `split_manifest.json` | Đối chiếu số loại, phân bố và SHA-256 của hai tập. `src.prepare_data` không ghi đè split đã có. |
+| `data/processed/cleaning_log.csv`, `split_manifest.json` | Đối chiếu số loại, phân bố và SHA-256 của hai tập. `src.prepare_data` đối chiếu hash/số nhãn với tệp tổng hợp gán nhãn trước khi khóa và không ghi đè split đã có. |
 | `artifacts/eda/` | Năm hình, CSV đằng sau mỗi hình và `summary.md` chỉ từ train. |
 | `artifacts/cv_results.csv`, `selection.json`, `test_metrics.csv`, `confusion_matrix.png` | Đối chiếu baseline, quyết định trước test và kết quả đánh giá. |
 | `artifacts/test_predictions.csv`, `error_analysis.md` | Chọn lỗi để đọc thủ công. Không đưa ID nguồn, bản ghi riêng tư hoặc review chưa ẩn danh lên GitHub. |

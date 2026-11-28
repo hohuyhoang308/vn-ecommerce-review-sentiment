@@ -105,6 +105,10 @@ def read_json(path):
 def check_split(source, processed):
     manifest = read_json(processed / "split_manifest.json")
     require(manifest["input_sha256"] == sha256(source), "Source hash differs from manifest.")
+    summary_path = source.with_name("annotation_summary.json")
+    require(manifest["annotation"]["summary_sha256"] == sha256(summary_path)
+            and manifest["annotation"]["raw_input_sha256"] == read_json(summary_path)["input_sha256"],
+            "Split manifest is not bound to the annotation summary.")
     require((manifest["input_rows"], manifest["clean_rows"]) == (61, 60),
             "Preparation did not remove exactly the planted duplicate row.")
     for split, size in (("train", 48), ("test", 12)):
