@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter
@@ -22,33 +23,55 @@ class AdjudicationRequired(ValueError):
     """Two annotators disagree; the human adjudicator needs to complete the sheet."""
 
 
+def raw_rows(contents: str, *, csv_input: bool):
+    stream = io.StringIO(contents, newline="")
+    if csv_input:
+        reader = csv.DictReader(stream, strict=True)
+        columns = reader.fieldnames or []
+        if not {"id", "review", "rating"} <= set(columns) or len(columns) != len(set(columns)):
+            raise ValueError("CSV cần cột id, review, rating và không có tên cột trùng.")
+        for item in reader:
+            line = reader.line_num
+            if None in item or None in item.values():
+                raise ValueError(f"CSV sai số cột gần dòng {line}.")
+            rating = item["rating"].strip()
+            item["rating"] = int(rating) if rating in ("1", "2", "3", "4", "5") else rating or None
+            yield line, item
+    else:
+        for line, record in enumerate(stream, start=1):
+            try:
+                item = json.loads(record)
+            except ValueError as error:
+                raise ValueError(f"JSONL không hợp lệ ở dòng {line}.") from error
+            if not isinstance(item, dict) or not {"id", "review", "rating"} <= item.keys():
+                raise ValueError(f"Cần id, review, rating ở dòng {line}.")
+            yield line, item
+
+
 def read_source(path: Path):
     """Use an already de-identified, authorized export, never a remote URL."""
+    if path.suffix.lower() not in {".csv", ".jsonl"}:
+        raise ValueError("Nguồn đã khử nhận diện phải là CSV hoặc JSONL UTF-8.")
+    payload = path.read_bytes()
+    try:
+        contents = payload.decode("utf-8-sig")
+    except UnicodeError as error:
+        raise ValueError("Nguồn phải dùng UTF-8 hoặc UTF-8 BOM.") from error
     reviews = {}
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for number, line in enumerate(stream, start=1):
-            digest.update(line)
-            try:
-                item = json.loads(line.decode("utf-8-sig" if number == 1 else "utf-8"))
-            except (UnicodeError, ValueError) as error:
-                raise ValueError(f"JSONL không hợp lệ ở dòng {number}.") from error
-            if not isinstance(item, dict) or not {"id", "review", "rating"} <= item.keys():
-                raise ValueError(f"Cần id, review, rating ở dòng {number}.")
-            review_id, review, rating = (item[key] for key in ("id", "review", "rating"))
-            if not isinstance(review_id, str) or not ID_PATTERN.fullmatch(review_id):
-                raise ValueError(f"ID nội bộ không hợp lệ ở dòng {number}.")
-            if review_id in reviews:
-                raise ValueError(f"ID nội bộ bị trùng ở dòng {number}.")
-            if not isinstance(review, str) or not review.strip():
-                raise ValueError(f"Review phải là văn bản không rỗng ở dòng {number}.")
-            if rating is not None and (type(rating) is not int or not 1 <= rating <= 5):
-                raise ValueError(f"Rating phải là số nguyên 1–5 hoặc null ở dòng {number}.")
-            reviews[review_id] = {"id": review_id, "review": review, "rating": rating}
+    for number, item in raw_rows(contents, csv_input=path.suffix.lower() == ".csv"):
+        review_id, review, rating = (item[key] for key in ("id", "review", "rating"))
+        if not isinstance(review_id, str) or not ID_PATTERN.fullmatch(review_id):
+            raise ValueError(f"ID nội bộ không hợp lệ ở dòng {number}.")
+        if review_id in reviews:
+            raise ValueError(f"ID nội bộ bị trùng ở dòng {number}.")
+        if not isinstance(review, str) or not review.strip():
+            raise ValueError(f"Review phải là văn bản không rỗng ở dòng {number}.")
+        if rating is not None and (type(rating) is not int or not 1 <= rating <= 5):
+            raise ValueError(f"Rating phải là số nguyên 1–5 hoặc để trống ở dòng {number}.")
+        reviews[review_id] = {"id": review_id, "review": review, "rating": rating}
     if not reviews:
         raise ValueError("Nguồn chưa có review để gán nhãn.")
-    return reviews, digest.hexdigest()
-
+    return reviews, hashlib.sha256(payload).hexdigest()
 
 def write_json(path: Path, content: dict):
     with path.open("x", encoding="utf-8", newline="\n") as stream:
@@ -119,7 +142,7 @@ def combine_labels(source: Path, directory: Path, output: Path) -> dict:
     reviews, source_hash = read_source(source)
     manifest = json.loads((directory / SOURCE_MANIFEST).read_text(encoding="utf-8"))
     if not isinstance(manifest, dict) or manifest.get("input_sha256") != source_hash:
-        raise ValueError("JSONL nguồn đã thay đổi kể từ lúc xuất phiếu; không ghép nhãn với bản khác.")
+        raise ValueError("Tệp nguồn đã thay đổi kể từ lúc xuất phiếu; không ghép nhãn với bản khác.")
     first, second = (read_labels(directory / name, set(reviews)) for name in SHEETS)
     diff = [key for key in reviews if first[key] != second[key]]
     decisions = {}
@@ -155,7 +178,8 @@ def combine_labels(source: Path, directory: Path, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/raw/shopee_authorized_unlabeled.jsonl"))
+    parser.add_argument("--input", type=Path, default=Path("data/raw/shopee_authorized_unlabeled.jsonl"),
+                        help="Bản xuất đã được phép và khử nhận diện: CSV hoặc JSONL UTF-8.")
     parser.add_argument("--annotation-dir", type=Path, default=Path("data/raw/annotation"))
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("export", help="Tạo hai phiếu độc lập, không lộ số sao.")

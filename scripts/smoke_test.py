@@ -23,16 +23,16 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def run(stage, *args):
+def run(stage, *args, expected=0):
     print(f"\n== {stage} ==", flush=True)
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     command = [sys.executable, *(str(arg) for arg in args)]
     try:
-        subprocess.run(command, cwd=ROOT, env=env, check=True, timeout=180)
-    except subprocess.CalledProcessError as error:
-        raise RuntimeError(f"{stage} failed (exit {error.returncode}).") from error
+        completed = subprocess.run(command, cwd=ROOT, env=env, timeout=180)
     except subprocess.TimeoutExpired as error:
         raise RuntimeError(f"{stage} exceeded 180 seconds.") from error
+    require(completed.returncode == expected,
+            f"{stage} returned {completed.returncode}, expected {expected}.")
 
 
 def fixture(path):
@@ -47,10 +47,46 @@ def fixture(path):
     ]
     rows += [
         {**rows[0], "id": "duplicate", "review": f"  {rows[0]['review'].upper()}  "},
-        {"id": "empty-review", "review": " ", "label": "negative", "rating": 3},
+        {"id": "ambiguous-review", "review": "Mình chưa dùng nên chưa biết.", "label": "neutral", "rating": 3},
     ]
+    labels = {row["id"]: row.pop("label") for row in rows}
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
                     encoding="utf-8")
+    return labels
+
+
+def fill_sheet(path, labels):
+    rows = read_rows(path)
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({**row, "label": labels[row["id"]]})
+
+
+def annotate(raw, root):
+    labels = fixture(raw)
+    directory, labeled = root / "annotations", root / "labeled"
+    args = ("-m", "src.label_reviews", "--input", raw, "--annotation-dir", directory)
+    run("Export blind review sheets", *args, "export")
+    require("rating" not in read_rows(directory / "annotator_a.csv")[0], "First sheet exposes rating.")
+    require("rating" not in read_rows(directory / "annotator_b.csv")[0], "Second sheet exposes rating.")
+    fill_sheet(directory / "annotator_a.csv", labels)
+    fill_sheet(directory / "annotator_b.csv", {**labels, "ambiguous-review": "unclear"})
+    combine = (*args, "combine", "--output-dir", labeled)
+    run("Open adjudication for disagreement", *combine, expected=2)
+    adjudication = directory / "adjudication.csv"
+    require([row["id"] for row in read_rows(adjudication)] == ["ambiguous-review"],
+            "Adjudication sheet must contain only the planted disagreement.")
+    fill_sheet(adjudication, {"ambiguous-review": "neutral"})
+    run("Export reconciled binary labels", *combine)
+    summary = read_json(labeled / "annotation_summary.json")
+    source = labeled / "shopee_authorized_labeled.jsonl"
+    require(summary["input_sha256"] == sha256(raw) and summary["labeled_sha256"] == sha256(source),
+            "Annotation provenance does not match the source and labeled files.")
+    require((summary["binary_rows"], summary["excluded_rows"], summary["adjudicated_rows"]) == (61, 1, 1),
+            "Annotation did not reconcile and exclude the planted neutral row.")
+    return source
 
 
 def read_rows(path):
@@ -69,8 +105,8 @@ def read_json(path):
 def check_split(source, processed):
     manifest = read_json(processed / "split_manifest.json")
     require(manifest["input_sha256"] == sha256(source), "Source hash differs from manifest.")
-    require((manifest["input_rows"], manifest["clean_rows"]) == (62, 60),
-            "Preparation did not remove exactly the planted invalid and duplicate rows.")
+    require((manifest["input_rows"], manifest["clean_rows"]) == (61, 60),
+            "Preparation did not remove exactly the planted duplicate row.")
     for split, size in (("train", 48), ("test", 12)):
         path = processed / f"{split}.csv"
         entry = manifest["splits"][split]
@@ -154,9 +190,9 @@ def check_demo(artifacts, test):
 
 
 def smoke(root):
-    source, processed, artifacts = root / "reviews.jsonl", root / "processed", root / "artifacts"
+    processed, artifacts = root / "processed", root / "artifacts"
     train, test, eda = processed / "train.csv", processed / "test.csv", artifacts / "eda"
-    fixture(source)
+    source = annotate(root / "unlabeled_fixture.jsonl", root)
     run("Prepare synthetic split", "-m", "src.prepare_data", "--input", source, "--output-dir", processed)
     check_split(source, processed)
     run("Validate split", ROOT / "scripts" / "validate_dataset.py", "--train", train, "--test", test)

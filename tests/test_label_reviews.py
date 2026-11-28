@@ -13,6 +13,7 @@ from src.label_reviews import (
     agreement,
     combine_labels,
     export_sheets,
+    read_source,
 )
 
 
@@ -87,6 +88,15 @@ class LabelReviewsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "chưa có nhãn hợp lệ"):
             combine_labels(self.source, self.sheets, self.output)
         self.assertFalse(self.output.exists())
+
+    def test_csv_input_accepts_empty_rating_and_quoted_multiline(self):
+        source = self.source.with_suffix(".csv")
+        source.write_text('id,review,rating\nR1,"Tốt,\nđóng gói đẹp",5\nR2,Hàng bị lỗi,\n', encoding="utf-8-sig", newline="\n")
+        reviews, sha = read_source(source)
+        self.assertEqual(reviews["R1"], {"id": "R1", "review": "Tốt,\nđóng gói đẹp", "rating": 5})
+        self.assertIsNone(reviews["R2"]["rating"])
+        self.assertEqual(sha, hashlib.sha256(source.read_bytes()).hexdigest())
+        self.assertEqual(export_sheets(source, self.sheets), 2)
 
     def test_no_kappa_without_label_variation(self):
         self.assertIsNone(agreement({"A": "neutral"}, {"A": "neutral"})["cohen_kappa"])
