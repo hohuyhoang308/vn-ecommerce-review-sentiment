@@ -16,7 +16,10 @@ kaggle.json
 # Local course handout (not part of the public repository)
 /docs/Huong_Dan_Do_An_CuoiKy.pdf
 
-
+# Track one canonical corpus; ignore source archives, batches, and generated splits.
+/data/raw/*
+!/data/raw/shopee_training.jsonl
+/data/processed/
 
 # Track only the checked v1 demo and aggregate evidence; keep all row outputs local.
 /artifacts/*

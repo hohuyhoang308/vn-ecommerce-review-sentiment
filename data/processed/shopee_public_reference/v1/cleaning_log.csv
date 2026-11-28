@@ -1,6 +1,0 @@
-step,before,removed,after,reason
-invalid_id,9599,0,9599,"ID thiếu, rỗng hoặc không phải chuỗi"
-invalid_text,9599,0,9599,"Review thiếu, rỗng hoặc không phải chuỗi"
-invalid_label,9599,0,9599,Nhãn ngoài hai giá trị sau chuẩn hóa
-label_conflict,9599,0,9599,Cùng ID hoặc khóa text nhưng khác nhãn
-duplicate,9599,0,9599,Giữ lần xuất hiện hợp lệ đầu tiên theo thứ tự nguồn

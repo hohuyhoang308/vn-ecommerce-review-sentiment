@@ -8,7 +8,7 @@ Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực**
 
 | Hạng mục | Hiện trạng |
 |---|---|
-| Bộ dữ liệu chính v1 | `data/raw/shopee_training.jsonl`: **9.599 review công khai, 0 review nhóm tự thu**. Nguồn: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) của Duong Nguyen (`dduongdev`), dùng nhãn bên công bố. |
+| Bộ dữ liệu chính v1 | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **9.599 review công khai, 0 review nhóm tự thu**. Nguồn: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) của Duong Nguyen (`dduongdev`), dùng nhãn bên công bố. |
 | Thí nghiệm v1 | 7.679 train / 1.920 test; 5 biểu đồ EDA trên train. Đã đánh giá bốn mô hình trên split v1. Kết quả này chỉ nói về bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
 | Bộ nộp | [Báo cáo Word](reports/Bao_cao_nhap.docx) và [slide](reports/Slide_bao_ve_nhap.pptx) là bản nháp. Chưa ghi nhận xác nhận phương án dữ liệu/lịch nộp của giảng viên. |
@@ -40,12 +40,11 @@ Repo có sẵn [pipeline v1](artifacts/sentiment_pipeline.joblib), [5 biểu đ�
 
 Mở **Local URL** (mặc định [http://127.0.0.1:8501](http://127.0.0.1:8501)); thêm `--server.port 8502` nếu cổng bị chiếm. Dùng terminal mới không đặt `SENTIMENT_ARTIFACTS` để app nạp mô hình v1. Tab **Đánh giá mô hình** cho biết nguồn và số review trên tập train.
 
-**Để tái huấn luyện:** [tải bộ review nguyên văn từ Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment/data). Tệp văn bản gốc không được sao chép vào GitHub public vì có dấu hiệu chứa thông tin liên hệ/địa chỉ. Chỉ giải nén `shopee_reviews_dataset.jsonl` vào `data/raw/shopee_public_reference/v1/`; không dùng file tăng cường. Lệnh đầu kiểm SHA-256 và tạo corpus chính cục bộ nếu chưa có. Dùng thư mục mới để không ghi đè demo đã khóa; dừng nếu lệnh nào báo lỗi, và soát `selection.json` trước khi đánh giá.
+**Để tái huấn luyện:** dùng trực tiếp [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl) có sẵn sau khi clone. Không cần tải lại Kaggle hoặc chạy `src.build_dataset --public`. Mỗi lượt chạy tạo train/test và artifacts ở thư mục mới để không ghi đè demo đã khóa. Dừng nếu lệnh nào báo lỗi; soát `selection.json` trước khi đánh giá. Xem [Data Card](docs/DATA_CARD.md) để đối chiếu SHA-256 của corpus v1.
 
 ```powershell
 $split = 'data/processed/reproduce-v1'
 $model = 'artifacts/reproduce-v1'
-& $python -m src.build_dataset --public
 & $python -m src.prepare_data --output-dir $split
 & $python scripts/validate_dataset.py --train "$split/train.csv" --test "$split/test.csv"
 & $python -m src.eda --train "$split/train.csv" --output-dir "$model/eda"
@@ -76,4 +75,4 @@ $model = 'artifacts/reproduce-v1'
    & $python -m streamlit run app.py --server.address 127.0.0.1
    ```
 
-`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Tệp review gốc, phiếu nhãn, train/test, dự đoán từng dòng và các lượt chạy nháp không đưa lên GitHub public. Chỉ bundle demo v1 và số liệu tổng hợp đã kiểm được theo dõi trong `artifacts/`.
+`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Trong dữ liệu nghiên cứu, Git chỉ theo dõi corpus `data/raw/shopee_training.jsonl`. ZIP/tệp Kaggle gốc, tệp lô và phiếu nhãn, train/test sinh lại, dự đoán từng dòng và lượt chạy nháp để ngoài Git. Chỉ bổ sung vào corpus các review được phép công bố và đã rà thông tin nhận diện. Bundle demo v1 và số liệu tổng hợp được theo dõi trong `artifacts/`.

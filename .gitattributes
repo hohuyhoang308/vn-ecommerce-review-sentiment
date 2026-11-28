@@ -1,3 +1,6 @@
+# Preserve the corpus SHA-256 on checkout.
+/data/raw/shopee_training.jsonl text eol=lf
+
 # Keep generated aggregate tables and metadata consistent across operating systems.
 /artifacts/**/*.csv text eol=lf
 /artifacts/**/*.json text eol=lf

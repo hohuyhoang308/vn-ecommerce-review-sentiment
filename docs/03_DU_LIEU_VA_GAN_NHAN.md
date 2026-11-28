@@ -10,7 +10,7 @@
 
 Bộ chính v1 dùng [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen (`dduongdev`) công bố trên Kaggle. Tệp `shopee_reviews_dataset.jsonl` có **9.599** dòng, gồm **5.965** `negative` và **3.634** `positive`; giữ nhãn do nguồn cung cấp, không gọi là nhóm tự gán. SHA-256 của JSONL gốc: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`.
 
-Theo [README](../README.md#mở-app-và-tái-tạo-bộ-chính-v1), giải nén tệp gốc, không lấy bản tăng cường. Chạy `python -m src.build_dataset --public` để kiểm hash và khởi tạo `data/raw/shopee_training.jsonl`. Thao tác này không ghi đè corpus có sẵn. Mỗi dòng được đánh nguồn `kaggle_dduongdev_v1` và tiền tố ID `kaggle:`. Chỉ dẫn nguồn/công bố tổng hợp; không mặc định được tái phát hành review trên Git.
+Khi clone, dùng ngay [`data/raw/shopee_training.jsonl`](../data/raw/shopee_training.jsonl) theo [README](../README.md#mở-app-và-tái-tạo-bộ-chính-v1). Mỗi dòng v1 mang nguồn `kaggle_dduongdev_v1` và ID có tiền tố `kaggle:`. Chỉ khi cần khởi tạo lại từ nguồn mới tải ZIP Kaggle, giải nén `shopee_reviews_dataset.jsonl` (không dùng bản tăng cường) vào `data/raw/shopee_public_reference/v1/`, rồi chạy `python -m src.build_dataset --public` để kiểm hash và tạo corpus còn thiếu. Lệnh không ghi đè corpus có sẵn. ZIP và JSONL nguồn giữ ngoài Git.
 
 ### Kênh bổ sung review tự thu
 
