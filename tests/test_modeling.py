@@ -1,6 +1,7 @@
 """Modeling checks with synthetic reviews only; no external dataset required."""
 
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -13,7 +14,7 @@ import joblib
 
 from src.evaluate import evaluate
 from src.modeling import LABELS, check_disjoint, normalize_text, read_split
-from src.train import choose_model
+from src.train import choose_model, read_split_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -78,14 +79,38 @@ class ModelingTest(unittest.TestCase):
         best["M1"] = config(0.81, 2)
         self.assertEqual(choose_model(best)[0], "M1")
 
+    def test_split_manifest_rejects_mismatched_training_file_and_invalid_hashes(self):
+        manifest = self.root / "split_manifest.json"
+        data = {"source": "synthetic", "input_sha256": "a" * 64,
+                "splits": {"train": {"sha256": "b" * 64}, "test": {"sha256": "c" * 64}}}
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Training file does not match"):
+            read_split_lock(manifest, "d" * 64)
+        data["splits"]["test"]["sha256"] = "not-a-hash"
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid test_sha256"):
+            read_split_lock(manifest, "b" * 64)
+
     def test_train_and_evaluate_from_independent_processes(self):
         write_split(self.train, [
             (f"N{i}", f"Hàng bị lỗi, không dùng được {i}", "negative") for i in range(10)
         ] + [
             (f"P{i}", f"Hàng đẹp và đóng gói tốt {i}", "positive") for i in range(10)
         ])
+        locked_rows = [("T1", "Không dùng được\nLỗi khi mở.", "negative"),
+                       ("T2", "Hàng đẹp, đóng gói tốt", "positive")]
+        write_split(self.test, locked_rows)
+        test_hash = hashlib.sha256(self.test.read_bytes()).hexdigest()
+        self.test.unlink()
+        manifest = self.root / "split_manifest.json"
+        manifest.write_text(json.dumps({
+            "source": "synthetic",
+            "input_sha256": "a" * 64,
+            "splits": {"train": {"sha256": hashlib.sha256(self.train.read_bytes()).hexdigest()},
+                       "test": {"sha256": test_hash}},
+        }), encoding="utf-8")
         self.cli("src.train", "--train", self.train, "--output-dir", self.output,
-                 "--dataset", "synthetic-test-fixture")
+                 "--dataset", "synthetic-test-fixture", "--manifest", manifest)
         self.assertFalse(self.test.exists())
         self.assertFalse((self.output / "test_metrics.csv").exists())
         selection = json.loads((self.output / "selection.json").read_text(encoding="utf-8"))
@@ -101,13 +126,20 @@ class ModelingTest(unittest.TestCase):
         self.assertEqual(configs["True"], configs["False"])
         self.assertEqual(selection["models"]["B1"]["params"]["tfidf__ngram_range"], [1, 1])
         self.assertNotEqual(selection["selected_model_id"], "B0")
+        self.assertEqual(selection["split_lock"]["test_sha256"], test_hash)
 
-        write_split(self.test, [("T1", "Không dùng được\nLỗi khi mở.", "negative"),
-                                ("T2", "Hàng đẹp, đóng gói tốt", "positive")])
+        write_split(self.test, [("T1", "Sản phẩm bị hỏng", "negative"), locked_rows[1]])
+        with self.assertRaisesRegex(ValueError, "Test file does not match the split manifest"):
+            evaluate(self.train, self.test, self.output)
+        self.assertFalse((self.output / "test_metrics.csv").exists())
+        write_split(self.test, locked_rows)
         self.cli("src.evaluate", "--train", self.train, "--test", self.test, "--output-dir", self.output)
         metadata = json.loads((self.output / "metadata.json").read_text(encoding="utf-8"))
         self.assertEqual(metadata["labels"], list(LABELS))
         self.assertEqual(metadata["input_column"], "text")
+        self.assertEqual(metadata["split_lock"], selection["split_lock"])
+        evaluation = json.loads((self.output / "evaluation.json").read_text(encoding="utf-8"))
+        self.assertEqual(evaluation["split_manifest_sha256"], selection["split_lock"]["manifest_sha256"])
         model = joblib.load(self.output / metadata["pipeline"])
         self.assertIn(model.predict(["Hàng đẹp"])[0], LABELS)
         metrics = read_rows(self.output / metadata["evaluation"]["metrics"])
@@ -123,10 +155,6 @@ class ModelingTest(unittest.TestCase):
         self.assertTrue((self.output / "confusion_matrix.png").read_bytes().startswith(b"\x89PNG"))
         self.assertTrue((self.output / "error_analysis.md").exists())
 
-        write_split(self.test, [("T1", "Sản phẩm bị hỏng", "negative"),
-                                ("T2", "Hàng đẹp, đóng gói tốt", "positive")])
-        with self.assertRaisesRegex(ValueError, "Test file changed"):
-            evaluate(self.train, self.test, self.output)
         with self.train.open("a", encoding="utf-8") as stream:
             stream.write("\n")
         with self.assertRaisesRegex(ValueError, "Training file changed"):

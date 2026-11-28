@@ -77,6 +77,9 @@ def evaluate(train_path: Path, test_path: Path, output_dir: Path) -> dict:
     if hashlib.sha256(pipeline_path.read_bytes()).hexdigest() != selection["pipeline_sha256"]:
         raise ValueError("Pipeline artifact does not match model selection")
     test = read_split(test_path)
+    lock = selection.get("split_lock")
+    if lock is not None and test.sha256 != lock["test_sha256"]:
+        raise ValueError("Test file does not match the split manifest locked at training")
     check_disjoint(train, test)
     if (output_dir / EVALUATION).exists():
         previous = json.loads((output_dir / EVALUATION).read_text(encoding="utf-8"))
@@ -129,6 +132,7 @@ def evaluate(train_path: Path, test_path: Path, output_dir: Path) -> dict:
         "test_sha256": test.sha256,
         "test_rows": len(test.ids),
         "test_labels": dict(Counter(test.labels)),
+        **({"split_manifest_sha256": lock["manifest_sha256"]} if lock is not None else {}),
     }
     write_json(output_dir / EVALUATION, evaluation)
     metadata["evaluation"] = {
@@ -150,7 +154,7 @@ def main() -> None:
         evaluation = evaluate(args.train, args.test, args.output_dir)
     except (OSError, ValueError, csv.Error, KeyError) as error:
         parser.exit(2, f"Evaluation failed: {error}\n")
-    print(f"Evaluated four models on {evaluation['test_rows']} locked test reviews.")
+    print(f"Evaluated four models on {evaluation['test_rows']} test reviews.")
 
 
 if __name__ == "__main__":

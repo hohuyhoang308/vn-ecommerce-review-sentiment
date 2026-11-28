@@ -27,10 +27,10 @@ Từ thư mục gốc, trong môi trường Python đã tạo theo [02](02_DANG_
 python -m pip install -r requirements.txt
 python -m pip check
 python scripts/validate_dataset.py
-python -m src.train --dataset shopee-kaggle-v1
+python -m src.train --dataset shopee-kaggle-v1 --manifest data/processed/split_manifest.json
 ```
 
-`src.train` chỉ đọc train. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
+`src.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
 
 Khung hiện được kiểm tra bằng dữ liệu giả lập (`python -m unittest discover -s tests -v`); đó không phải kết quả mô hình trên Shopee.
 

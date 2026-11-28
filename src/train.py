@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import platform
+import re
 from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
@@ -61,10 +62,39 @@ def choose_model(best: dict) -> tuple[str, str]:
     return chosen, "Within 0.005 of the best mean CV macro-F1; prefer the simpler configuration."
 
 
-def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs: int = 1) -> dict:
+def read_split_lock(manifest_path: Path, train_sha256: str) -> dict:
+    """Carry split identity into selection without opening the held-out test CSV."""
+    content = manifest_path.read_bytes()
+    try:
+        manifest = json.loads(content.decode("utf-8-sig"))
+        lock = {
+            "manifest_file": manifest_path.name,
+            "manifest_sha256": hashlib.sha256(content).hexdigest(),
+            "source": manifest["source"],
+            "input_sha256": manifest["input_sha256"],
+            "train_sha256": manifest["splits"]["train"]["sha256"],
+            "test_sha256": manifest["splits"]["test"]["sha256"],
+        }
+        if not isinstance(lock["source"], str) or not lock["source"].strip():
+            raise ValueError("Missing source")
+        for key in ("input_sha256", "train_sha256", "test_sha256"):
+            if not isinstance(lock[key], str) or not re.fullmatch(r"[0-9a-f]{64}", lock[key]):
+                raise ValueError(f"Invalid {key}")
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Invalid split manifest {manifest_path.name}: {error}") from error
+    if lock["train_sha256"] != train_sha256:
+        raise ValueError("Training file does not match the split manifest")
+    if lock["train_sha256"] == lock["test_sha256"]:
+        raise ValueError("Split manifest must not lock the same file as both train and test")
+    return lock
+
+
+def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs: int = 1,
+          manifest_path: Path | None = None) -> dict:
     if (output_dir / "test_metrics.csv").exists():
         raise ValueError("Output already contains test results; use a new run directory")
     split = read_split(train_path, min_per_label=FOLDS)
+    lock = read_split_lock(manifest_path, split.sha256) if manifest_path is not None else None
     cv = StratifiedKFold(n_splits=FOLDS, shuffle=True, random_state=SEED)
     rows, best, fitted = [], {}, {}
     for model_id, params, use_for_selection in FIXED_RUNS:
@@ -113,6 +143,8 @@ def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs
         "models": best,
         "versions": versions,
     }
+    if lock is not None:
+        selection["split_lock"] = lock
     output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(output_dir / "cv_results.csv", list(rows[0]), rows)
     pipeline_path = output_dir / FILENAME
@@ -134,6 +166,7 @@ def train(train_path: Path, output_dir: Path, dataset: str = "unspecified", jobs
         "pipeline": FILENAME,
         "selection": "selection.json",
         "cv_results": "cv_results.csv",
+        **({"split_lock": lock} if lock is not None else {}),
     })
     return selection
 
@@ -143,10 +176,11 @@ def main() -> None:
     parser.add_argument("--train", type=Path, default=Path("data/processed/train.csv"))
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts"))
     parser.add_argument("--dataset", default="unspecified", help="Source/version recorded in metadata")
+    parser.add_argument("--manifest", type=Path, help="Lock train/test to the prepared split manifest")
     parser.add_argument("--jobs", type=int, default=1, help="CV jobs; -1 uses all processors")
     args = parser.parse_args()
     try:
-        selection = train(args.train, args.output_dir, args.dataset, args.jobs)
+        selection = train(args.train, args.output_dir, args.dataset, args.jobs, manifest_path=args.manifest)
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(2, f"Training failed: {error}\n")
     print(f"Selected {selection['selected_model_id']} using train CV; test was not read.")
