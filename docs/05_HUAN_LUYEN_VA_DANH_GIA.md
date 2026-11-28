@@ -1,0 +1,55 @@
+# 05 — Huấn luyện, tuning, đánh giá và phân tích lỗi
+
+[← Về mục lục](README.md) · [Tiếp: demo →](06_DEMO_STREAMLIT_VA_KIEM_THU.md)
+
+**Chủ trì:** Nguyễn Hoàng Anh Khoa. **Đầu vào:** split đã khóa và hợp đồng `text` → `label`. **Bàn giao:** code chạy lại được; `artifacts/` gồm bảng CV/test, pipeline, metadata, ma trận và phân tích lỗi.
+
+## 1. Chạy theo thứ tự để có bộ số liệu đáng tin
+
+| Mã | Pipeline | Cấu hình đầu và mục đích |
+|---|---|---|
+| B0 | `DummyClassifier(strategy='most_frequent')` | Luôn đoán lớp nhiều nhất trong train của từng fold. Giúp phát hiện khi accuracy đánh lừa. |
+| B1 | TF-IDF + `LogisticRegression` | **Baseline riêng của Đề tài 10.** Giữ cố định một cấu hình: word unigram, `min_df=2`, `C=1`, `max_iter=2000`; ghi `random_state=42` nếu bộ giải dùng seed. Phải có kết quả riêng, kể cả khi dùng nó cho app. |
+| M1 | TF-IDF + `LinearSVC` | Hợp cho vector thưa, nhiều chiều. Thử `C ∈ {0.1, 1, 10}`, `class_weight ∈ {None, 'balanced'}` và word unigram/bigram. |
+| M2 | TF-IDF + `ComplementNB` | Đối chứng đơn giản, phù hợp đặc trưng TF-IDF không âm. Thử `alpha ∈ {0.1, 0.5, 1}` và word unigram/bigram; không áp scaler làm đặc trưng âm. |
+
+1. **Chạy nhỏ trên train:** đọc CSV, `X=train['text']`, `y=train['label']`, kiểm dtype/nhãn. Chạy B0/B1 trước để xác nhận mã chạy được. Mọi so sánh dùng cùng split, cùng thứ tự nhãn.
+2. **CV:** dùng `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`. Chạy `cross_validate` cho baseline và `GridSearchCV` cho M1/M2 với cùng cách chia. Truyền nguyên pipeline, dùng `scoring='f1_macro'` hoặc `scoring` nhiều độ đo và `refit='f1_macro'`. Tên tham số dựa trên tên bước, ví dụ `tfidf__ngram_range` và `model__C`. Lưu CSV kết quả từng cấu hình, mean/std, config tốt nhất. CV dùng để chọn; điểm CV sau tuning vẫn có thiên lệch do tìm cấu hình, không thay cho test.
+3. **Thử nghiệm có kiểm soát:** với cùng model và các cấu hình khác giữ nguyên, so `(1,1)` với `(1,2)` trên cùng fold để trả lời câu hỏi nghiên cứu. Nếu thử char n-gram, làm riêng trên train. Ghi thời gian và khác biệt quan sát; không kết luận chỉ vì chênh lệch rất nhỏ.
+4. **Chốt trước khi xem test:** ưu tiên macro-F1 CV cao nhất trong các pipeline thực sự dùng văn bản, gồm B1, M1, M2. Nếu chênh dưới 0,005 (quy ước đề xuất viết trước), ưu tiên cấu hình đơn giản hơn và ghi lý do; B0 chỉ để đối chứng. Ghi `selection.json` gồm seed, tập, cấu hình, quy tắc, lý do trước khi đo test.
+5. **Đánh giá test:** fit lại các pipeline với cấu hình đã chốt trên toàn train (hoặc dùng kết quả `refit`); đánh giá B0/B1/M1/M2 trên test khóa trong cùng lượt. Việc model khác tốt hơn tình cờ trên test không phải lý do đổi model demo. Lưu bài học và đề xuất kiểm tra lại bằng tập giữ riêng mới nếu nghiên cứu tiếp.
+
+## 2. Độ đo phải hiểu để trả lời khi bảo vệ
+
+- **Accuracy:** số đúng chia cho tổng; hữu ích phụ, dễ bị lớp chiếm đa số chi phối. Shopee gốc có khoảng 62,1% nhãn `negative`, nên đoán toàn lớp âm có thể có accuracy quanh tỷ lệ đó dù không bắt được lớp dương. Tỷ lệ test thực tế tính sau làm sạch và chia tập.
+- **Precision lớp tiêu cực:** trong số review bị gắn cờ tiêu cực, bao nhiêu thực sự có nhãn tiêu cực. Thấp → đội xử lý xem nhiều cảnh báo sai.
+- **Recall lớp tiêu cực:** trong toàn bộ review tham chiếu tiêu cực, bắt được bao nhiêu. Thấp → bỏ sót phàn nàn.
+- **Macro-F1:** tính F1 từng lớp rồi lấy trung bình đều để cả hai nhãn có trọng số như nhau. Báo `precision`, `recall`, `F1`, `support` từng lớp và ghi cách xử lý lớp không được dự đoán (`zero_division=0`).
+- **Ma trận nhầm lẫn:** hàng là nhãn thật, cột là nhãn dự đoán, thứ tự `negative`, `positive`. Ô hàng `negative` cột `positive` là phàn nàn bị bỏ sót nếu coi `negative` là lớp cần phát hiện. Khi nói FP/FN, nêu rõ lớp quan tâm là gì.
+
+| Pipeline | CV macro-F1 (mean ± std) | Test macro-F1 | Test accuracy | Precision tiêu cực | Recall tiêu cực |
+|---|---|---|---|---|---|
+| Dummy | Điền sau khi chạy | | | | |
+| TF-IDF + Logistic Regression | | | | | |
+| TF-IDF + LinearSVC | | | | | |
+| TF-IDF + ComplementNB | | | | | |
+
+Dùng điểm nhất quán; ví dụ 0,05 chênh lệch F1 = 5 điểm phần trăm khi biểu diễn trên thang 0–100. `std` giữa các fold không phải khoảng tin cậy.
+
+## 3. Đọc lỗi trước khi sửa tiếp
+
+- Lưu `test_predictions.csv`: `review_id`, nhãn thật, nhãn dự đoán, tên mô hình; chỉ thêm văn bản nếu quyền sử dụng cho phép. Đếm từng hướng nhầm trước.
+- Chọn khoảng **10–20 lỗi thật** theo quy tắc có thể lặp (chẳng hạn tối đa 5 mỗi hướng và thêm nhóm đặc biệt nếu thấy). Lập bảng `ID`, trích đoạn đã ẩn thông tin, nhãn thật, nhãn đoán, nhóm lỗi, lý giải và cách thử cải thiện.
+- Nhóm lỗi gợi ý: câu phủ định (“không đáng tiền”), mỉa mai (“đóng gói rất có tâm, mở ra vỡ hết”), đánh giá nhiều khía cạnh (“hàng tốt nhưng giao trễ”), teencode/không dấu, câu quá ngắn, lệch nhãn. Các ví dụ trong ngoặc là ví dụ minh họa, không ghi như mẫu sai thật.
+- Ghi hạn chế của nhãn, review trùng gần, dữ liệu chỉ trong phạm vi Shopee, và thay đổi khi thử Tiki. Không đánh giá độ chính xác trên batch không có nhãn thật; tỷ lệ nhãn dự đoán chỉ là thống kê đầu ra.
+
+## 4. Tệp phải bàn giao cho Nguyên
+
+| Tệp | Nội dung tối thiểu |
+|---|---|
+| `artifacts/sentiment_pipeline.joblib` | Cả quy trình tiền xử lý và mô hình, nhận danh sách `str`, trả nhãn. |
+| `artifacts/metadata.json` | `model_name`, `labels`, `input_column`, nguồn/train split, seed, phiên bản, cấu hình; tham chiếu bộ kết quả đã công bố. |
+| `artifacts/{cv_results.csv,selection.json,test_metrics.csv,confusion_matrix.png,test_predictions.csv,error_analysis.md}` | Số liệu CV, quyết định chọn, bảng/ảnh test, dự đoán và phân tích lỗi. |
+| README hoặc notebook chạy từ đầu | Thứ tự chuẩn bị dữ liệu → huấn luyện → đánh giá. `python -m src.train` chỉ ghi khi module đã hỗ trợ đúng CLI. |
+
+**Đủ để bàn giao:** người khác có thể đọc cùng dữ liệu và tái tạo gần đúng số liệu, biết pipeline nào được chọn trước test, nạp pipeline trong một tiến trình Python mới và dự đoán được ít nhất một câu.
