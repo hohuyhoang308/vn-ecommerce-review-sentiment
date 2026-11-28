@@ -74,6 +74,17 @@ class PredictTest(unittest.TestCase):
             self.assertFalse(ui.exception)
             self.assertTrue(any("không đọc được kết quả test" in item.value for item in ui.warning))
 
+    def test_ui_labels_public_reference_model_as_temporary(self):
+        metadata_path = self.artifacts / "metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        metadata["dataset"] = "shopee-vn-kaggle-dduongdev-v1-reference-only"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts)}):
+            ui = AppTest.from_file(str(ROOT / "app.py")).run()
+            self.assertFalse(ui.exception)
+            self.assertFalse(ui.button[0].disabled)
+            self.assertTrue(any("không phải dữ liệu nhóm tự thu" in item.value for item in ui.warning))
+
     def test_ui_no_model_and_no_stale_prediction(self):
         with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts / "missing")}):
             ui = AppTest.from_file(str(ROOT / "app.py")).run()

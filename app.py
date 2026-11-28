@@ -120,6 +120,11 @@ def main():
         st.warning("Chưa có pipeline. Tạo mô hình theo README rồi tải lại trang; ứng dụng không tạo nhãn giả.")
     except Exception:
         st.error("Không nạp được pipeline tin cậy hoặc metadata không khớp. Kiểm tra artifacts và dependencies.")
+    if predictor is not None:
+        dataset = predictor.metadata.get("dataset")
+        if isinstance(dataset, str) and dataset.endswith("-reference-only"):
+            st.warning("Demo tạm dùng dữ liệu tham chiếu công khai, không phải dữ liệu nhóm tự thu. "
+                       "Không dùng điểm đánh giá này làm kết quả chính thức.")
     single, batch, evaluation = st.tabs(["Một review", "Tệp CSV", "Đánh giá mô hình"])
     with single:
         single_view(predictor, stamp)
