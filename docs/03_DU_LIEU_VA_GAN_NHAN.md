@@ -8,7 +8,7 @@
 
 | Nguồn | Có gì | Cách dùng |
 |---|---|---|
-| [Shopee Việt Nam — Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) | Đã mở ZIP: `shopee_reviews_dataset.jsonl` có 9.599 dòng, 5.965 `negative`, 3.634 `positive` trước làm sạch; các cột `id`, `review`, `rating`, `label`. Trang công bố Apache 2.0. | **Nguồn chính.** Giữ `label` sẵn có, dùng `review` làm đầu vào. Tác giả mô tả nhãn dựa trên nội dung; không khẳng định nhãn do người gán khi chưa có bằng chứng. Không dùng file `aug_unaccented_reviews.jsonl` ở vòng đầu. |
+| [Shopee Việt Nam — Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) | Bản v1, 9.599 đánh giá. Xem [kết quả kiểm tra tệp gốc](#kết-quả-kiểm-tra-tệp-gốc). | **Nguồn chính.** Giữ `label` sẵn có, dùng `review` làm đầu vào. Tác giả mô tả nhãn dựa trên nội dung; không khẳng định nhãn do người gán khi chưa có bằng chứng. Không dùng file `aug_unaccented_reviews.jsonl` ở vòng đầu. |
 | [Tiki Cleaned Book Reviews — Kaggle](https://www.kaggle.com/datasets/jyang10/tiki-cleaned-book-reviews) | Đã mở ZIP: `train_clean.json`, `val_clean.json`, `test_clean.json` có lần lượt 9.360, 2.009, 2.005 dòng; có `content`, `review_id`, `sentiment_llm` và các cột khía cạnh. Trang công bố CC0. | **Mở rộng thử ngoài nguồn.** Review sách là miền khác; đọc hướng dẫn/nhãn và ưu tiên gán tay một mẫu để có nhãn tham chiếu đáng tin hơn. |
 | [Điện Máy Xanh / Thế Giới Di Động — Hugging Face](https://huggingface.co/datasets/p-storm/vietnamese-electronics-product-reviews) | Trang nguồn ghi 24.930 review Điện Máy Xanh, 7.169 review Thế Giới Di Động; có `text`, `rating`, `source`. Trang công bố Apache 2.0. | Dự phòng nếu cần thử ba lớp dựa trên số sao và được duyệt. Đây là **web bán lẻ**, dùng để mở rộng dữ liệu Việt; nếu yêu cầu hai sàn TMĐT, ưu tiên Shopee + Tiki. |
 
@@ -38,6 +38,20 @@ print('ID trùng:', raw['id'].duplicated().sum())
 
 4. Lấy mẫu khoảng 40–60 review (cân bằng nhãn; có câu rất ngắn, câu phủ định, câu sao lệch nhãn) xem nội bộ. Hai người đọc độc lập một phần. Ghi số mẫu thấy nhãn rõ ràng, mơ hồ, hoặc có khả năng lệch; không chỉnh chọn lọc nhãn test sau khi xem mô hình chạy.
 5. Lập `DATA_CARD.md`: URL, tác giả/bên đăng, phiên bản/ngày tải, hash tệp gốc nếu có, giấy phép công bố, đơn vị một dòng, phạm vi ngôn ngữ/sản phẩm, quy tắc nhãn, giới hạn, số dòng trước/sau lọc và quyết định chia lại.
+
+### Kết quả kiểm tra tệp gốc
+
+Kiểm tra tiền đăng ký ngày **28/11/2026**: đọc toàn bộ `shopee_reviews_dataset.jsonl` trong ZIP của Kaggle, bản **v1** do **Duong Nguyen (`dduongdev`)** công bố ngày 24/03/2026. Kaggle ghi giấy phép **Apache 2.0**; kết quả dưới đây không xác nhận quyền phát hành lại nội dung từng review. Repo công khai chỉ lưu liên kết nguồn và số liệu tổng hợp.
+
+| Kiểm tra | Kết quả trên tệp gốc, trước làm sạch |
+|---|---|
+| Kích thước và kiểu dữ liệu | 9.599 dòng; `id`, `review`, `label` là chuỗi, `rating` là số nguyên. |
+| Nhãn có sẵn | 5.965 `negative` (62,14%); 3.634 `positive` (37,86%). |
+| Giá trị thiếu hoặc rỗng | 0 ở cả bốn cột, tính cả chuỗi chỉ có khoảng trắng. |
+| Trùng chính xác | 0 ID trùng; 0 nội dung trùng theo khóa Unicode NFC, `casefold()` và gộp khoảng trắng. Chưa kiểm tra câu gần trùng. |
+| Nhãn và điểm sao | Trong 1.782 review 3 sao, 1.691 có nhãn `negative` và 91 có nhãn `positive`. Không dùng số sao để thay nhãn; chưa đánh giá độ đúng của nhãn. |
+
+Sau khi tải và giải nén theo mục 2, dùng `Get-FileHash data/raw/shopee_reviews_dataset.jsonl -Algorithm SHA256` trong PowerShell để đối chiếu **tệp JSONL** (không phải tệp ZIP): `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Đây là kiểm tra tệp nguồn, chưa phải Data Card hoàn chỉnh, kết quả rà nhãn thủ công hay số liệu train/test.
 
 ## 3. Chuẩn hóa và làm sạch theo thứ tự
 
