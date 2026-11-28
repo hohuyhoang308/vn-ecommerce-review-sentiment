@@ -73,6 +73,8 @@ Mỗi bước ghi `bước`, `điều kiện`, `số dòng trước`, `số bị
 - Kiểm không giao nhau cả theo `review_id` và khóa văn bản đã chuẩn hóa; cả hai nhãn phải có mặt ở mỗi tập. Nếu giữ nhiều biến thể cùng nguồn gốc, chia theo nhóm cả ở test và CV, kiểm tỷ lệ lớp và số nhóm. Nếu sau này có `product_id` đáng tin và mục tiêu là sản phẩm chưa thấy, có thể làm thí nghiệm chia theo sản phẩm riêng.
 - Dùng train để vẽ EDA, fit từ điển TF-IDF và chọn mô hình. Giữ test ngoài quá trình phát triển; chạy phép đánh giá sau khi chốt lựa chọn. Nếu xem biểu đồ phân bố nhãn của split để kiểm tra chia tầng, chỉ dùng nó xác nhận kỹ thuật.
 
+Khi đã tạo hai tệp chia tập, chạy `python scripts/validate_dataset.py` từ thư mục gốc. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
+
 ## 5. Nếu muốn làm nhiều sàn hoặc giảng viên yêu cầu 3 nhãn
 
 **Shopee + Tiki (khuyến nghị khi cần hai sàn):** giữ Shopee là nguồn huấn luyện/đánh giá chính. Dùng `content` của Tiki, loại trùng với Shopee theo khóa text, chọn một mẫu theo quy tắc cố định (ví dụ lấy ngẫu nhiên 150–200 dòng, ghi seed), hai người gán độc lập `positive`, `negative`, `neutral/unclear`, người thứ ba xử lý bất đồng. Với mô hình 2 lớp, chỉ tính macro-F1 trên hai lớp tương thích; công bố bao nhiêu mẫu bị loại vì trung tính/mơ hồ, tỷ lệ đồng ý và quy mô từng lớp. Đánh giá Tiki **sau khi chốt mô hình**, không dùng để làm đẹp điểm Shopee. Nếu dùng `sentiment_llm` thay nhãn tay, phải ghi rõ đây là nhãn tạo bởi mô hình và kết quả chỉ là mức khớp với nhãn đó. Không diễn giải kết quả chênh lệch là do “chất lượng sàn”: khác danh mục (sách), thời điểm và cách gán nhãn cũng ảnh hưởng.
