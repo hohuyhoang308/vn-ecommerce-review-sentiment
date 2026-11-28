@@ -7,7 +7,7 @@ Chỉ đánh dấu khi đã có file hoặc một người khác kiểm lại đ
 ## A. Đăng ký và dữ liệu — Hoàng, Tuấn Anh
 
 - [ ] Có nhóm 4 người, MSSV/lớp và giảng viên; đã đăng ký Đề tài 10 đúng tuần với nguồn và ít nhất 3 câu hỏi, có xác nhận của giảng viên trước khi triển khai chính thức.
-- [ ] Chốt phạm vi Shopee, số lớp và cách dùng Tiki nếu có; ghi kết quả trao đổi hoặc quyết định của nhóm.
+- [ ] Chốt phạm vi chỉ Shopee Việt Nam, hai nhãn do nhóm gán; có đồng ý bằng văn bản và kênh lấy dữ liệu được Shopee cho phép.
 - [ ] `DATA_CARD.md` ghi URL, phiên bản/ngày tải, điều kiện sử dụng, số dòng/cột, kiểu, tỷ lệ thiếu và định nghĩa nhãn.
 - [ ] Có nhật ký xử lý thiếu, sai kiểu, trùng, ngoại lai; số liệu trước/sau lọc khớp. Mẫu báo cáo đã ẩn thông tin nhận diện nếu có.
 - [ ] Split ghi seed, số mẫu/tỷ lệ mỗi lớp; train và test không giao ID/khóa text.
@@ -20,7 +20,7 @@ Chỉ đánh dấu khi đã có file hoặc một người khác kiểm lại đ
 - [ ] CV và tuning có bảng; quy tắc chọn lưu trước khi chạy test; không dùng test để chọn cấu hình.
 - [ ] Giải thích macro-F1 và lý do cần precision/recall theo lớp khi mất cân bằng; có kết quả CV/test và ma trận nhầm lẫn đúng thứ tự.
 - [ ] Phân tích lỗi thật, có phủ định/mỉa mai nếu tìm thấy; nói rõ đâu là ví dụ thử riêng; có giới hạn và hướng cải tiến.
-- [ ] Khi có demo, `.joblib` chứa cả pipeline và nạp lại được; metadata khớp báo cáo. Tiki nếu có là kết quả riêng, công bố cách gán nhãn và quy mô.
+- [ ] Khi có demo, `.joblib` chứa cả pipeline và nạp lại được; metadata khớp báo cáo.
 
 ## C. Demo, báo cáo và bảo vệ — Nguyên, Hoàng, cả nhóm
 

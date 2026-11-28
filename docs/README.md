@@ -5,14 +5,14 @@
 **Học phần:** Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)  
 **Nhóm:** Hồ Huy Hoàng · Trần Tuấn Anh · Nguyễn Hoàng Anh Khoa · Trần Trung Nguyên
 
-Xem [README của repo](../README.md#cài-và-chạy-thử-không-cần-tải-dữ-liệu) để chạy thử luồng đã có mà không cần dữ liệu thật. Bên dưới là hướng dẫn phạm vi, thí nghiệm, demo, phân công và checklist nộp. Xem [Data Card](DATA_CARD.md) cho thông tin đã kiểm chứng về tệp Shopee v1.
+Xem [README của repo](../README.md#cài-và-chạy-thử-không-cần-tải-dữ-liệu) để chạy thử luồng đã có mà không cần dữ liệu thật. Bên dưới là hướng dẫn phạm vi, thí nghiệm, demo, phân công và checklist nộp. Xem [Data Card](DATA_CARD.md) cho trạng thái xin quyền và kế hoạch dữ liệu Shopee Việt Nam.
 
 ## Bắt đầu ở đây
 
 **Buổi đầu tiên, khoảng 60–90 phút:**
 
-1. **Cả nhóm (15 phút):** Đọc [01 — Đọc yêu cầu của học phần](01_YEU_CAU_DE_TAI_10.md), chốt mục tiêu dự đoán cảm xúc từ **nội dung** đánh giá sản phẩm trên các sàn phổ biến tại Việt Nam, bắt đầu với Shopee Việt Nam. Hoàng ghi các câu hỏi còn thiếu và gửi giảng viên theo [02 — Đăng ký đề tài](02_DANG_KY_VA_KHOI_DONG.md).
-2. **Hoàng + Tuấn Anh (25 phút):** Tạo repo riêng và thử tải/đọc dữ liệu Shopee Việt Nam theo [03 — Dữ liệu](03_DU_LIEU_VA_GAN_NHAN.md). In tên cột, số dòng, phân bố nhãn; đọc một số bình luận để kiểm tra nhãn. Chạy bằng dữ liệu thật, chưa cần viết app.
+1. **Cả nhóm (15 phút):** Đọc [01 — Đọc yêu cầu của học phần](01_YEU_CAU_DE_TAI_10.md), chốt mục tiêu dự đoán cảm xúc từ **nội dung** đánh giá sản phẩm chỉ trên Shopee Việt Nam. Hoàng ghi các câu hỏi còn thiếu và gửi giảng viên theo [02 — Đăng ký đề tài](02_DANG_KY_VA_KHOI_DONG.md).
+2. **Hoàng + Tuấn Anh (25 phút):** Kiểm [điều kiện thu thập Shopee](03_DU_LIEU_VA_GAN_NHAN.md), chuẩn bị xin phép và thống nhất quy tắc gán nhãn. Chỉ dùng dữ liệu mẫu tự viết để kiểm kỹ thuật khi chưa có quyền.
 3. **Khoa + Nguyên (25 phút, có thể song song):** Khoa cài Python/thư viện, chuẩn bị notebook thử baseline TF-IDF + Logistic Regression; Nguyên chốt tên cột CSV `text`, lên luồng demo và tự viết 5 đánh giá mẫu. Có thể dựng màn hình trước khi có mô hình; chỉ hiển thị kết quả khi mô hình thật sẵn sàng.
 4. **Cả nhóm (15 phút):** Ghi nguồn, số liệu đã kiểm tra, quyết định về phạm vi hai nhãn và người phụ trách mỗi đầu ra trong `docs/TEAM_LOG.md` của repo mới. Tạo issue cho từng mốc theo [08 — Phân công và tiến độ](08_PHAN_CONG_VA_TIEN_DO.md).
 
@@ -35,5 +35,5 @@ Xem [README của repo](../README.md#cài-và-chạy-thử-không-cần-tải-d�
 
 **Lộ trình kỹ thuật:** Chốt nguồn và nhãn → làm sạch, chia tập → EDA trên train → hai mốc baseline và hai mô hình so sánh → chọn bằng CV trên train → đánh giá test → đưa đúng pipeline lên demo → nghiệm thu bài nộp. Nhóm có thể làm khung app, báo cáo và README song song.
 
-- **Bản tối thiểu nhóm nên nhắm tới:** Shopee Việt Nam làm nguồn chính, hai nhãn (tích cực/tiêu cực), năm biểu đồ, baseline TF-IDF + Logistic Regression, Dummy đối chứng và hai mô hình so sánh, kết quả đánh giá có phân tích lỗi, notebook hoặc mã chạy lại được, demo local, báo cáo/slide và nhật ký nhóm.
-- **Việc cần chốt với giảng viên:** yêu cầu riêng của Đề tài 10 (ngôn ngữ, nguồn, số nhãn, phân tích theo khía cạnh nếu có), mẫu báo cáo, cách chấm, thời hạn và cách nộp. Nếu phải làm nhiều sàn hoặc có nhãn trung tính, chốt theo nhánh mở rộng trong tài liệu 03. Kế hoạch đã đối chiếu trực tiếp `Huong_Dan_Do_An_CuoiKy.pdf`: yêu cầu chung ở trang 1–3, Đề tài 10 ở trang 5.
+- **Bản tối thiểu nhóm nên nhắm tới:** chỉ đánh giá Shopee Việt Nam, hai nhãn (tích cực/tiêu cực), năm biểu đồ, baseline TF-IDF + Logistic Regression, Dummy đối chứng và hai mô hình so sánh, kết quả đánh giá có phân tích lỗi, notebook hoặc mã chạy lại được, demo local, báo cáo/slide và nhật ký nhóm.
+- **Việc cần chốt với giảng viên:** yêu cầu riêng của Đề tài 10 (ngôn ngữ, nguồn, số nhãn, phân tích theo khía cạnh nếu có), mẫu báo cáo, cách chấm, thời hạn và cách nộp. Nguồn là dữ liệu được Shopee cho phép; không thay bằng dữ liệu bộ tham chiếu mà không chốt lại với giảng viên. Kế hoạch đã đối chiếu trực tiếp `Huong_Dan_Do_An_CuoiKy.pdf`: yêu cầu chung ở trang 1–3, Đề tài 10 ở trang 5.

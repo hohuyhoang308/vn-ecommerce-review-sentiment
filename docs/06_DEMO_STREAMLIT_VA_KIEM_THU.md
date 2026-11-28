@@ -8,7 +8,7 @@ Chạy `python -m streamlit run app.py` từ thư mục gốc. Mô hình và k�
 
 ## 1. Thứ tự xây app
 
-1. **Tổng quan gọn:** nêu mục đích “Phân tích cảm xúc review Shopee Việt Nam”; ghi hai nhãn, dữ liệu huấn luyện và giới hạn đối với câu trung tính, trộn ý hoặc sàn khác. Đặt mã phiên bản/mô hình đang chạy trong phần thông tin.
+1. **Tổng quan gọn:** nêu mục đích “Phân tích cảm xúc review Shopee Việt Nam”; ghi hai nhãn, dữ liệu huấn luyện và giới hạn đối với câu trung tính, trộn ý hoặc khác nhóm sản phẩm được lấy mẫu. Đặt mã phiên bản/mô hình đang chạy trong phần thông tin.
 2. **Một review:** `st.text_area`, nút Phân tích, hiện “Tích cực”/“Tiêu cực”. Khi người dùng sửa câu, kết quả cũ cần được xóa hoặc ghi rõ đó là kết quả của lần chạy trước. Dùng ví dụ tự viết có dấu, không dấu và phủ định.
 3. **CSV:** tải file UTF-8 hoặc UTF-8 BOM, bắt buộc cột `text`; có thể giữ thêm `review_id` nếu có. Giữ thứ tự hàng. Dòng rỗng nhận `status=error` và `error_reason`, vẫn phân tích các dòng còn lại. Hiện số hợp lệ/lỗi, thống kê nhãn trong các dòng hợp lệ và nút tải CSV kết quả.
 4. **Mô hình và giới hạn:** có thể để một khối cuối trang hoặc tab `Đánh giá` hiển thị bảng/ảnh đã lưu. Macro-F1 và confusion matrix lấy từ artifacts test, không tính từ CSV thiếu nhãn thật. Không cần thiết kế nhiều trang.

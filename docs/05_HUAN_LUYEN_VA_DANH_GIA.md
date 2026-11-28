@@ -27,7 +27,7 @@ Từ thư mục gốc, trong môi trường Python đã tạo theo [02](02_DANG_
 python -m pip install -r requirements.txt
 python -m pip check
 python scripts/validate_dataset.py
-python -m src.train --dataset shopee-kaggle-v1 --manifest data/processed/split_manifest.json
+python -m src.train --dataset shopee-vn-authorized-v1 --manifest data/processed/split_manifest.json
 ```
 
 `src.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
@@ -36,7 +36,7 @@ Khung hiện được kiểm tra bằng dữ liệu giả lập (`python -m unit
 
 ## 2. Độ đo phải hiểu để trả lời khi bảo vệ
 
-- **Accuracy:** số đúng chia cho tổng; hữu ích phụ, dễ bị lớp chiếm đa số chi phối. Shopee gốc có khoảng 62,1% nhãn `negative`, nên đoán toàn lớp âm có thể có accuracy quanh tỷ lệ đó dù không bắt được lớp dương. Tỷ lệ test thực tế tính sau làm sạch và chia tập.
+- **Accuracy:** số đúng chia cho tổng; dễ bị lớp nhiều mẫu chi phối. Chẳng hạn, nếu 60% tập test là tiêu cực, đoán toàn lớp tiêu cực đạt 60% accuracy nhưng không nhận ra đánh giá tích cực nào. Đây là ví dụ, không phải tỷ lệ của dữ liệu nghiên cứu.
 - **Precision lớp tiêu cực:** trong số review bị gắn cờ tiêu cực, bao nhiêu thực sự có nhãn tiêu cực. Thấp → đội xử lý xem nhiều cảnh báo sai.
 - **Recall lớp tiêu cực:** trong toàn bộ review tham chiếu tiêu cực, bắt được bao nhiêu. Thấp → bỏ sót phàn nàn.
 - **Macro-F1:** tính F1 từng lớp rồi lấy trung bình đều để cả hai nhãn có trọng số như nhau. Báo `precision`, `recall`, `F1`, `support` từng lớp và ghi cách xử lý lớp không được dự đoán (`zero_division=0`).
@@ -56,7 +56,7 @@ Dùng điểm nhất quán; ví dụ 0,05 chênh lệch F1 = 5 điểm phần tr
 - Lưu `test_predictions.csv`: `review_id`, nhãn thật, nhãn dự đoán, tên mô hình; chỉ thêm văn bản nếu quyền sử dụng cho phép. Đếm từng hướng nhầm trước.
 - Chọn khoảng **10–20 lỗi thật** theo quy tắc có thể lặp (chẳng hạn tối đa 5 mỗi hướng và thêm nhóm đặc biệt nếu thấy). Lập bảng `ID`, trích đoạn đã ẩn thông tin, nhãn thật, nhãn đoán, nhóm lỗi, lý giải và cách thử cải thiện.
 - Nhóm lỗi gợi ý: câu phủ định (“không đáng tiền”), mỉa mai (“đóng gói rất có tâm, mở ra vỡ hết”), đánh giá nhiều khía cạnh (“hàng tốt nhưng giao trễ”), teencode/không dấu, câu quá ngắn, lệch nhãn. Các ví dụ trong ngoặc là ví dụ minh họa, không ghi như mẫu sai thật.
-- Ghi hạn chế của nhãn, review trùng gần, dữ liệu chỉ trong phạm vi Shopee, và thay đổi khi thử Tiki. Không đánh giá độ chính xác trên batch không có nhãn thật; tỷ lệ nhãn dự đoán chỉ là thống kê đầu ra.
+- Ghi hạn chế của nhãn, review trùng gần và giới hạn khi suy rộng từ những shop/ngành hàng được phép lấy dữ liệu. Không đánh giá độ chính xác trên batch không có nhãn thật; tỷ lệ nhãn dự đoán chỉ là thống kê đầu ra.
 
 ## 4. Tệp phải bàn giao cho Nguyên
 

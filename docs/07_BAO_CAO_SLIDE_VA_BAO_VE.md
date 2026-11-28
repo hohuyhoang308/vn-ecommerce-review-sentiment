@@ -21,7 +21,7 @@ Hai tệp đều ghi **bản nháp**, chưa dùng để nộp. Không thay số 
 | 4. EDA | Ít nhất 5 hình có tên, nhãn trục, số liệu và diễn giải. Nói rõ hình nào từ train, mẫu số nào được dùng. | Tuấn Anh |
 | 5. Phương pháp | Giải thích xử lý dấu/tách từ, TF-IDF, pipeline, B0/B1/M1/M2, split, CV, tuning và tại sao macro-F1. Sơ đồ `text → tiền xử lý → TF-IDF → model → nhãn`. | Khoa + Tuấn Anh |
 | 6. Kết quả | Bảng CV và test; kết quả TF-IDF + Logistic Regression tách riêng; cấu hình chọn trước test; ma trận nhầm lẫn, precision/recall/F1/support từng lớp. | Khoa |
-| 7. Lỗi và giới hạn | Ví dụ sai đã ẩn dữ liệu nhận diện; phủ định, mỉa mai, teencode, trái sao, review lẫn hai ý. Nếu có Tiki, công bố quy trình nhãn và kết quả riêng. | Khoa + Nguyên |
+| 7. Lỗi và giới hạn | Ví dụ sai đã ẩn dữ liệu nhận diện; phủ định, mỉa mai, teencode, trái sao, review lẫn hai ý. Nêu giới hạn khung lấy mẫu trong Shopee Việt Nam. | Khoa + Nguyên |
 | 8. Triển khai (nếu làm) | App nhận text/CSV, load pipeline, 2–3 ảnh demo và bảng thử máy khác. | Nguyên |
 | 9. Kết luận | Trả lời lần lượt câu hỏi nghiên cứu bằng số thật, ghi phạm vi và hướng mở rộng. | Hoàng |
 | 10. Phân công, nguồn, phụ lục nếu cần | Đóng góp thực theo người, tên công cụ AI/cách dùng, link nguồn và thư viện; hướng dẫn tái lập hoặc mục lục file bằng chứng. | Cả nhóm |

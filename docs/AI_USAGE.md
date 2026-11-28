@@ -4,8 +4,9 @@
 
 | Ngày | Công cụ và phạm vi hỗ trợ | Kiểm chứng đã chạy / việc nhóm cần tự làm |
 |---|---|---|
-| 28/11/2026 | Codex đối chiếu đề gốc, hỗ trợ soạn [bản nháp đăng ký](02_DANG_KY_VA_KHOI_DONG.md) và kiểm tệp nguồn Shopee v1. | Đã kiểm ZIP, số nhãn và SHA-256 của tệp gốc. Hoàng cần tự đối chiếu yêu cầu và duyệt nội dung trước khi gửi; Tuấn Anh tái kiểm nguồn và tự rà nhãn. |
+| 28/11/2026 | Codex đối chiếu đề gốc, hỗ trợ soạn [bản nháp đăng ký](02_DANG_KY_VA_KHOI_DONG.md) và kiểm bộ tham chiếu Shopee v1; đây không phải dữ liệu nhóm tự thu. | Đã kiểm ZIP, số nhãn và SHA-256 của tệp gốc. Hoàng cần tự đối chiếu yêu cầu và duyệt nội dung trước khi gửi; Tuấn Anh tái kiểm nguồn và tự rà nhãn. |
 | 28/11/2026 | Codex hỗ trợ dựng khung kiểm tra hai CSV chia tập, CV/train/evaluate và bộ kiểm thử. | Đã chạy 15 kiểm thử tự động bằng dữ liệu giả lập, không có điểm Shopee. Tuấn Anh và Khoa cần đọc, chạy lại, chỉnh mã theo quyết định đã chốt và tự làm phần phân tích/diễn giải trên dữ liệu thật. |
 | 28/11/2026 | Codex hỗ trợ triển khai chức năng chuẩn bị dữ liệu, EDA, demo và kiểm thử tích hợp; soạn khung báo cáo/slide để nhóm điền bằng chứng. | Đã chạy kiểm thử tự động trên dữ liệu giả lập; chưa có kết quả Shopee. Các thành viên cần tự đọc/chỉnh mã, xác nhận mẫu nhãn, chạy lại và tự viết diễn giải trước khi nộp. |
+| 28/11/2026 | Codex đối chiếu Điều khoản Dịch vụ Shopee, đồng bộ phạm vi chỉ Shopee Việt Nam và chuẩn bị mẫu xin quyền thu thập. | Đã đọc mục 3.1; chưa gửi yêu cầu và chưa thu trực tiếp. Nhóm cần xin và lưu quyền sử dụng trước khi lấy dữ liệu thật. |
 
 Chưa ghi nhận người trong nhóm đã kiểm chéo các mục trên. Khi có người kiểm, bổ sung tên, lệnh kiểm, commit và phần do thành viên tự thực hiện; không copy thông tin nhận diện hay nguyên văn review vào tài liệu này.

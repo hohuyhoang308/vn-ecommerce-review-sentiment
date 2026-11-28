@@ -114,7 +114,7 @@ def prepare(source: Path, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/raw/shopee_reviews_dataset.jsonl"))
+    parser.add_argument("--input", type=Path, default=Path("data/raw/shopee_authorized_labeled.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     args = parser.parse_args()
     try:

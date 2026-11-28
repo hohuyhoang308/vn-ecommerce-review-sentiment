@@ -1,57 +1,29 @@
-# 03 — Lấy dữ liệu từ sàn Việt Nam, kiểm nhãn và chia tập
+# 03 — Thu thập, gán nhãn và chia tập dữ liệu Shopee Việt Nam
 
 [← Về mục lục](README.md) · [Tiếp: EDA →](04_EDA_VA_TIEN_XU_LY.md)
 
-**Chủ trì:** Trần Tuấn Anh. **Bàn giao:** `docs/DATA_CARD.md`, `artifacts/data/cleaning_log.csv`, `data/processed/{train,test}.csv` và `split_manifest.json` cho Khoa.
+**Phạm vi:** chỉ đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. **Trạng thái:** chưa thu trực tiếp bản ghi nào và chưa có quyền thu thập được xác nhận. Bàn giao sau khi có nguồn: [Data Card](DATA_CARD.md), nhật ký làm sạch, manifest và train/test.
 
-## 1. Chốt nguồn theo thứ tự này
+## 1. Kênh thu thập trực tiếp và quyền sử dụng
 
-| Nguồn | Có gì | Cách dùng |
-|---|---|---|
-| [Shopee Việt Nam — Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) | Bản v1, 9.599 đánh giá. Xem [kết quả kiểm tra tệp gốc](#kết-quả-kiểm-tra-tệp-gốc). | **Nguồn chính.** Giữ `label` sẵn có, dùng `review` làm đầu vào. Tác giả mô tả nhãn dựa trên nội dung; không khẳng định nhãn do người gán khi chưa có bằng chứng. Không dùng file `aug_unaccented_reviews.jsonl` ở vòng đầu. |
-| [Tiki Cleaned Book Reviews — Kaggle](https://www.kaggle.com/datasets/jyang10/tiki-cleaned-book-reviews) | Đã mở ZIP: `train_clean.json`, `val_clean.json`, `test_clean.json` có lần lượt 9.360, 2.009, 2.005 dòng; có `content`, `review_id`, `sentiment_llm` và các cột khía cạnh. Trang công bố CC0. | **Mở rộng thử ngoài nguồn.** Review sách là miền khác; đọc hướng dẫn/nhãn và ưu tiên gán tay một mẫu để có nhãn tham chiếu đáng tin hơn. |
-| [Điện Máy Xanh / Thế Giới Di Động — Hugging Face](https://huggingface.co/datasets/p-storm/vietnamese-electronics-product-reviews) | Trang nguồn ghi 24.930 review Điện Máy Xanh, 7.169 review Thế Giới Di Động; có `text`, `rating`, `source`. Trang công bố Apache 2.0. | Dự phòng nếu cần thử ba lớp dựa trên số sao và được duyệt. Đây là **web bán lẻ**, dùng để mở rộng dữ liệu Việt; nếu yêu cầu hai sàn TMĐT, ưu tiên Shopee + Tiki. |
+- [Điều khoản Dịch vụ Shopee, mục 3.1](https://help.shopee.vn/portal/4/article/77243) yêu cầu đồng ý trước bằng văn bản để thu thập hoặc sao chép nội dung, tự động hay thủ công. `robots.txt`, sitemap hoặc trang mở được không thay thế sự đồng ý này. Không chạy crawler, dùng API nội bộ hoặc vượt chặn để lấy dữ liệu.
+- Hỏi Shopee về **kênh được phép** (tệp xuất hoặc tích hợp chính thức) và phạm vi shop/sản phẩm/thời gian được cấp. Nếu dùng [Shopee Open Platform](https://open.shopee.com/), phải xác nhận tính sẵn có tại Việt Nam, quyền lấy đánh giá và điều kiện dùng cho nghiên cứu; việc một shop đồng ý không thay cho quyền cần có từ Shopee. Không cam kết có endpoint hay quyền truy cập nếu chưa xác nhận.
+- Lưu văn bản cho phép và thông tin nguồn nội bộ. Xác nhận riêng quyền lưu, dùng để huấn luyện, trích ngắn và chia sẻ; không đưa bản ghi, ID nguồn, thông tin tài khoản hay bí mật API lên Git. Chỉ công bố số liệu tổng hợp nếu quyền cho phép.
 
-Lazada và TikTok Shop có thể nêu như hướng phát triển. Chỉ đưa logo/tên nguồn vào danh sách “đã phân tích” sau khi nhóm thực sự có dữ liệu, biết nguồn và làm xong phép thử. Trước khi đưa dữ liệu vào ZIP/Git, ghi điều kiện sử dụng do bên đăng công bố và kiểm quyền chia sẻ lại của dữ liệu gốc; nếu chưa rõ, nộp link + lệnh chuẩn bị + mẫu do nhóm tự viết. Bỏ thông tin nhận diện không cần thiết trong ví dụ báo cáo và ảnh demo.
+**Mẫu xin phép** (chưa gửi): “Nhóm em thực hiện đồ án phân loại cảm xúc đánh giá sản phẩm tiếng Việt trên Shopee Việt Nam. Nhóm xin Shopee hướng dẫn và đồng ý bằng văn bản cho việc nhận nội dung đánh giá và điểm sao qua kênh được hỗ trợ, chỉ trong phạm vi sản phẩm/shop và thời gian Shopee cho phép. Nhóm không cần tên tài khoản, ảnh, thông tin đơn hàng hay thông tin liên hệ; dữ liệu được dùng nội bộ và chỉ công bố kết quả tổng hợp nếu được phép. Xin Shopee cho biết kênh lấy dữ liệu, giới hạn và điều kiện sử dụng.”
 
-## 2. Tải Shopee và kiểm ngay trong buổi đầu
+## 2. Lấy mẫu và gán nhãn khi có quyền
 
-1. Mở trang Kaggle, bấm **Download**; đăng nhập nếu được yêu cầu. Nếu nhóm dùng Kaggle CLI đã cấu hình, lệnh tham khảo: `kaggle datasets download -d dduongdev/shopee-vietnamese-product-reviews-sentiment -p data/raw --unzip`. Không đưa token vào repo.
-2. Giải nén file `shopee_reviews_dataset.jsonl` vào `data/raw/` của repo nhóm. File tăng cường có thể chứa biến thể từ cùng review, không nối vào dữ liệu gốc.
-3. Chạy đoạn sau trong notebook hoặc từ thư mục gốc. Số dòng kiểm trên ZIP chỉ để đối chiếu phiên bản; nếu kết quả khác, ghi phiên bản và kiểm lại file thay vì sửa số trong báo cáo cho khớp.
+1. Chốt ngành hàng, khoảng thời gian, danh sách sản phẩm đủ điều kiện và cách chọn mẫu trước khi lấy. Chọn nhiều sản phẩm trong phạm vi được phép; đừng chỉ lấy review nổi bật hoặc ưu tiên hai cực sao. Ghi số mẫu trước/sau lọc, mức thiếu, tiêu chí văn bản tiếng Việt và giới hạn đại diện.
+2. Giữ nội dung đã rà và ẩn thông tin nhận diện, một ID nội bộ ổn định để nhận ra bản ghi trùng, và điểm sao nếu có. Không giữ tên, ảnh, đường dẫn hồ sơ, điện thoại, địa chỉ hay mã đơn. Trường ngành hàng hoặc thời gian thô chỉ giữ nội bộ nếu thực sự cần và được phép.
+3. Lưu tệp `data/raw/shopee_authorized_unlabeled.jsonl` dạng JSONL UTF-8, mỗi dòng có `id` (chuỗi ID nội bộ), `review` (nội dung đã rà) và `rating` (số nguyên 1–5 hoặc `null`). Chạy `python -m src.label_reviews export` để tạo hai phiếu CSV trong `data/raw/annotation/`. Hai người gán độc lập trên cùng tập; phiếu không hiển thị sao. Gán `positive` nếu nội dung nhìn chung hài lòng, `negative` nếu nhìn chung không hài lòng, `neutral` nếu trung tính rõ, hoặc `unclear` nếu mơ hồ/khen chê ngang nhau.
+4. Chạy `python -m src.label_reviews combine`. Nếu tạo `adjudication.csv`, người thứ ba phân xử rồi chạy lại. Các dòng còn `neutral` hoặc `unclear` không vào bài toán hai lớp. Không sửa nhãn vì mô hình đoán khác. Kết quả gồm `data/raw/shopee_authorized_labeled.jsonl` (thêm `label`) và `data/raw/annotation_summary.json` (mức đồng thuận, Cohen's kappa, số bỏ và hash). Ghi quy trình và số liệu tổng hợp vào Data Card; không đưa phiếu có review thật lên Git.
 
-```python
-from pathlib import Path
-import pandas as pd
+Nếu kênh được phép xuất CSV, có thể chuẩn hóa thành CSV UTF-8/BOM có cột `id,review,rating` (bỏ trống sao nếu thiếu), rồi truyền `--input data/raw/shopee_authorized_unlabeled.csv` **trước** `export` và `combine`. Các lệnh chỉ xử lý tệp cục bộ, không lấy dữ liệu trên mạng.
 
-path = Path('data/raw/shopee_reviews_dataset.jsonl')
-raw = pd.read_json(path, lines=True, dtype={'id': 'string'})
-required = {'id', 'review', 'rating', 'label'}
-assert required <= set(raw.columns), f'Thiếu cột: {required - set(raw.columns)}'
-print(raw.shape)
-print(raw.dtypes)
-print(raw[['id', 'review', 'rating', 'label']].isna().sum())
-print(raw['label'].value_counts(dropna=False))
-print(raw['rating'].value_counts(dropna=False).sort_index())
-print('ID trùng:', raw['id'].duplicated().sum())
-```
+### Kết quả kiểm tra tệp gốc tham chiếu
 
-4. Lấy mẫu khoảng 40–60 review (cân bằng nhãn; có câu rất ngắn, câu phủ định, câu sao lệch nhãn) xem nội bộ. Hai người đọc độc lập một phần. Ghi số mẫu thấy nhãn rõ ràng, mơ hồ, hoặc có khả năng lệch; không chỉnh chọn lọc nhãn test sau khi xem mô hình chạy.
-5. Lập `DATA_CARD.md`: URL, tác giả/bên đăng, phiên bản/ngày tải, hash tệp gốc nếu có, giấy phép công bố, đơn vị một dòng, phạm vi ngôn ngữ/sản phẩm, quy tắc nhãn, giới hạn, số dòng trước/sau lọc và quyết định chia lại.
-
-### Kết quả kiểm tra tệp gốc
-
-Kiểm tra tiền đăng ký ngày **28/11/2026**: đọc toàn bộ `shopee_reviews_dataset.jsonl` trong ZIP của Kaggle, bản **v1** do **Duong Nguyen (`dduongdev`)** công bố ngày 24/03/2026. Kaggle ghi giấy phép **Apache 2.0**; kết quả dưới đây không xác nhận quyền phát hành lại nội dung từng review. Repo công khai chỉ lưu liên kết nguồn và số liệu tổng hợp.
-
-| Kiểm tra | Kết quả trên tệp gốc, trước làm sạch |
-|---|---|
-| Kích thước và kiểu dữ liệu | 9.599 dòng; `id`, `review`, `label` là chuỗi, `rating` là số nguyên. |
-| Nhãn có sẵn | 5.965 `negative` (62,14%); 3.634 `positive` (37,86%). |
-| Giá trị thiếu hoặc rỗng | 0 ở cả bốn cột, tính cả chuỗi chỉ có khoảng trắng. |
-| Trùng chính xác | 0 ID trùng; 0 nội dung trùng theo khóa Unicode NFC, `casefold()` và gộp khoảng trắng. Chưa kiểm tra câu gần trùng. |
-| Nhãn và điểm sao | Trong 1.782 review 3 sao, 1.691 có nhãn `negative` và 91 có nhãn `positive`. Không dùng số sao để thay nhãn; chưa đánh giá độ đúng của nhãn. |
-
-Sau khi tải và giải nén theo mục 2, dùng `Get-FileHash data/raw/shopee_reviews_dataset.jsonl -Algorithm SHA256` trong PowerShell để đối chiếu **tệp JSONL** (không phải tệp ZIP): `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Đây là kiểm tra tệp nguồn, chưa phải Data Card hoàn chỉnh, kết quả rà nhãn thủ công hay số liệu train/test.
+**Không phải dữ liệu nhóm tự thu và không trộn vào nghiên cứu này:** [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) do Duong Nguyen công bố trên Kaggle. Trước khi đổi kế hoạch, nhóm đã đọc tệp `shopee_reviews_dataset.jsonl`: 9.599 dòng gồm 5.965 `negative` và 3.634 `positive`. SHA-256 JSONL: `9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c11270`. Đây chỉ là số kiểm bộ tham chiếu, không dùng làm số cho dữ liệu trực tiếp hoặc điểm trên tập test.
 
 ## 3. Chuẩn hóa và làm sạch theo thứ tự
 
@@ -75,10 +47,4 @@ Mỗi bước ghi `bước`, `điều kiện`, `số dòng trước`, `số bị
 
 Sau khi chốt phạm vi và có tệp gốc, chạy `python -m src.prepare_data` từ thư mục gốc. Module tạo `train.csv`, `test.csv`, `cleaning_log.csv` và `split_manifest.json` trong `data/processed/`; không ghi đè kết quả đã có. Điểm sao không hợp lệ giữ trống và được đếm trong manifest; log loại dòng không chứa nội dung review. Sau đó chạy `python scripts/validate_dataset.py`. Lệnh kiểm tra schema, nhãn, số mẫu tối thiểu cho CV và trùng ID/nội dung trong hoặc giữa hai tập; chỉ in số lượng và số dòng, không in review. Lệnh không thay cho kiểm chất lượng nhãn hay câu gần trùng.
 
-## 5. Nếu muốn làm nhiều sàn hoặc giảng viên yêu cầu 3 nhãn
-
-**Shopee + Tiki (khuyến nghị khi cần hai sàn):** giữ Shopee là nguồn huấn luyện/đánh giá chính. Dùng `content` của Tiki, loại trùng với Shopee theo khóa text, chọn một mẫu theo quy tắc cố định (ví dụ lấy ngẫu nhiên 150–200 dòng, ghi seed), hai người gán độc lập `positive`, `negative`, `neutral/unclear`, người thứ ba xử lý bất đồng. Với mô hình 2 lớp, chỉ tính macro-F1 trên hai lớp tương thích; công bố bao nhiêu mẫu bị loại vì trung tính/mơ hồ, tỷ lệ đồng ý và quy mô từng lớp. Đánh giá Tiki **sau khi chốt mô hình**, không dùng để làm đẹp điểm Shopee. Nếu dùng `sentiment_llm` thay nhãn tay, phải ghi rõ đây là nhãn tạo bởi mô hình và kết quả chỉ là mức khớp với nhãn đó. Không diễn giải kết quả chênh lệch là do “chất lượng sàn”: khác danh mục (sách), thời điểm và cách gán nhãn cũng ảnh hưởng.
-
-**Nếu bắt buộc có trung tính:** chốt một bộ quy tắc 3 lớp và dùng nhất quán. Nếu đề yêu cầu sàn TMĐT, xem xét gán tay tập đủ lớn cho cả ba lớp hoặc tìm bộ Shopee/Tiki có ba nhãn đáng tin được duyệt. Đường dự phòng với Điện Máy Xanh là dùng 1–2 sao→tiêu cực, 3→trung tính, 4–5→tích cực; chỉ số khi đó đo mức khớp với **nhãn suy từ sao**, không phải cảm xúc được con người xác nhận. Không nối hai nguồn dùng hai định nghĩa nhãn khác nhau rồi báo một điểm chung. Khi đổi số lớp, cập nhật macro-F1, thứ tự nhãn, confusion matrix, app, báo cáo và mẫu demo cùng lúc.
-
-**Đủ để bàn giao:** nguồn đọc được, nhãn có định nghĩa, `X` chỉ có text, nhật ký có số dòng, train/test đã khóa và không trùng, Khoa đọc được hai file theo schema đã chốt.
+**Đủ để bàn giao:** quyền và nguồn được ghi rõ, nhãn có định nghĩa, `X` chỉ có text, nhật ký có số dòng, train/test đã khóa và không giao nhau.

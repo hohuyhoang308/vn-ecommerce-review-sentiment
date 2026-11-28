@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: dữ liệu →](03_DU_LIEU_VA_GAN_NHAN.md)
 
-**Đầu mối:** Hồ Huy Hoàng. **Trạng thái:** đã đối chiếu đề gốc và đọc được nguồn Shopee v1; chưa có xác nhận đăng ký được ghi trong repo. PDF yêu cầu nêu nguồn và ít nhất ba mục tiêu/câu hỏi trước khi triển khai (tr. 1, mục 2); năm câu hướng dẫn riêng của Đề tài 10 ở tr. 5 vẫn phải trả lời trong báo cáo và vấn đáp.
+**Đầu mối:** Hồ Huy Hoàng. **Trạng thái:** đã đối chiếu đề gốc và chốt phạm vi chỉ Shopee Việt Nam; chưa có xác nhận đăng ký hoặc quyền thu thập trực tiếp được ghi trong repo. PDF yêu cầu nêu nguồn và ít nhất ba mục tiêu/câu hỏi trước khi triển khai (tr. 1, mục 2); năm câu hướng dẫn riêng của Đề tài 10 ở tr. 5 vẫn phải trả lời trong báo cáo và vấn đáp.
 
 ## Bản nháp để Hoàng duyệt và gửi giảng viên
 
@@ -10,20 +10,20 @@
 
 > Kính chào Thầy/Cô, em là Hồ Huy Hoàng, lớp CT07PM. Nhóm em gồm Hồ Huy Hoàng, Trần Tuấn Anh, Nguyễn Hoàng Anh Khoa và Trần Trung Nguyên. Nhóm xin đăng ký Đề tài 10 — Phân tích cảm xúc bình luận, đánh giá sản phẩm.
 >
-> Nhóm đề xuất phân loại cảm xúc chung của một review tiếng Việt trên Shopee thành tích cực hoặc tiêu cực, chỉ dựa trên nội dung review. Nguồn dự kiến là [Shopee Vietnamese Product Reviews Sentiment – Kaggle](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment). Nhóm đã kiểm tra khả năng đọc tệp gốc: 9.599 review, gồm 5.965 nhãn tiêu cực và 3.634 nhãn tích cực do bộ dữ liệu cung cấp. Nhóm không lấy điểm sao làm đầu vào hay dùng điểm sao để gán lại nhãn.
+> Nhóm đề xuất phân loại cảm xúc chung của một đánh giá tiếng Việt trên **Shopee Việt Nam** thành tích cực hoặc tiêu cực, chỉ dựa vào nội dung. Nhóm xin thu thập trực tiếp qua kênh được Shopee đồng ý bằng văn bản, sau đó tự gán nhãn theo nội dung và rà thông tin riêng tư. Chưa có bản ghi trực tiếp; điểm sao không dùng để gán nhãn hay làm đầu vào mô hình.
 >
 > 1. Sau khi làm sạch, tỷ lệ nhãn và độ dài review khác nhau thế nào giữa hai lớp?
 > 2. Trên cùng cách chia và cùng độ đo macro-F1, TF-IDF + LinearSVC và TF-IDF + Complement Naive Bayes đạt kết quả ra sao so với baseline TF-IDF + Logistic Regression?
 > 3. Mô hình bỏ sót bao nhiêu review tiêu cực? Những lỗi nào liên quan đến câu phủ định, mỉa mai hoặc lẫn nhiều ý?
 > 4. Thêm cụm hai tiếng vào TF-IDF có cải thiện macro-F1 so với chỉ dùng từng tiếng không?
 >
-> Nhóm xin Thầy/Cô xác nhận còn suất đăng ký Đề tài 10 không và phạm vi một sàn, hai nhãn có sẵn, một nhãn chung cho mỗi review có phù hợp không. Nếu học phần yêu cầu nhãn trung tính, tự gán nhãn, nhiều sàn hoặc phân tích theo khía cạnh, nhóm xin biết trước để điều chỉnh. Nhờ Thầy/Cô cho nhóm xin mốc nộp, mẫu báo cáo hoặc BM06 (nếu có), yêu cầu demo và hình thức nộp. Em cảm ơn Thầy/Cô.
+> Nhóm xin Thầy/Cô xác nhận còn suất Đề tài 10 và thiết kế một sàn Shopee Việt Nam, hai nhãn do nhóm gán cho toàn đánh giá có phù hợp không. Nếu chưa được cấp quyền dữ liệu đúng hạn, nhóm xin báo lại để thống nhất phương án trước khi huấn luyện. Nhờ Thầy/Cô cho nhóm xin mốc nộp, mẫu báo cáo hoặc BM06 (nếu có), yêu cầu demo và hình thức nộp. Em cảm ơn Thầy/Cô.
 
-Hoàng bổ sung MSSV trực tiếp trong kênh đăng ký nếu được yêu cầu; không đưa MSSV, ảnh trao đổi hay thông tin liên hệ riêng vào repo công khai. Số liệu trong tin nhắn là [kiểm tra tệp gốc](03_DU_LIEU_VA_GAN_NHAN.md#kết-quả-kiểm-tra-tệp-gốc), không phải số sau làm sạch.
+**Trước khi gửi:** Hoàng kiểm mốc đăng ký và điền MSSV trực tiếp trong kênh riêng nếu cần. Không đưa MSSV, ảnh trao đổi hoặc thông tin liên hệ riêng lên repo. Xem [kế hoạch xin phép thu thập](03_DU_LIEU_VA_GAN_NHAN.md).
 
 ## Phạm vi đề xuất và cách kiểm chứng
 
-**Khuyến nghị:** Một sàn, hai nhãn, phân loại toàn review. Shopee v1 đã đọc được và có nhãn tham chiếu sẵn; giữ bài toán này để đủ thời gian đo baseline và đọc lỗi. Một review có thể vừa khen vừa chê; hai nhãn không đồng nghĩa mọi review đều rõ ràng. Chưa có bằng chứng để gọi nhãn nguồn là nhãn gán tay. Không tự xếp review 3 sao vào lớp trung tính. Nếu được yêu cầu thêm sàn, ưu tiên đánh giá riêng trên Tiki sau khi chốt mô hình Shopee; nếu bắt buộc ba nhãn hoặc nhãn theo khía cạnh, chốt lại nguồn và quy tắc nhãn trước khi chia tập.
+**Phạm vi nhóm chốt:** chỉ Shopee Việt Nam, hai nhãn cho toàn đánh giá. Hai người đọc độc lập mẫu chung; các trường hợp chưa rõ hoặc khen/chê ngang nhau được đọc lại và có thể loại với lý do ghi trước. Không tự xếp 3 sao vào nhãn trung tính hoặc lấy sao làm nhãn cảm xúc.
 
 | Câu | Bằng chứng cần có để Hoàng tổng hợp |
 |---|---|
@@ -32,7 +32,7 @@ Hoàng bổ sung MSSV trực tiếp trong kênh đăng ký nếu được yêu c
 | 3 — Đọc lỗi | Ô nhãn thật `negative`, dự đoán `positive` trong ma trận là số phàn nàn bị bỏ sót; đọc kèm recall và tổng số mẫu `negative`. Dùng lỗi thật đã ẩn thông tin; nếu không thấy ca mỉa mai rõ ràng, ghi chưa quan sát thay vì lấy ví dụ tự viết làm lỗi test. |
 | 4 — Tiếng Việt | So sánh word 1-gram với word 1–2 gram trong cùng pipeline Logistic Regression, cùng fold, giữ các lựa chọn khác cố định. Giữ dấu và từ phủ định; giải thích mặc định tách theo tiếng hoặc cụm chứ chưa phải tách từ tiếng Việt, và không suy từ điểm tổng rằng mô hình đã hiểu phủ định. |
 
-**Trước xác nhận:** Hoàng duyệt tin nhắn và gửi theo tuần giảng viên quy định; nhóm có thể kiểm tra nguồn hoặc thử môi trường bằng dữ liệu tự tạo. **Sau xác nhận:** Hoàng ghi lại phạm vi, hạn, đầu ra và phân công theo [08](08_PHAN_CONG_VA_TIEN_DO.md), rồi mới khóa split, chạy EDA/thí nghiệm chính thức và lấy số cho [báo cáo](07_BAO_CAO_SLIDE_VA_BAO_VE.md). Không ghi đăng ký thành công thay cho phản hồi thực tế.
+**Trước xác nhận:** Hoàng duyệt tin nhắn và gửi theo tuần giảng viên quy định; nhóm có thể xin quyền và thử môi trường bằng dữ liệu tự tạo. **Sau xác nhận:** Hoàng ghi lại phạm vi, hạn, đầu ra và phân công theo [08](08_PHAN_CONG_VA_TIEN_DO.md), đợi nguồn được phép cùng nhãn đã rà, rồi mới khóa split, chạy EDA/thí nghiệm chính thức và lấy số cho [báo cáo](07_BAO_CAO_SLIDE_VA_BAO_VE.md). Không ghi đăng ký thành công thay cho phản hồi thực tế.
 
 Xem [khai báo hỗ trợ AI](AI_USAGE.md) và phần Hoàng cần tự kiểm trước khi gửi.
 
