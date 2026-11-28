@@ -1,7 +1,6 @@
 # Phân tích cảm xúc đánh giá sản phẩm tiếng Việt
 
-Đề tài 10 · Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)  
-Trường Đại học Hùng Vương TP. Hồ Chí Minh · Học kỳ I, năm học 2026–2027
+Đề tài 10 · Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224)
 
 Đồ án phân loại đánh giá sản phẩm tiếng Việt thành hai nhóm **tích cực** và **tiêu cực** dựa trên nội dung. Nhóm dự kiến xây dựng bộ thí nghiệm trên dữ liệu **Shopee Việt Nam**, sau đó có thể thử trên **Tiki** để đánh giá khi đổi nguồn dữ liệu.
 
