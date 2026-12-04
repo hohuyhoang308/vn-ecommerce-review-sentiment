@@ -11,7 +11,7 @@ Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực**
 | Bộ dữ liệu chính v1 | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **9.599 review công khai, 0 review nhóm tự thu**. Nguồn: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) của Duong Nguyen (`dduongdev`), dùng nhãn bên công bố. |
 | Thí nghiệm v1 | 7.679 train / 1.920 test; 5 biểu đồ EDA trên train. Đã đánh giá bốn mô hình trên split v1. Kết quả này chỉ nói về bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
-| Bộ nộp | [Báo cáo Word](reports/Bao_cao_nhap.docx) và [slide](reports/Slide_bao_ve_nhap.pptx) là bản nháp. Chưa ghi nhận xác nhận phương án dữ liệu/lịch nộp của giảng viên. |
+| Bộ nộp | [Báo cáo Word 40 trang](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) và [slide PowerPoint 14 trang](reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx) của nhóm CT07PM đã thay thế hai bản nháp cũ. |
 
 [Checklist nộp bài](docs/09_CHECKLIST_NOP_BAI.md) · [Data Card](docs/DATA_CARD.md) · [Quy trình thu thập và gán nhãn](docs/03_DU_LIEU_VA_GAN_NHAN.md)
 

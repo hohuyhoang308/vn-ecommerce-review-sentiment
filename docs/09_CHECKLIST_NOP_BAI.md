@@ -11,7 +11,7 @@
 - [x] Đã tạo 5 biểu đồ EDA trên train và đầu ra CV/test cho Dummy, baseline TF-IDF + Logistic Regression, LinearSVC và ComplementNB. Có pipeline và ma trận của mô hình đã chốt trên train. Điểm của v1 chỉ mô tả bộ Kaggle, không phải điểm đo trên review tự thu.
 - [x] Có app và bundle v1 trong Git, mở được sau khi cài dependencies mà không cần tải dữ liệu hay train lại. Đã kiểm dự đoán câu, xử lý lỗi theo dòng và CSV đầu ra. `pip check`, 39/39 kiểm thử và smoke tích hợp giả lập đều đạt; không dùng số smoke làm kết quả đồ án.
 - [x] Có mã gán nhãn độc lập, phân xử và thống kê đồng thuận/kappa để dùng cho lô tự thu sau này; đã kiểm bằng dữ liệu giả lập, chưa thực hiện trên review tự thu thật.
-- [x] Có [báo cáo Word nháp](../reports/Bao_cao_nhap.docx), [slide nháp](../reports/Slide_bao_ve_nhap.pptx) và bảng đối chiếu 5 câu đề tài + 8 câu chung.
+- [x] Có [báo cáo Word 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) và [slide PowerPoint 14 trang](../reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx) của nhóm CT07PM, thay thế hai bản nháp cũ.
 
 ## Còn thiếu để nộp
 

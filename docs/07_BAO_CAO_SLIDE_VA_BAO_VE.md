@@ -4,12 +4,12 @@
 
 **Chủ trì:** Hồ Huy Hoàng tổng hợp. Mỗi người tự viết phần mình làm, đưa số liệu/bằng chứng cho Hoàng, đọc chéo một phần của người khác. Dùng mẫu giảng viên nếu có; đề không ấn định số trang tại mục hướng dẫn chung.
 
-## Bản nháp chỉnh sửa được
+## Báo cáo và slide của nhóm
 
-- [Báo cáo DOCX](../reports/Bao_cao_nhap.docx) đã có phần giới thiệu, tình trạng nguồn, phương pháp, bảng trống cho kết quả và mục đối chiếu năm hình. Mở bằng Word để điền số từ cùng một lần chạy và viết nhận xét của nhóm.
-- [Slide PPTX](../reports/Slide_bao_ve_nhap.pptx) có 10 slide: bài toán, nguồn, EDA, phương pháp, đánh giá, đọc lỗi, demo, kết luận và nguồn tham khảo. Chèn số/hình sau khi có kết quả thật.
+- [Báo cáo DOCX 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) theo form mẫu, có mục lục và danh mục tự động, biểu đồ dữ liệu, kết quả thực nghiệm và ảnh ứng dụng chạy thật.
+- [Slide PPTX 14 trang](../reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx) gồm một trang giới thiệu, 12 trang nội dung (mỗi thành viên ba trang) và một trang cảm ơn.
 
-Hai tệp đều là **bản nháp**, chưa đủ để nộp. Dùng artifacts của bộ chính đã đối chiếu; ghi v1 có 9.599 review Kaggle, nhãn do bên công bố cấp và 0 tự thu. Không dùng điểm smoke hoặc suy rộng điểm v1 sang mẫu tự thu. Chỉ ghi đóng góp đã thực hiện; thêm MSSV vào bản gửi riêng nếu cần.
+Hai tệp trên thay thế các bản nháp cũ. Số liệu trình bày thuộc bộ chính v1: 9.599 review Kaggle, nhãn do bên công bố cấp và 0 review tự thu. Không dùng điểm smoke hoặc suy rộng điểm v1 sang mẫu tự thu.
 
 ## 1. Dàn ý bám cấu trúc mục 7 trong PDF
 
