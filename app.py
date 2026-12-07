@@ -87,9 +87,12 @@ def evaluation_view(predictor):
     st.write(f"**{predictor.metadata.get('model_name', 'Mô hình')}**")
     st.caption(f"Dữ liệu huấn luyện: {predictor.metadata.get('dataset', 'chưa ghi nguồn')}")
     counts = predictor.metadata.get("split_lock", {}).get("train_source_counts", {})
-    if any(source in counts for source in ("kaggle_dduongdev_v1", "shopee_vn_collected")):
-        st.caption(f"Nguồn trên tập train: Kaggle — dduongdev v1: {counts.get('kaggle_dduongdev_v1', 0):,} · "
-                   f"Nhóm tự thu: {counts.get('shopee_vn_collected', 0):,}.")
+    if any(source in counts for source in ("kaggle_dduongdev_v1", "kaggle_khuongxuandinh_v1", "shopee_vn_collected")):
+        parts = [f"Kaggle — dduongdev v1: {counts.get('kaggle_dduongdev_v1', 0):,}"]
+        if counts.get("kaggle_khuongxuandinh_v1"):
+            parts.append(f"Kaggle — Khương Xuân Đinh: {counts['kaggle_khuongxuandinh_v1']:,}")
+        parts.append(f"Nhóm tự thu: {counts.get('shopee_vn_collected', 0):,}")
+        st.caption(f"Nguồn trên tập train: {' · '.join(parts)}.")
     if not predictor.metadata.get("evaluation"):
         st.info("Chưa có kết quả test đã lưu cho pipeline này.")
         return

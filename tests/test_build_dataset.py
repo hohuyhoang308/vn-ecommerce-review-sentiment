@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.build_dataset import append_collected, initialize
+from src.build_dataset import append_collected, append_public, initialize
 from src.label_reviews import DATASET, SUMMARY
-from src.prepare_data import COLLECTED_ORIGIN, MAIN_DATASET, PUBLIC_ORIGIN, prepare
+from src.prepare_data import COLLECTED_ORIGIN, MAIN_DATASET, PUBLIC_ORIGIN, PUBLIC_V2_ORIGIN, prepare
 
 
 class BuildDatasetTest(unittest.TestCase):
@@ -81,6 +81,19 @@ class BuildDatasetTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Trùng ID"):
             append_collected(self.collected, self.output)
         self.assertEqual(self.output.read_bytes(), merged)
+
+    def test_public_extra_source_can_be_appended_without_summary(self):
+        self.initialize_fixture()
+        extra = self.output.with_name("extra_public.jsonl")
+        extra_rows = [
+            {"id": "row_1", "review": "Sản phẩm tốt lắm", "rating": 5, "label": "positive"},
+            {"id": "row_2", "review": "Giao hàng chậm quá", "rating": 1, "label": "negative"},
+        ]
+        self.write(extra, extra_rows)
+        self.assertEqual(append_public(extra, self.output, origin=PUBLIC_V2_ORIGIN), 2)
+        rows = [json.loads(line) for line in self.output.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(rows[-2]["source"], PUBLIC_V2_ORIGIN)
+        self.assertEqual(rows[-2]["id"], "khuongxuandinh:row_1")
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực**
 
 | Hạng mục | Hiện trạng |
 |---|---|
-| Bộ dữ liệu chính v1 | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **9.599 review công khai, 0 review nhóm tự thu**. Nguồn: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) của Duong Nguyen (`dduongdev`), dùng nhãn bên công bố. |
-| Thí nghiệm v1 | 7.679 train / 1.920 test; 5 biểu đồ EDA trên train. Đã đánh giá bốn mô hình trên split v1. Kết quả này chỉ nói về bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
+| Bộ dữ liệu chính v2 | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **11.907 review công khai (9.599 `kaggle_dduongdev_v1` + 2.308 `kaggle_khuongxuandinh_v1`), 0 review nhóm tự thu**. Nguồn 1: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) (`dduongdev`, nhãn có sẵn). Nguồn 2: [Shopee and tiki reviews _ vietnamese version](https://www.kaggle.com/datasets/khngxuninh/shopee-and-tiki-reviews-vietnamese-version) (Khương Xuân Đinh, nhãn quy đổi từ 1–2 / 4–5 sao, bỏ 3 sao và trùng lặp). |
+| Thí nghiệm v1 & v2 | `v1` (khóa trong `artifacts/`): 7.679 train / 1.920 test (Macro-F1 `0.9378`). `v2` (cục bộ tại `artifacts/v2/`): 9.525 train / 2.382 test (Macro-F1 `0.9355`). Kết quả này chỉ nói về các bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
 | Bộ nộp | [Báo cáo Word 40 trang](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) và [slide PowerPoint 14 trang](reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx) của nhóm CT07PM đã thay thế hai bản nháp cũ. |
 
