@@ -4,7 +4,7 @@
 
 **Chủ trì:** Trần Trung Nguyên. **Đã có:** giao diện React, API FastAPI, CSV tự viết và mô hình v1 kèm bảng điểm và ma trận trong Git; không cần tải dữ liệu để mở demo. Tab đánh giá cho biết phiên bản và số dòng theo nguồn trên train nếu có metadata; không đồng nhất số train với tổng corpus. **Còn thiếu:** nghiệm thu độc lập, lưu bằng chứng và ảnh của bản sẽ nộp.
 
-Cài Python và Node.js theo [README](../README.md#cài-và-kiểm-thử). Mở hai terminal: chạy `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000` từ thư mục gốc bằng Python của `.venv`; chạy `npm ci` rồi `npm run dev` trong `frontend/`. Giao diện ở [localhost:5173](http://localhost:5173), tài liệu API ở [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Vite chuyển các yêu cầu `/api` sang backend.
+Cài Python và Node.js theo [README](../README.md#cài-và-kiểm-thử). Mở hai terminal: chạy `python -m uvicorn reviewscope.api.main:app --host 127.0.0.1 --port 8000` từ thư mục gốc bằng Python của `.venv`; chạy `npm ci` rồi `npm run dev` trong `frontend/`. Giao diện ở [localhost:5173](http://localhost:5173), tài liệu API ở [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Vite chuyển các yêu cầu `/api` sang backend.
 
 API mặc định đọc mô hình và kết quả v1 trong `artifacts/`. Để thử lượt chạy khác, đặt `SENTIMENT_ARTIFACTS` trỏ đến thư mục có pipeline, metadata và kết quả của cùng lượt, rồi khởi động lại API. Khi thiếu pipeline, vẫn tải được CSV mẫu và API báo không thể dự đoán; khi chỉ thiếu kết quả đánh giá, dự đoán vẫn chạy được.
 
@@ -32,7 +32,7 @@ A04,""
 A05,"khong nhu mo ta, that vong"
 ```
 
-Đầu ra: `review_id` (nếu có), `text`, `predicted_label`, `status`, `error_reason`. CSV xuất theo UTF-8 BOM; ô giống công thức bảng tính được thêm dấu nháy đơn để mở an toàn. Hai câu rõ ý ở đầu dùng để giải thích; nếu model dự đoán sai, dùng làm bài học về giới hạn. Không hard-code nhãn để demo trông đúng.
+Đầu ra: `review_id` (nếu có), `text`, `predicted_label`, `status`, `error_reason`. Giao diện tải toàn bộ kết quả đã nhận, kể cả khi đang lọc hoặc API tạm gián đoạn. API cũng phục vụ CSV trực tiếp qua `POST /api/predict/batch?format=csv`. CSV xuất theo UTF-8 BOM; ô giống công thức bảng tính được thêm dấu nháy đơn để mở an toàn. Hai câu rõ ý ở đầu dùng để giải thích; nếu model dự đoán sai, dùng làm bài học về giới hạn. Không hard-code nhãn để demo trông đúng.
 
 ## 3. Bảng kiểm nghiệm thu có người khác chạy
 
@@ -44,6 +44,8 @@ A05,"khong nhu mo ta, that vong"
 | CSV mẫu | 5 hàng đầu ra, 4 hợp lệ và 1 lỗi; thứ tự ID giữ nguyên, dấu tiếng Việt đọc lại được. |
 | CSV thiếu `text`, tệp hỏng, quá giới hạn | Có thông báo cụ thể, app vẫn dùng tiếp được sau khi sửa. |
 | Upload CSV có dấu phẩy/dòng xuống trong trường được trích dẫn | Parser không làm tăng sai số hàng; hiển thị/ghi được nội dung. |
+| Thả nhiều CSV cùng lúc | Báo chỉ nhận một tệp; vẫn có thể chọn lại tệp hợp lệ. |
+| Số liệu đánh giá thiếu hoặc lệch ma trận | Báo chưa có kết quả, cho tải lại; dự đoán vẫn hoạt động. |
 | Pipeline thiếu hoặc không tải được | Thông báo cách tạo/nạp model theo README, không hiện kết quả giả. |
 | Chạy máy khác | Cài theo requirements, nạp cùng pipeline, chạy demo local, tải CSV được. |
 

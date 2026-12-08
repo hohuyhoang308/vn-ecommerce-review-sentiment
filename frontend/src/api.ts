@@ -72,7 +72,6 @@ export const api = {
     method: 'POST', body: JSON.stringify({ text }), headers: { 'Content-Type': 'application/json' }, signal,
   }),
   batch: (file: File, signal: AbortSignal) => json<BatchResult>('/predict/batch', csvBody(file, signal)),
-  exportBatch: async (file: File, signal: AbortSignal) => (await request('/predict/batch?format=csv', csvBody(file, signal))).blob(),
   sample: '/api/sample.csv',
 }
 

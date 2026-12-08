@@ -1,6 +1,6 @@
 # 01 — Yêu cầu chính thức của Đề tài 10
 
-[← Về mục lục](README.md) · [Tiếp: đăng ký và khởi động →](02_DANG_KY_VA_KHOI_DONG.md)
+[← Về mục lục](README.md) · [Tiếp: dữ liệu và gán nhãn →](03_DU_LIEU_VA_GAN_NHAN.md)
 
 **Nguồn chính:** `Huong_Dan_Do_An_CuoiKy.pdf` (bản local), học phần Lập trình cho Trí tuệ nhân tạo và Khoa học dữ liệu (04224). Phần A và câu hỏi chung ở trang 1–3; câu hỏi Đề tài 10 ở trang 5. Lịch chính thức và thang điểm chi tiết BM06 theo giảng viên.
 
@@ -35,8 +35,8 @@ Dùng hai bảng trên làm danh sách 13 mục khi duyệt báo cáo. Mỗi câ
 
 | Vị trí trong PDF | Việc phải chuẩn bị | Bằng chứng nhóm dự kiến tạo |
 |---|---|---|
-| Tr. 1, mục 1–2 — Mục tiêu và đăng ký | Vận dụng quy trình học phần từ dữ liệu đến trình bày (CLO1–CLO5). Chọn một đề tài, nhóm 3–5 người, nêu nguồn và ít nhất 3 mục tiêu/câu hỏi để giảng viên xác nhận trước khi triển khai. PDF gợi ý mỗi đề tài không quá 1–2 nhóm theo sắp xếp của giảng viên. | Nhóm 4 người, đề cương [02](02_DANG_KY_VA_KHOI_DONG.md), phản hồi giảng viên, phân công và nhật ký. |
-| Tr. 1, bước 1 — Xác định bài toán | Nêu loại bài toán, nhãn, tiêu chí thành công và baseline. | Đề cương [02](02_DANG_KY_VA_KHOI_DONG.md) và phần Giới thiệu của báo cáo. |
+| Tr. 1, mục 1–2 — Mục tiêu và đăng ký | Vận dụng quy trình học phần từ dữ liệu đến trình bày (CLO1–CLO5). Chọn một đề tài, nhóm 3–5 người, nêu nguồn và ít nhất 3 mục tiêu/câu hỏi để giảng viên xác nhận trước khi triển khai. PDF gợi ý mỗi đề tài không quá 1–2 nhóm theo sắp xếp của giảng viên. | Nhóm 4 người, phạm vi ở mục 4 bên dưới; xác nhận học phần và phân công theo [checklist](09_CHECKLIST_NOP_BAI.md). |
+| Tr. 1, bước 1 — Xác định bài toán | Nêu loại bài toán, nhãn, tiêu chí thành công và baseline. | Phạm vi ở mục 4 bên dưới và phần Giới thiệu của báo cáo. |
 | Tr. 1, bước 2 — Thu thập, tìm hiểu | Nguồn hợp pháp và kiểm chứng được; số dòng/cột, kiểu và tỷ lệ thiếu theo cột. | Data Card và bảng thống kê gốc trong [03](03_DU_LIEU_VA_GAN_NHAN.md). |
 | Tr. 1, bước 3 — Làm sạch | Kiểm tra thiếu, sai kiểu, trùng, ngoại lai; ghi từng quyết định và lý do. | `cleaning_log.csv` và tổng số dòng trước/sau, theo [03](03_DU_LIEU_VA_GAN_NHAN.md). |
 | Tr. 1, bước 4 — EDA | Ít nhất **5 biểu đồ** đủ nhãn, mỗi hình có nhận định. | Notebook, hình và dữ liệu nguồn theo [04](04_EDA_VA_TIEN_XU_LY.md). |
@@ -45,7 +45,7 @@ Dùng hai bảng trên làm danh sách 13 mục khi duyệt báo cáo. Mỗi câ
 | Tr. 1, bước 7; tr. 2, mục 5 — Đánh giá | Giải thích độ đo phù hợp, có ma trận nhầm lẫn, CV và tuning trong pipeline. Cố định seed, ghi phiên bản. | Bảng CV/test, cấu hình đã chọn, phiên bản và confusion matrix theo [05](05_HUAN_LUYEN_VA_DANH_GIA.md). |
 | Tr. 1, bước 8 — Phân tích lỗi | Xem mẫu sai, hạn chế và hướng cải tiến. | `error_analysis.md` có ví dụ thật, nhóm lỗi và đề xuất. |
 | Tr. 1, bước 9; tr. 2, mục 4, 8 — Demo | Xây Streamlit/FastAPI là tùy chọn; nếu có, lưu cả pipeline bằng joblib. Mục chấm trình bày có demo trực tiếp; khuyến nghị chuẩn bị demo local. Link công khai được khuyến khích. | [06](06_DEMO_WEB_VA_KIEM_THU.md), app, model, CSV mẫu, kiểm trên máy khác. |
-| Tr. 2, bước 10; mục 7–9 — Viết và bảo vệ | Viết báo cáo, chuẩn bị trình bày, demo, vấn đáp; từng người bảo vệ phần đóng góp và hiểu toàn bài. Mốc cụ thể theo lịch giảng viên. | [07](07_BAO_CAO_SLIDE_VA_BAO_VE.md), báo cáo, slide, lịch phân công [08](08_PHAN_CONG_VA_TIEN_DO.md). |
+| Tr. 2, bước 10; mục 7–9 — Viết và bảo vệ | Viết báo cáo, chuẩn bị trình bày, demo, vấn đáp; từng người bảo vệ phần đóng góp và hiểu toàn bài. Mốc cụ thể theo lịch giảng viên. | [07](07_BAO_CAO_SLIDE_VA_BAO_VE.md), báo cáo, slide, [phân công và bàn giao](09_CHECKLIST_NOP_BAI.md#phân-công-và-bàn-giao). |
 | Tr. 2, mục 4 — Gói nộp | Báo cáo PDF **hoặc** DOCX, slide; notebook **hoặc** module chạy từ đầu đến cuối, `requirements.txt`, `README.md`, dữ liệu **hoặc** link; nộp Git **hoặc** ZIP và chạy trên môi trường sạch. Mô hình đã lưu nếu có demo. | [09](09_CHECKLIST_NOP_BAI.md) và nhật ký chạy sạch. |
 | Tr. 2, mục 6 — Liêm chính | Ghi công cụ AI và cách dùng; không nộp bài có mã nguồn hoặc phân tích do AI làm toàn bộ; từng người giải thích và sửa mã. Dữ liệu hợp pháp, tôn trọng quyền riêng tư, ghi nguồn. | `docs/AI_USAGE.md`, `docs/TEAM_LOG.md`, trích nguồn, review và luyện sửa mã. |
 

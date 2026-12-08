@@ -1,15 +1,15 @@
 # 07 — Báo cáo, slide và luyện bảo vệ
 
-[← Về mục lục](README.md) · [Tiếp: phân công →](08_PHAN_CONG_VA_TIEN_DO.md)
+[← Về mục lục](README.md) · [Tiếp: checklist và phân công →](09_CHECKLIST_NOP_BAI.md)
 
 **Chủ trì:** Hồ Huy Hoàng tổng hợp. Mỗi người tự viết phần mình làm, đưa số liệu/bằng chứng cho Hoàng, đọc chéo một phần của người khác. Dùng mẫu giảng viên nếu có; đề không ấn định số trang tại mục hướng dẫn chung.
 
 ## Báo cáo và slide của nhóm
 
-- [Báo cáo DOCX 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) theo form mẫu, có mục lục và danh mục tự động, biểu đồ dữ liệu, kết quả thực nghiệm và ảnh ứng dụng chạy thật.
+- [Báo cáo PDF 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pdf) · [Bản Word chỉnh sửa](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) theo form mẫu, có mục lục và danh mục tự động, biểu đồ dữ liệu, kết quả thực nghiệm và ảnh ứng dụng chạy thật.
 - [Slide PPTX 14 trang](../reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx) gồm một trang giới thiệu, 12 trang nội dung (mỗi thành viên ba trang) và một trang cảm ơn.
 
-Hai tệp trên thay thế các bản nháp cũ. Số liệu trình bày thuộc bộ chính v1: 9.599 review Kaggle, nhãn do bên công bố cấp và 0 review tự thu. Không dùng điểm smoke hoặc suy rộng điểm v1 sang mẫu tự thu.
+Báo cáo và slide đã cập nhật kiến trúc React + FastAPI và ba ảnh demo thực tế. Số liệu trình bày thuộc bộ chính v1: 9.599 review Kaggle, nhãn do bên công bố cấp và 0 review tự thu. Không dùng điểm smoke hoặc suy rộng điểm v1 sang mẫu tự thu.
 
 ## 1. Dàn ý bám cấu trúc mục 7 trong PDF
 
@@ -22,7 +22,7 @@ Hai tệp trên thay thế các bản nháp cũ. Số liệu trình bày thuộc
 | 5. Phương pháp | Giải thích xử lý dấu/tách từ, TF-IDF, pipeline, B0/B1/M1/M2, split, CV, tuning và tại sao macro-F1. Sơ đồ `text → tiền xử lý → TF-IDF → model → nhãn`. | Khoa + Tuấn Anh |
 | 6. Kết quả | Bảng CV và test; kết quả TF-IDF + Logistic Regression tách riêng; cấu hình chọn trước test; ma trận nhầm lẫn, precision/recall/F1/support từng lớp. | Khoa |
 | 7. Lỗi và giới hạn | Ví dụ sai đã ẩn dữ liệu nhận diện; phủ định, mỉa mai, teencode, trái sao, review lẫn hai ý. Nêu giới hạn khung lấy mẫu trong Shopee Việt Nam. | Khoa + Nguyên |
-| 8. Triển khai (nếu làm) | App nhận text/CSV, load pipeline, 2–3 ảnh demo và bảng thử máy khác. | Nguyên |
+| 8. Triển khai (nếu làm) | React nhận câu/CSV, FastAPI nạp pipeline v1, ảnh demo thật và bảng ca kiểm thử. | Nguyên |
 | 9. Kết luận | Trả lời lần lượt câu hỏi nghiên cứu bằng số thật, ghi phạm vi và hướng mở rộng. | Hoàng |
 | 10. Phân công, nguồn, phụ lục nếu cần | Đóng góp thực theo người, tên công cụ AI/cách dùng, link nguồn và thư viện; hướng dẫn tái lập hoặc mục lục file bằng chứng. | Cả nhóm |
 
@@ -35,7 +35,7 @@ Gợi ý **10–12 slide** tùy thời gian giảng viên: (1) tên đề tài v
 | Người | Đoạn trình bày chính | Việc tự luyện trên máy |
 |---|---|---|
 | Hồ Huy Hoàng | Bài toán, câu hỏi, phạm vi, tiêu chí và kết luận. | Tìm một số trong báo cáo rồi chỉ file/thí nghiệm gốc sinh số đó. |
-| Trần Tuấn Anh | Nguồn, nhãn, làm sạch, biểu đồ và khác biệt tiếng Việt. | Mở notebook, tính lại số dòng/thiếu hoặc vẽ lại một hình; giải thích một quy tắc lọc. |
+| Trần Tuấn Anh | Nguồn, nhãn, làm sạch, biểu đồ và khác biệt tiếng Việt. | Chạy lại module EDA, kiểm số dòng/thiếu hoặc vẽ lại một hình; giải thích một quy tắc lọc. |
 | Nguyễn Hoàng Anh Khoa | Baseline LR, TF-IDF, split/CV/tuning, macro-F1 và lỗi. | Sửa một cấu hình trên train, chạy thử, nêu tác động và vì sao không xem test. |
 | Trần Trung Nguyên | Demo, kiểm thử và lỗi thực tế/giới hạn. | Chạy app, thử CSV lỗi, sửa một thông báo và kiểm lại. |
 

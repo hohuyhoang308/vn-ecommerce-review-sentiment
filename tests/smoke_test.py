@@ -67,7 +67,7 @@ def fill_sheet(path, labels):
 def annotate(raw, root):
     labels = fixture(raw)
     directory, labeled = root / "annotations", root / "labeled"
-    args = ("-m", "src.label_reviews", "--input", raw, "--annotation-dir", directory)
+    args = ("-m", "reviewscope.dataset.label_reviews", "--input", raw, "--annotation-dir", directory)
     run("Export blind review sheets", *args, "export")
     require("rating" not in read_rows(directory / "annotator_a.csv")[0], "First sheet exposes rating.")
     require("rating" not in read_rows(directory / "annotator_b.csv")[0], "Second sheet exposes rating.")
@@ -168,7 +168,7 @@ def check_evaluation(artifacts, train, test):
 def check_demo(artifacts, test):
     import io
 
-    from src.predict import classify_reviews, export_reviews, load_predictor, read_reviews
+    from reviewscope.ml.predict import classify_reviews, export_reviews, load_predictor, read_reviews
 
     predictor = load_predictor(artifacts)
     refs = predictor.metadata["evaluation"]
@@ -197,20 +197,20 @@ def smoke(root):
     processed, artifacts = root / "processed", root / "artifacts"
     train, test, eda = processed / "train.csv", processed / "test.csv", artifacts / "eda"
     source = annotate(root / "unlabeled_fixture.jsonl", root)
-    run("Prepare synthetic split", "-m", "src.prepare_data", "--input", source, "--output-dir", processed)
+    run("Prepare synthetic split", "-m", "reviewscope.dataset.prepare_data", "--input", source, "--output-dir", processed)
     check_split(source, processed)
-    run("Validate split", ROOT / "scripts" / "validate_dataset.py", "--train", train, "--test", test)
-    run("EDA on train only", "-m", "src.eda", "--train", train, "--output-dir", eda)
+    run("Validate split", "-m", "reviewscope.dataset.validate_dataset", "--train", train, "--test", test)
+    run("EDA on train only", "-m", "reviewscope.ml.eda", "--train", train, "--output-dir", eda)
     check_eda(eda, train)
-    run("Select from train only", "-m", "src.train", "--train", train,
+    run("Select from train only", "-m", "reviewscope.ml.train", "--train", train,
         "--output-dir", artifacts, "--dataset", DATASET,
         "--manifest", processed / "split_manifest.json")
     require(not (artifacts / "test_metrics.csv").exists(), "Training produced test metrics.")
-    run("Evaluate locked test", "-m", "src.evaluate", "--train", train,
+    run("Evaluate locked test", "-m", "reviewscope.ml.evaluate", "--train", train,
         "--test", test, "--output-dir", artifacts)
     check_evaluation(artifacts, train, test)
     run("Load exported pipeline through the demo in a fresh process", "-c",
-        "import sys; from pathlib import Path; from scripts.smoke_test import check_demo; "
+        "import sys; from pathlib import Path; from tests.smoke_test import check_demo; "
         "check_demo(Path(sys.argv[1]), Path(sys.argv[2]))", artifacts, test)
 
 

@@ -14,12 +14,12 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 
-from src.predict import MAX_CSV_BYTES, Predictor, classify_reviews, export_reviews, load_predictor, read_reviews
+from reviewscope.ml.predict import MAX_CSV_BYTES, Predictor, classify_reviews, export_reviews, load_predictor, read_reviews
 
 from .evidence import model_info, read_evaluation
 from .schemas import BatchResult, BatchSummary, Evaluation, ModelInfo, Prediction, ReviewInput, RuntimeInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "data" / "samples" / "reviews_sample.csv"
 MODEL_UNAVAILABLE = "Mô hình chưa sẵn sàng. Vui lòng kiểm tra cấu hình API."
 logger = logging.getLogger(__name__)
@@ -80,7 +80,7 @@ def predict(body: ReviewInput, request: Request) -> Prediction:
 
 
 @router.post(
-    "/predict/batch", response_model=BatchResult,
+    "/predict/batch", response_model=BatchResult, response_model_exclude_none=True,
     responses={200: {"content": {"text/csv": {"schema": {"type": "string"}}}}},
     openapi_extra={"requestBody": {"required": True, "content": {
         "text/csv": {"schema": {"type": "string", "format": "binary"}},

@@ -10,7 +10,7 @@ from pathlib import Path
 from sklearn.model_selection import train_test_split
 
 from .label_reviews import DATASET, SUMMARY
-from .modeling import FOLDS, LABELS, SEED, text_key, write_csv, write_json
+from reviewscope.ml.modeling import FOLDS, LABELS, SEED, text_key, write_csv, write_json
 
 COLUMNS = ("review_id", "text", "label", "source", "rating")
 REQUIRED = {"id", "review", "label", "rating"}

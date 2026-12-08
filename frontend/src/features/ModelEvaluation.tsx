@@ -8,11 +8,12 @@ const sources: Record<string, string> = {
   shopee_vn_collected: 'Nhóm tự thu',
 }
 
-export function ModelEvaluation({ evaluation, error }: { evaluation: Evaluation | null; error: string }) {
+export function ModelEvaluation({ evaluation, error, onRetry }: { evaluation: Evaluation | null; error: string; onRetry?: () => void }) {
   const selected = evaluation?.scores.find((score) => score.selected)
   if (!evaluation || !selected) return <section className="panel">
     <PanelTitle icon={BarChart3} title="Kết quả trên tập kiểm thử" />
     {error ? <ErrorMessage>{error}</ErrorMessage> : <p className="loading-copy" role="status"><Spinner />Đang tải kết quả kiểm thử…</p>}
+    {onRetry && <button type="button" className="button secondary" onClick={onRetry}>Tải lại kết quả kiểm thử</button>}
   </section>
 
   const originCounts = Object.entries(evaluation.model.train_sources)

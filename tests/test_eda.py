@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.eda import generate, phrase_stats
+from reviewscope.ml.eda import generate, phrase_stats
 
 
 class EdaTest(unittest.TestCase):

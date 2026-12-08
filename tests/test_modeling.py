@@ -12,9 +12,9 @@ from pathlib import Path
 
 import joblib
 
-from src.evaluate import evaluate
-from src.modeling import LABELS, check_disjoint, normalize_text, read_split
-from src.train import choose_model, read_split_lock, train
+from reviewscope.ml.evaluate import evaluate
+from reviewscope.ml.modeling import LABELS, check_disjoint, normalize_text, read_split
+from reviewscope.ml.train import choose_model, read_split_lock, train
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -125,7 +125,7 @@ class ModelingTest(unittest.TestCase):
             "splits": {"train": {"sha256": hashlib.sha256(self.train.read_bytes()).hexdigest()},
                        "test": {"sha256": test_hash}},
         }), encoding="utf-8")
-        self.cli("src.train", "--train", self.train, "--output-dir", self.output,
+        self.cli("reviewscope.ml.train", "--train", self.train, "--output-dir", self.output,
                  "--dataset", "synthetic-test-fixture", "--manifest", manifest)
         self.assertFalse(self.test.exists())
         self.assertFalse((self.output / "test_metrics.csv").exists())
@@ -151,7 +151,7 @@ class ModelingTest(unittest.TestCase):
             evaluate(self.train, self.test, self.output)
         self.assertFalse((self.output / "test_metrics.csv").exists())
         write_split(self.test, locked_rows)
-        self.cli("src.evaluate", "--train", self.train, "--test", self.test, "--output-dir", self.output)
+        self.cli("reviewscope.ml.evaluate", "--train", self.train, "--test", self.test, "--output-dir", self.output)
         metadata = json.loads((self.output / "metadata.json").read_text(encoding="utf-8"))
         self.assertEqual(metadata["labels"], list(LABELS))
         self.assertEqual(metadata["input_column"], "text")

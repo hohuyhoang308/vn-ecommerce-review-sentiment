@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.build_dataset import append_collected, append_public, initialize
-from src.label_reviews import DATASET, SUMMARY
-from src.prepare_data import COLLECTED_ORIGIN, MAIN_DATASET, PUBLIC_ORIGIN, PUBLIC_V2_ORIGIN, prepare
+from reviewscope.dataset.build_dataset import append_collected, append_public, initialize
+from reviewscope.dataset.label_reviews import DATASET, SUMMARY
+from reviewscope.dataset.prepare_data import COLLECTED_ORIGIN, MAIN_DATASET, PUBLIC_ORIGIN, PUBLIC_V2_ORIGIN, prepare
 
 
 class BuildDatasetTest(unittest.TestCase):
@@ -42,7 +42,7 @@ class BuildDatasetTest(unittest.TestCase):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     def initialize_fixture(self):
-        with patch("src.build_dataset.PUBLIC_SHA256", self.sha256(self.public)):
+        with patch("reviewscope.dataset.build_dataset.PUBLIC_SHA256", self.sha256(self.public)):
             return initialize(self.public, self.output)
 
     def test_public_seed_and_collected_batch_share_one_corpus(self):

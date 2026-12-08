@@ -21,16 +21,16 @@
 
 ### Chạy khung Python sau khi chốt phạm vi và split
 
-Từ thư mục gốc, trong môi trường Python đã tạo theo [02](02_DANG_KY_VA_KHOI_DONG.md), cài dependencies và kiểm tra như sau:
+Từ thư mục gốc, trong môi trường Python đã tạo theo [hướng dẫn cài đặt](../README.md#cài-và-kiểm-thử), cài dependencies và kiểm tra như sau:
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m pip check
-python scripts/validate_dataset.py
-python -m src.train --dataset shopee-vn-main-v1 --manifest data/processed/split_manifest.json
+python -m reviewscope.dataset.validate_dataset
+python -m reviewscope.ml.train --dataset shopee-vn-main-v1 --manifest data/processed/split_manifest.json
 ```
 
-`src.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m src.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
+`reviewscope.ml.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m reviewscope.ml.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
 
 Luồng v1 chạy trên [bộ chính Kaggle](../README.md#mở-app-và-tái-tạo-bộ-chính-v1). Khi điền bảng, đối chiếu `selection.json`, `test_metrics.csv` và hash manifest của đúng lượt chạy; không dùng điểm smoke hoặc suy rằng điểm v1 là điểm trên review tự thu.
 

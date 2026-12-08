@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.label_reviews import (
+from reviewscope.dataset.label_reviews import (
     ADJUDICATION,
     DATASET,
     SHEETS,

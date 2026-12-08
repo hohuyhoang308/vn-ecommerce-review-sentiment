@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, FiniteFloat
 
-from src.predict import MAX_CHARS
+from reviewscope.ml.predict import MAX_CHARS
 
 Label = Literal["negative", "positive"]
 

@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: './e2e',
   use: { baseURL: web, trace: 'retain-on-failure' },
   webServer: [
-    { command: `"${python}" -m uvicorn backend.main:app --host 127.0.0.1 --port 8100`, cwd: root, url: `${api}/api/health` },
+    { command: `"${python}" -m uvicorn reviewscope.api.main:app --host 127.0.0.1 --port 8100`, cwd: root, url: `${api}/api/health` },
     { command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort', url: web, env: { SENTIMENT_API_TARGET: api } },
   ],
 })

@@ -5,11 +5,12 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import joblib
 from sklearn.dummy import DummyClassifier
 
-from src.predict import MAX_CHARS, MAX_CSV_BYTES, MAX_ROWS, classify_reviews, export_reviews, load_predictor, read_reviews
+from reviewscope.ml.predict import MAX_CHARS, MAX_CSV_BYTES, MAX_ROWS, Predictor, classify_reviews, export_reviews, load_predictor, read_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,8 +58,28 @@ class PredictTest(unittest.TestCase):
 
     def test_corrupted_model_is_rejected_before_load(self):
         self.model.write_bytes(b"wrong bytes")
-        with self.assertRaisesRegex(ValueError, "SHA-256"):
+        with patch("reviewscope.ml.predict.joblib.load") as deserialize, self.assertRaisesRegex(ValueError, "SHA-256"):
             load_predictor(self.artifacts)
+        deserialize.assert_not_called()
+
+    def test_failed_rows_never_reach_model_and_labels_stay_aligned(self):
+        pipeline = Mock()
+        predictor = Predictor(pipeline, {})
+        bad = [{"text": "\t "}, {"text": "a" * (MAX_CHARS + 1)}]
+        self.assertEqual([row["status"] for row in classify_reviews(predictor, bad)], ["error", "error"])
+        pipeline.predict.assert_not_called()
+        pipeline.predict.return_value = ["negative", "positive"]
+        rows = classify_reviews(predictor, [{"text": "Hỏng"}, *bad, {"text": "Tốt"}])
+        pipeline.predict.assert_called_once_with(["Hỏng", "Tốt"])
+        self.assertEqual([row["predicted_label"] for row in rows], ["negative", "", "", "positive"])
+
+    def test_invalid_model_outputs_cannot_be_exported_as_predictions(self):
+        for labels in ([], ["neutral"], ["positive", "negative"]):
+            with self.subTest(labels=labels):
+                pipeline = Mock()
+                pipeline.predict.return_value = labels
+                with self.assertRaisesRegex(ValueError, "hai nhãn"):
+                    classify_reviews(Predictor(pipeline, {}), [{"text": "Good"}])
 
 
 if __name__ == "__main__":

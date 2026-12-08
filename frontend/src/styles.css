@@ -158,10 +158,10 @@ select { min-height: 44px; border: 1px solid var(--line-strong); border-radius: 
 .data-table { border-collapse: collapse; width: 100%; font-size: .8rem; text-align: left; }
 .data-table th, .data-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 .data-table thead { background: #faf9f6; }
-.data-table tr:last-child:where(tbody *) th, .data-table tr:last-child:where(tbody *) td { border-bottom: 0; }
+.data-table tbody tr:last-child > :is(th, td) { border-bottom: 0; }
 .batch-table { min-width: 480px; }
 .batch-table td:last-child { min-width: 125px; }
-.batch-table td:nth-child(2) { max-width: 180px; }
+.batch-table td:not(.review-cell):nth-child(2) { max-width: 180px; }
 .batch-table .review-cell { max-width: 440px; white-space: pre-wrap; }
 .review-cell summary { min-height: 44px; color: var(--accent); }
 .review-cell details p { margin-top: 8px; }

@@ -115,7 +115,7 @@ export function App() {
         </aside>}
         <div hidden={view !== 'phan-tich'}><SingleReview ready={ready} modelName={health?.model?.name} /></div>
         <div hidden={view !== 'csv'}><BatchReviews ready={ready} /></div>
-        <div hidden={view !== 'mo-hinh'}><ModelEvaluation evaluation={evaluation} error={evaluationError || healthError || (offline ? 'Chưa nạp được mô hình để xem đánh giá.' : '')} /></div>
+        <div hidden={view !== 'mo-hinh'}><ModelEvaluation evaluation={evaluation} onRetry={evaluationError && ready ? retry : undefined} error={evaluationError || healthError || (offline ? 'Chưa nạp được mô hình để xem đánh giá.' : '')} /></div>
         <footer className="footer"><strong>ReviewScope</strong><span>Phân tích cảm xúc · Shopee Việt Nam</span></footer>
       </main>
     </div>

@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: huấn luyện →](05_HUAN_LUYEN_VA_DANH_GIA.md)
 
-**Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `src/eda.py`, `artifacts/eda/` và mã tiền xử lý dùng chung.
+**Chủ trì:** Trần Tuấn Anh (EDA), Nguyễn Hoàng Anh Khoa (pipeline). **Đầu vào:** `train.csv`, Data Card, log làm sạch. **Bàn giao:** `reviewscope/ml/eda.py`, `artifacts/eda/` và mã tiền xử lý dùng chung.
 
 **Trạng thái:** đã có module và đã xuất đủ 5 hình trên bộ Shopee Kaggle. Chỉ dùng EDA khớp split của bản được chốt; nhóm cần đối chiếu số và tự viết nhận xét.
 
@@ -20,7 +20,7 @@ Thêm bảng chất lượng dữ liệu (giá trị thiếu/sai, trùng, loại
 
 **Mẫu câu để điền sau khi chạy:** “Trong [N] review train, lớp [tên] chiếm [x]%. Khoảng cách [y] điểm phần trăm giữa hai lớp cho thấy accuracy riêng lẻ có thể che khuất lỗi của lớp ít mẫu.” Không dùng tổng 9.599 dòng của tệp nguồn thay cho số train sau làm sạch.
 
-Chạy `python -m src.eda` sau khi chuẩn bị train. Module chỉ đọc `data/processed/train.csv`, tạo 5 ảnh, 5 CSV và `summary.md` trong `artifacts/eda/`. Cụm hai tiếng cần tối thiểu 5 review; không công bố cụm có thông tin nhận diện dù vượt ngưỡng.
+Chạy `python -m reviewscope.ml.eda` sau khi chuẩn bị train. Module chỉ đọc `data/processed/train.csv`, tạo 5 ảnh, 5 CSV và `summary.md` trong `artifacts/eda/`. Cụm hai tiếng cần tối thiểu 5 review; không công bố cụm có thông tin nhận diện dù vượt ngưỡng.
 
 ## 2. Tiền xử lý tiếng Việt: làm gọn và đo tác động
 
@@ -36,7 +36,7 @@ Không tự sửa toàn bộ teencode hoặc dùng stopword list trước khi c�
 
 ## 3. Tạo pipeline và kiểm trước khi giao
 
-1. Viết hàm chuẩn hóa tại cấp module (ví dụ `src/text_utils.py`, không dùng lambda hoặc định nghĩa chỉ trong notebook nếu cần lưu joblib). Kiểm bằng câu có dấu, không dấu, phủ định và khoảng trắng.
+1. Dùng `normalize_text` tại `reviewscope/ml/modeling.py` để pipeline joblib có thể nạp lại đúng hàm tiền xử lý. Kiểm bằng câu có dấu, không dấu, phủ định và khoảng trắng.
 2. Tạo `Pipeline`: chuẩn hóa → `TfidfVectorizer` → model. Có thể đặt hàm chuẩn hóa qua `FunctionTransformer` nhận một danh sách chuỗi. Nếu dùng preprocessor tùy chỉnh trực tiếp trong TF-IDF, kiểm cả chữ thường vì custom preprocessor sẽ thay xử lý mặc định đó. Với Dummy có thể dùng cùng TF-IDF để tái sử dụng giao diện thí nghiệm, nhưng Dummy dự đoán theo nhãn lớp phổ biến, không học từ từ vựng.
 3. **TF-IDF** tăng trọng số từ/cụm xuất hiện trong một review, giảm trọng số từ quá phổ biến trong corpus. Vocabulary và IDF phải học lại trong mỗi fold train: đưa cả pipeline vào CV/GridSearch, không vector hóa trước toàn bộ dữ liệu.
 4. Giữ ma trận đặc trưng ở dạng sparse; không `.toarray()` cho cả tập. Ghi các lựa chọn `ngram_range`, `min_df`, tiền xử lý và chiều đặc trưng của pipeline đã fit.

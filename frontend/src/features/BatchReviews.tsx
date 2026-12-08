@@ -3,13 +3,14 @@ import { useRef, useState } from 'react'
 import { api, integer, limits, type BatchResult } from '../api'
 import { ErrorMessage, PanelTitle, Sentiment, Spinner } from '../components/UI'
 import { useJob } from '../components/useJob'
+import { downloadResults } from '../csv'
 
 const PAGE_SIZE = 10
 const countLabels = { total: 'Tổng số dòng', positive: 'Tích cực', negative: 'Tiêu cực', errors: 'Dòng lỗi' } as const
 
 type Filter = 'all' | 'positive' | 'negative' | 'error'
 
-function BatchTable({ data, onExport, exporting, exportError }: { data: BatchResult; onExport: () => void; exporting: boolean; exportError: string }) {
+function BatchTable({ data }: { data: BatchResult }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [page, setPage] = useState(1)
   const rows = data.rows.map((row, index) => ({ ...row, number: index + 1 }))
@@ -20,11 +21,10 @@ function BatchTable({ data, onExport, exporting, exportError }: { data: BatchRes
   return <section className="panel batch-output">
     <div className="section-actions">
       <PanelTitle icon={ListFilter} title="Kết quả theo từng dòng" />
-      <button type="button" className="button secondary" disabled={exporting} onClick={onExport}>
-        {exporting ? <Spinner /> : <ArrowDownToLine size={17} aria-hidden="true" />}{exporting ? 'Đang xuất…' : 'Tải CSV kết quả'}
+      <button type="button" className="button secondary" onClick={() => downloadResults(data.rows)}>
+        <ArrowDownToLine size={17} aria-hidden="true" />Tải CSV kết quả
       </button>
     </div>
-    {exportError && <ErrorMessage>{exportError}</ErrorMessage>}
     <div className="batch-counts" role="status" aria-atomic="true">{(Object.keys(countLabels) as (keyof typeof countLabels)[]).map((key) => (
       <div className={`batch-count ${key}`} key={key}><span>{countLabels[key]}</span><strong>{integer.format(data.summary[key])}</strong></div>
     ))}</div>
@@ -58,53 +58,41 @@ export function BatchReviews({ ready }: { ready: boolean }) {
   const [dragging, setDragging] = useState(false)
   const [validation, setValidation] = useState('')
   const job = useJob<BatchResult>()
-  const download = useJob<void>()
 
-  function select(next: File | null) {
+  function select(files: FileList | null) {
     job.reset()
-    download.reset()
     setValidation('')
     setFile(null)
-    if (!next) return
+    if (!files?.length) return
+    if (files.length > 1) {
+      setValidation('Chỉ có thể phân tích một tệp CSV mỗi lần.')
+      return
+    }
+    const next = files[0]
     if (!next.name.toLowerCase().endsWith('.csv')) setValidation('Vui lòng chọn tệp có đuôi .csv.')
     else if (!next.size) setValidation('Tệp CSV rỗng.')
     else if (next.size > limits.csvBytes) setValidation('Tệp CSV vượt giới hạn 2 MB.')
     else setFile(next)
   }
 
-  function exportFile() {
-    if (!file) return
-    void download.run(async (signal) => {
-      const blob = await api.exportBatch(file, signal)
-      if (signal.aborted) return
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'sentiment_results.csv'
-      document.body.append(link)
-      link.click()
-      link.remove()
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    })
-  }
 
   return <>
     <div className="batch-grid">
       <section className="panel upload-panel">
         <PanelTitle icon={FileSpreadsheet} title="Tệp đánh giá" description="Chọn tệp CSV chứa các đánh giá cần phân loại." />
         <input id="review-file" aria-label="Tệp CSV đánh giá" type="file" accept=".csv,text/csv" ref={input} hidden
-          onChange={(event) => { select(event.target.files?.[0] ?? null); event.target.value = '' }} />
+          onChange={(event) => { select(event.target.files); event.target.value = '' }} />
         <button className={`dropzone ${dragging ? 'dragging' : ''} ${file ? 'has-file' : ''}`} type="button" onClick={() => input.current?.click()}
           onDragOver={(event) => { event.preventDefault(); setDragging(true) }} onDragLeave={() => setDragging(false)}
-          onDrop={(event) => { event.preventDefault(); setDragging(false); select(event.dataTransfer.files[0] ?? null) }}>
+          onDrop={(event) => { event.preventDefault(); setDragging(false); select(event.dataTransfer.files) }}>
           <span className="result-illustration">{file ? <FileSpreadsheet size={28} aria-hidden="true" /> : <UploadCloud size={28} aria-hidden="true" />}</span>
           <strong>{file ? file.name : 'Bấm để chọn hoặc kéo tệp vào đây'}</strong>
           <span>{file ? `${integer.format(Math.ceil(file.size / 1000))} KB · Bấm để đổi tệp` : 'Định dạng CSV · Tối đa 2 MB'}</span>
         </button>
         {(validation || job.error) && <ErrorMessage>{validation || job.error}</ErrorMessage>}
         <div className="form-actions">
-          <button type="button" className="button primary" disabled={!file || !ready || job.busy || download.busy}
-            onClick={() => { if (file) { download.reset(); void job.run((signal) => api.batch(file, signal)) } }}>
+          <button type="button" className="button primary" disabled={!file || !ready || job.busy}
+            onClick={() => { if (file) void job.run((signal) => api.batch(file, signal)) }}>
             {job.busy ? <Spinner /> : <Sparkles size={18} aria-hidden="true" />}{job.busy ? 'Đang phân tích…' : 'Phân tích CSV'}
           </button>
           {file && <button type="button" className="button text-button" onClick={() => select(null)}>Gỡ tệp</button>}
@@ -121,6 +109,6 @@ export function BatchReviews({ ready }: { ready: boolean }) {
         <a className="button secondary" href={api.sample} download><ArrowDownToLine size={17} aria-hidden="true" />Tải CSV mẫu</a>
       </section>
     </div>
-    {job.result && <BatchTable data={job.result} onExport={exportFile} exportError={download.error} exporting={download.busy} />}
+    {job.result && <BatchTable data={job.result} />}
   </>
 }

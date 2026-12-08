@@ -70,3 +70,45 @@ test('recovers from an API connection error', async ({ page }) => {
   await expect(page.getByText('Mô hình sẵn sàng')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Phân tích đánh giá' })).toBeEnabled()
 })
+
+test('exports the analyzed CSV snapshot even if the API stops responding', async ({ page }) => {
+  await page.goto('/#csv')
+  await page.locator('#review-file').setInputFiles({
+    name: 'unicode.csv', mimeType: 'text/csv', buffer: Buffer.from('review_id,text\n@01,"=Hàng, ghi ""đúng""\nnhưng giao muộn"\n@02,\n'),
+  })
+  await page.getByRole('button', { name: 'Phân tích CSV' }).click()
+  await expect(page.getByRole('row', { name: /@02/ })).toContainText('Cần nhập')
+  await page.route('**/api/predict/batch*', (route) => route.abort())
+  const downloaded = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải CSV kết quả' }).click()
+  const contents = await readFile(await (await downloaded).path(), 'utf8')
+  expect(contents).toMatch(/^\uFEFFreview_id,text,predicted_label,status,error_reason\r\n/)
+  expect(contents).toContain("'@01,\"'=Hàng, ghi \"\"đúng\"\"\nnhưng giao muộn\"")
+  expect(contents).toContain("'@02,,,error,")
+})
+
+test('rejects dropping multiple CSVs and lets the user recover', async ({ page }) => {
+  await page.goto('/#csv')
+  const dataTransfer = await page.evaluateHandle(() => {
+    const files = new DataTransfer()
+    for (const name of ['one.csv', 'two.csv']) files.items.add(new File(['text\nGiao nhanh'], name, { type: 'text/csv' }))
+    return files
+  })
+  await page.getByRole('button', { name: /kéo tệp vào đây/ }).dispatchEvent('drop', { dataTransfer })
+  await expect(page.getByRole('alert')).toContainText('một tệp CSV mỗi lần')
+  const analyze = page.getByRole('button', { name: 'Phân tích CSV' })
+  await expect(analyze).toBeDisabled()
+  await page.locator('#review-file').setInputFiles(sample)
+  await analyze.click()
+  await expect(page.getByRole('row')).toHaveCount(6)
+})
+
+test('retries evaluation independently when the model has already loaded', async ({ page }) => {
+  await page.route('**/api/evaluation', (route) => route.fulfill({ status: 404, json: { detail: 'Chưa có kết quả kiểm thử.' } }))
+  await page.goto('/#mo-hinh')
+  await expect(page.getByText('Mô hình sẵn sàng')).toBeVisible()
+  await expect(page.getByRole('alert')).toContainText('Chưa có kết quả kiểm thử')
+  await page.unroute('**/api/evaluation')
+  await page.getByRole('button', { name: 'Tải lại kết quả kiểm thử' }).click()
+  await expect(page.getByRole('heading', { name: 'Ma trận nhầm lẫn' })).toBeVisible()
+})

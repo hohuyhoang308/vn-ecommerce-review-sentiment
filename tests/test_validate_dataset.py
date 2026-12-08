@@ -5,7 +5,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from scripts.validate_dataset import REQUIRED_COLUMNS, main
+from reviewscope.dataset.validate_dataset import REQUIRED_COLUMNS, main
 
 
 class DatasetValidationTests(unittest.TestCase):

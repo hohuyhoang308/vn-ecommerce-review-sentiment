@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_dataset import find_overlap, read_split
-from src.label_reviews import DATASET, SUMMARY
-from src.prepare_data import prepare
+from reviewscope.dataset.validate_dataset import find_overlap, read_split
+from reviewscope.dataset.label_reviews import DATASET, SUMMARY
+from reviewscope.dataset.prepare_data import prepare
 
 
 class PrepareDataTest(unittest.TestCase):
