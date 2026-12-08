@@ -1,0 +1,72 @@
+import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const sample = fileURLToPath(new URL('../../data/samples/reviews_sample.csv', import.meta.url))
+
+test('predicts positive and negative reviews and clears stale results', async ({ page }) => {
+  await page.goto('/')
+  const submit = page.getByRole('button', { name: 'Phân tích đánh giá' })
+  await submit.click()
+  await expect(page.getByRole('alert')).toHaveText('Cần nhập nội dung đánh giá.')
+  await page.getByRole('button', { name: 'Khen sản phẩm' }).click()
+  await submit.click()
+  await expect(page.getByText('Phản hồi tích cực', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Phàn nàn' }).click()
+  await expect(page.getByText('Phản hồi tích cực', { exact: true })).toBeHidden()
+  await submit.click()
+  await expect(page.getByText('Phản hồi tiêu cực', { exact: true })).toBeVisible()
+})
+
+test('analyzes a sample, filters bad rows and downloads all results', async ({ page }) => {
+  await page.goto('/#csv')
+  const example = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Tải CSV mẫu' }).click()
+  expect((await example).suggestedFilename()).toBe('reviews_sample.csv')
+  const input = page.locator('#review-file')
+  await input.setInputFiles({ name: 'bad.csv', mimeType: 'text/csv', buffer: Buffer.from('bad\nfoo') })
+  const submit = page.getByRole('button', { name: 'Phân tích CSV' })
+  await submit.click()
+  await expect(page.getByRole('alert')).toContainText('CSV phải có cột text')
+  await input.setInputFiles(sample)
+  await submit.click()
+  await expect(page.getByRole('row')).toHaveCount(6)
+  await page.getByLabel('Hiển thị').selectOption('error')
+  await expect(page.getByRole('row')).toHaveCount(2)
+  await expect(page.getByRole('row').last()).toContainText('A04')
+  const output = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải CSV kết quả' }).click()
+  const file = await output
+  expect(file.suggestedFilename()).toBe('sentiment_results.csv')
+  const contents = await readFile(await file.path(), 'utf8')
+  expect(contents).toContain('predicted_label,status,error_reason')
+  expect(contents).toContain('A01')
+  expect(contents).toContain('A05')
+  await page.getByRole('button', { name: 'Gỡ tệp' }).click()
+  await expect(page.getByRole('table')).toBeHidden()
+})
+
+test('renders the locked metrics and navigates on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Đánh giá mô hình' }).click()
+  await expect(page).toHaveURL(/#mo-hinh$/)
+  await expect(page.getByRole('heading', { name: 'Ma trận nhầm lẫn' })).toBeVisible()
+  await expect(page.getByText('0,9378', { exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('cell', { name: '1.142', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Nội dung đánh giá' })).toBeVisible()
+})
+
+test('recovers from an API connection error', async ({ page }) => {
+  await page.route('**/api/health', (route) => route.fulfill({ status: 503 }))
+  await page.goto('/')
+  await expect(page.getByText('Chưa kết nối mô hình')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Phân tích đánh giá' })).toBeDisabled()
+  await page.unroute('**/api/health')
+  await page.getByRole('button', { name: 'Thử lại' }).click()
+  await expect(page.getByText('Mô hình sẵn sàng')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Phân tích đánh giá' })).toBeEnabled()
+})
