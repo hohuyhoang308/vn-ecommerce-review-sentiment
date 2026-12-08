@@ -10,7 +10,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
-.streamlit/secrets.toml
 kaggle.json
 
 # Local course handout (not part of the public repository)

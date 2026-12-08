@@ -2,6 +2,7 @@
 
 import csv
 import io
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,9 @@ from fastapi.testclient import TestClient
 
 from backend.main import create_app
 from src.predict import MAX_CSV_BYTES
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class ApiTest(unittest.TestCase):
@@ -84,3 +88,13 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(client.get("/api/sample.csv").status_code, 200)
                 self.assertEqual(client.post("/api/predict", json={"text": "Giao nhanh"}).status_code, 503)
                 self.assertEqual(client.get("/api/evaluation").status_code, 503)
+
+    def test_incomplete_evaluation_keeps_predictions_available(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder)
+            for name in ("metadata.json", "sentiment_pipeline.joblib"):
+                shutil.copyfile(ROOT / "artifacts" / name, bundle / name)
+            (bundle / "test_metrics.csv").write_text("model_id,selected\n", encoding="utf-8")
+            with self.assertLogs("backend.main", "WARNING"), TestClient(create_app(bundle)) as client:
+                self.assertEqual(client.get("/api/evaluation").status_code, 404)
+                self.assertEqual(client.post("/api/predict", json={"text": "Giao nhanh"}).status_code, 200)

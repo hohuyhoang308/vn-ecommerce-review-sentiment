@@ -1,6 +1,6 @@
 # 05 — Huấn luyện, tuning, đánh giá và phân tích lỗi
 
-[← Về mục lục](README.md) · [Tiếp: demo →](06_DEMO_STREAMLIT_VA_KIEM_THU.md)
+[← Về mục lục](README.md) · [Tiếp: demo →](06_DEMO_WEB_VA_KIEM_THU.md)
 
 **Chủ trì:** Nguyễn Hoàng Anh Khoa. **Đầu vào:** split đã khóa và hợp đồng `text` → `label`. **Bàn giao:** code chạy lại được; `artifacts/` gồm bảng CV/test, pipeline, metadata, ma trận và phân tích lỗi.
 

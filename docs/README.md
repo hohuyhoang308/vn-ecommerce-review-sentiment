@@ -11,7 +11,7 @@
 | [03 — Dữ liệu và gán nhãn](03_DU_LIEU_VA_GAN_NHAN.md) | Chốt kênh/lấy mẫu, rà thông tin riêng tư, gán nhãn độc lập và khóa split. |
 | [04 — EDA và tiền xử lý](04_EDA_VA_TIEN_XU_LY.md) | Tạo và diễn giải 5 hình, giải thích tiền xử lý tiếng Việt. |
 | [05 — Huấn luyện và đánh giá](05_HUAN_LUYEN_VA_DANH_GIA.md) | Đọc kết quả baseline, CV, test và phân tích lỗi thật. |
-| [06 — Demo và kiểm thử](06_DEMO_STREAMLIT_VA_KIEM_THU.md) | Chạy demo, kiểm nhập câu/CSV và chuẩn bị bằng chứng. |
+| [06 — Demo và kiểm thử](06_DEMO_WEB_VA_KIEM_THU.md) | Chạy demo, kiểm nhập câu/CSV và chuẩn bị bằng chứng. |
 | [07 — Báo cáo, slide và bảo vệ](07_BAO_CAO_SLIDE_VA_BAO_VE.md) | Hoàn thiện Word/PPTX và luyện vấn đáp từ kết quả đã khóa. |
 | [08 — Phân công và bàn giao](08_PHAN_CONG_VA_TIEN_DO.md) | Chọn đầu mối và người kiểm chéo từng mốc. |
 | [09 — Checklist nộp bài](09_CHECKLIST_NOP_BAI.md) | Đánh dấu phần đã kiểm và điều kiện hoàn thành phần còn thiếu. |

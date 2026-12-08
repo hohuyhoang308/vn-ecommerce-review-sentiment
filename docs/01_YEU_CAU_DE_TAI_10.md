@@ -44,7 +44,7 @@ Dùng hai bảng trên làm danh sách 13 mục khi duyệt báo cáo. Mỗi câ
 | Tr. 1, bước 6; tr. 5, đề 10 — Huấn luyện | Chia train/test đúng; ít nhất **2 mô hình so với baseline**. Trả lời kết quả riêng của TF-IDF + Logistic Regression. | Split manifest, B0/B1/M1/M2 và bảng kết quả theo [05](05_HUAN_LUYEN_VA_DANH_GIA.md). |
 | Tr. 1, bước 7; tr. 2, mục 5 — Đánh giá | Giải thích độ đo phù hợp, có ma trận nhầm lẫn, CV và tuning trong pipeline. Cố định seed, ghi phiên bản. | Bảng CV/test, cấu hình đã chọn, phiên bản và confusion matrix theo [05](05_HUAN_LUYEN_VA_DANH_GIA.md). |
 | Tr. 1, bước 8 — Phân tích lỗi | Xem mẫu sai, hạn chế và hướng cải tiến. | `error_analysis.md` có ví dụ thật, nhóm lỗi và đề xuất. |
-| Tr. 1, bước 9; tr. 2, mục 4, 8 — Demo | Xây Streamlit/FastAPI là tùy chọn; nếu có, lưu cả pipeline bằng joblib. Mục chấm trình bày có demo trực tiếp; khuyến nghị chuẩn bị demo local. Link công khai được khuyến khích. | [06](06_DEMO_STREAMLIT_VA_KIEM_THU.md), app, model, CSV mẫu, kiểm trên máy khác. |
+| Tr. 1, bước 9; tr. 2, mục 4, 8 — Demo | Xây Streamlit/FastAPI là tùy chọn; nếu có, lưu cả pipeline bằng joblib. Mục chấm trình bày có demo trực tiếp; khuyến nghị chuẩn bị demo local. Link công khai được khuyến khích. | [06](06_DEMO_WEB_VA_KIEM_THU.md), app, model, CSV mẫu, kiểm trên máy khác. |
 | Tr. 2, bước 10; mục 7–9 — Viết và bảo vệ | Viết báo cáo, chuẩn bị trình bày, demo, vấn đáp; từng người bảo vệ phần đóng góp và hiểu toàn bài. Mốc cụ thể theo lịch giảng viên. | [07](07_BAO_CAO_SLIDE_VA_BAO_VE.md), báo cáo, slide, lịch phân công [08](08_PHAN_CONG_VA_TIEN_DO.md). |
 | Tr. 2, mục 4 — Gói nộp | Báo cáo PDF **hoặc** DOCX, slide; notebook **hoặc** module chạy từ đầu đến cuối, `requirements.txt`, `README.md`, dữ liệu **hoặc** link; nộp Git **hoặc** ZIP và chạy trên môi trường sạch. Mô hình đã lưu nếu có demo. | [09](09_CHECKLIST_NOP_BAI.md) và nhật ký chạy sạch. |
 | Tr. 2, mục 6 — Liêm chính | Ghi công cụ AI và cách dùng; không nộp bài có mã nguồn hoặc phân tích do AI làm toàn bộ; từng người giải thích và sửa mã. Dữ liệu hợp pháp, tôn trọng quyền riêng tư, ghi nguồn. | `docs/AI_USAGE.md`, `docs/TEAM_LOG.md`, trích nguồn, review và luyện sửa mã. |
@@ -55,5 +55,5 @@ Dùng hai bảng trên làm danh sách 13 mục khi duyệt báo cáo. Mỗi câ
 
 - **Phạm vi:** Shopee Việt Nam, hai nhãn `negative`/`positive`. Không mở rộng sang nền tảng khác; bộ Kaggle v1 làm nguồn hiện tại; dữ liệu nhóm tự thu được phép có thể bổ sung ở phiên bản sau. PDF ở phần Đề tài 10 không ấn định nền tảng, số nhãn, số trang hay bắt buộc mạng nơ-ron.
 - **Cách đo:** macro-F1, split 80/20, seed 42, 5-fold trên train. Đây là phương án kỹ thuật có thể thay trước khi bắt đầu thí nghiệm nếu có lý do rõ.
-- **Triển khai:** chạy Streamlit local, nhập một câu và CSV. Không cần tài khoản, cơ sở dữ liệu hay thuê hosting để bảo vệ.
+- **Triển khai:** chạy React + FastAPI cục bộ, nhập một câu hoặc xử lý CSV. Không cần tài khoản, cơ sở dữ liệu hay thuê hosting để bảo vệ.
 - **Ưu tiên khi thiếu thời gian:** làm đúng dữ liệu, Logistic Regression, hai mô hình so sánh và phân tích lỗi; cắt tính năng mở rộng. Chốt deadline, mẫu và đầu ra nộp với giảng viên.

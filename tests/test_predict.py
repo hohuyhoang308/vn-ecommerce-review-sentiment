@@ -5,11 +5,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 import joblib
 from sklearn.dummy import DummyClassifier
-from streamlit.testing.v1 import AppTest
 
 from src.predict import MAX_CHARS, MAX_CSV_BYTES, MAX_ROWS, classify_reviews, export_reviews, load_predictor, read_reviews
 
@@ -61,47 +59,6 @@ class PredictTest(unittest.TestCase):
         self.model.write_bytes(b"wrong bytes")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             load_predictor(self.artifacts)
-
-    def test_ui_reports_incomplete_evaluation_without_crashing(self):
-        metadata_path = self.artifacts / "metadata.json"
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        metadata["evaluation"] = {"metrics": "test_metrics.csv"}
-        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
-        (self.artifacts / "test_metrics.csv").write_text("model_name,f1_macro,accuracy,recall_negative\n", encoding="utf-8")
-        (self.artifacts / "confusion_matrix.png").write_bytes(b"incomplete fixture")
-        with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts)}):
-            ui = AppTest.from_file(str(ROOT / "app.py")).run()
-            self.assertFalse(ui.exception)
-            self.assertTrue(any("không đọc được kết quả test" in item.value for item in ui.warning))
-
-    def test_ui_displays_training_sources_without_reference_banner(self):
-        metadata_path = self.artifacts / "metadata.json"
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        metadata["dataset"] = "shopee-vn-main-v1"
-        metadata["split_lock"] = {"train_source_counts": {"kaggle_dduongdev_v1": 15}}
-        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
-        with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts)}):
-            ui = AppTest.from_file(str(ROOT / "app.py")).run()
-            self.assertFalse(ui.exception or ui.warning)
-            self.assertFalse(ui.button[0].disabled)
-            self.assertTrue(any("Kaggle" in item.value and "Nhóm tự thu: 0" in item.value for item in ui.caption))
-
-    def test_ui_no_model_and_no_stale_prediction(self):
-        with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts / "missing")}):
-            ui = AppTest.from_file(str(ROOT / "app.py")).run()
-            self.assertFalse(ui.exception)
-            self.assertTrue(ui.button[0].disabled)
-            self.assertIn("Chưa có pipeline", ui.warning[0].value)
-        with patch.dict("os.environ", {"SENTIMENT_ARTIFACTS": str(self.artifacts)}):
-            ui = AppTest.from_file(str(ROOT / "app.py")).run()
-            self.assertFalse(ui.exception)
-            ui.button[0].click().run()
-            self.assertIn("Cần nhập", ui.error[0].value)
-            ui.text_area[0].set_value("Giao nhanh").run()
-            ui.button[0].click().run()
-            self.assertTrue(any("Nhãn dự đoán" in item.value for item in ui.info))
-            ui.text_area[0].set_value("Hàng bị vỡ").run()
-            self.assertFalse(any("Nhãn dự đoán" in item.value for item in ui.info))
 
 
 if __name__ == "__main__":

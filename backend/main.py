@@ -96,7 +96,7 @@ async def predict_batch(request: Request, format: Literal["json", "csv"] = "json
             raise HTTPException(413, "Tệp CSV vượt giới hạn 2 MB.")
         data.extend(chunk)
     try:
-        reviews = await run_in_threadpool(read_reviews, data)
+        reviews = await run_in_threadpool(read_reviews, bytes(data))
     except ValueError as error:
         raise HTTPException(422, str(error)) from None
     rows = await run_in_threadpool(run_inference, classify_reviews, predictor, reviews)
