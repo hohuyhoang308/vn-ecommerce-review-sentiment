@@ -26,12 +26,12 @@ def valid_rating(value):
     return value if type(value) is int and 1 <= value <= 5 else None
 
 
-def load_source(path: Path, *, default_source: str | None = "shopee_vn"):
+def load_source(path: Path, *, default_source: str | None = "shopee_vn", sources=None):
+    """Read a JSONL corpus. With ``sources``, keep only those origins; the hash then covers kept lines."""
     rows, invalid = [], Counter()
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for line, raw in enumerate(stream, start=1):
-            digest.update(raw)
             try:
                 item = json.loads(raw.decode("utf-8-sig" if line == 1 else "utf-8"))
             except (UnicodeError, ValueError) as error:
@@ -41,6 +41,9 @@ def load_source(path: Path, *, default_source: str | None = "shopee_vn"):
             origin = item.get("source", default_source)
             if not isinstance(origin, str) or origin not in ORIGINS:
                 raise ValueError(f"Nguồn review không hợp lệ ở dòng {line}.")
+            if sources is not None and origin not in sources:
+                continue
+            digest.update(raw)
             review_id, text, label = item["id"], item["review"], item["label"]
             if not isinstance(review_id, str) or not review_id.strip():
                 invalid["invalid_id"] += 1
@@ -93,7 +96,8 @@ def annotation_reference(path: Path, input_hash: str, rows: list[dict], invalid:
             "raw_input_sha256": raw_hash}
 
 
-def prepare(source: Path, output: Path, *, annotation_summary: Path | None = None) -> dict:
+def prepare(source: Path, output: Path, *, annotation_summary: Path | None = None,
+            sources=None) -> dict:
     names = ("train.csv", "test.csv", "cleaning_log.csv", "split_manifest.json")
     if any((output / name).exists() for name in names):
         raise ValueError("Đã có kết quả trong thư mục đích; chọn --output-dir mới để giữ nguyên split cũ")
@@ -101,7 +105,12 @@ def prepare(source: Path, output: Path, *, annotation_summary: Path | None = Non
     if summary_path is None and source.name == DATASET:
         summary_path = source.with_name(SUMMARY)
     default_source = None if source.name == MAIN_DATASET.name else COLLECTED_ORIGIN if summary_path else "shopee_vn"
-    rows, invalid, input_hash = load_source(source, default_source=default_source)
+    if sources is not None:
+        sources = sorted(set(sources))
+        unknown = set(sources) - ORIGINS
+        if unknown or not sources:
+            raise ValueError(f"Nguồn không hợp lệ: {', '.join(sorted(unknown)) or 'rỗng'}")
+    rows, invalid, input_hash = load_source(source, default_source=default_source, sources=sources)
     annotation = annotation_reference(summary_path, input_hash, rows, invalid) if summary_path else None
     clean, duplicates = deduplicate(rows)
     if set(row["label"] for row in clean) != set(LABELS):
@@ -142,6 +151,9 @@ def prepare(source: Path, output: Path, *, annotation_summary: Path | None = Non
             for name, data in (("train", train), ("test", test))
         },
     }
+    if sources is not None:
+        manifest["source_filter"] = sources
+        manifest["file_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
     if annotation is not None:
         manifest["annotation"] = annotation
     write_json(output / "split_manifest.json", manifest)
@@ -154,9 +166,12 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--annotation-summary", type=Path,
                         help="Đối chiếu SHA-256 và số nhãn; tự dùng tệp cạnh nguồn shopee_authorized_labeled.jsonl.")
+    parser.add_argument("--sources", nargs="+", choices=sorted(ORIGINS), metavar="SOURCE",
+                        help="Chỉ giữ các nguồn này, ví dụ kaggle_dduongdev_v1 để tái tạo bộ v1.")
     args = parser.parse_args()
     try:
-        manifest = prepare(args.input, args.output_dir, annotation_summary=args.annotation_summary)
+        manifest = prepare(args.input, args.output_dir, annotation_summary=args.annotation_summary,
+                           sources=args.sources)
     except (OSError, ValueError) as error:
         parser.exit(2, f"Không chuẩn bị được dữ liệu: {error}\n")
     sizes = manifest["splits"]

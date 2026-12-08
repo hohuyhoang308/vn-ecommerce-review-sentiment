@@ -74,6 +74,26 @@ class PrepareDataTest(unittest.TestCase):
         self.assertEqual(result["annotation"]["summary_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
         self.assertEqual(result["annotation"]["raw_input_sha256"], summary["input_sha256"])
 
+    def test_source_filter_reproduces_subset_split_and_hash(self):
+        def make(i, origin):
+            return {"id": f"{origin}:{i}", "review": f"{origin} bình luận {i}", "rating": 3,
+                    "label": "positive" if i % 2 else "negative", "source": origin}
+        base = [make(i, "kaggle_dduongdev_v1") for i in range(20)]
+        extra = [make(i, "kaggle_khuongxuandinh_v1") for i in range(10)]
+        self.source = self.root / "shopee_training.jsonl"
+        self.write_source(base)
+        subset_hash = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        only_base = prepare(self.source, self.root / "base")
+        self.write_source(base + extra)
+        filtered = prepare(self.source, self.root / "filtered", sources=["kaggle_dduongdev_v1"])
+        self.assertEqual(filtered["input_sha256"], subset_hash)
+        self.assertEqual(filtered["splits"], only_base["splits"])
+        self.assertEqual(filtered["source_filter"], ["kaggle_dduongdev_v1"])
+        self.assertEqual(filtered["file_sha256"], hashlib.sha256(self.source.read_bytes()).hexdigest())
+        self.assertEqual(prepare(self.source, self.root / "all")["clean_rows"], 30)
+        with self.assertRaisesRegex(ValueError, "Nguồn không hợp lệ"):
+            prepare(self.source, self.root / "bad", sources=["unknown"])
+
     def test_bad_jsonl_reports_only_line_number_and_writes_nothing(self):
         output = self.root / "out"
         self.source.write_text("not JSON: do not display this content\n", encoding="utf-8")

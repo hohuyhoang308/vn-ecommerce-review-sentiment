@@ -8,6 +8,7 @@ Phân loại nội dung đánh giá **Shopee Việt Nam** thành **tích cực**
 
 | Hạng mục | Hiện trạng |
 |---|---|
+| **Bản nộp chính thức** | **v1**: 9.599 review `kaggle_dduongdev_v1` (nhãn do bên công bố cung cấp), 7.679 train / 1.920 test, LinearSVC đạt Macro-F1 `0.9378` trên test. Báo cáo, slide, demo và `artifacts/` đều dùng đúng bộ này. v2 là hướng mở rộng: nhãn của 2.308 review bổ sung được quy đổi từ số sao, nên không dùng làm kết quả chính. |
 | Bộ dữ liệu chính v2 | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **11.907 review công khai (9.599 `kaggle_dduongdev_v1` + 2.308 `kaggle_khuongxuandinh_v1`), 0 review nhóm tự thu**. Nguồn 1: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) (`dduongdev`, nhãn có sẵn). Nguồn 2: [Shopee and tiki reviews _ vietnamese version](https://www.kaggle.com/datasets/khngxuninh/shopee-and-tiki-reviews-vietnamese-version) (Khương Xuân Đinh, nhãn quy đổi từ 1–2 / 4–5 sao, bỏ 3 sao và trùng lặp). |
 | Thí nghiệm v1 & v2 | `v1` (khóa trong `artifacts/`): 7.679 train / 1.920 test (Macro-F1 `0.9378`). `v2` (cục bộ tại `artifacts/v2/`): 9.525 train / 2.382 test (Macro-F1 `0.9355`). Kết quả này chỉ nói về các bộ Kaggle, không phải kết quả trên review nhóm tự thu. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
@@ -40,12 +41,12 @@ Repo có sẵn [pipeline v1](artifacts/sentiment_pipeline.joblib), [5 biểu đ�
 
 Mở **Local URL** (mặc định [http://127.0.0.1:8501](http://127.0.0.1:8501)); thêm `--server.port 8502` nếu cổng bị chiếm. Dùng terminal mới không đặt `SENTIMENT_ARTIFACTS` để app nạp mô hình v1. Tab **Đánh giá mô hình** cho biết nguồn và số review trên tập train.
 
-**Để tái huấn luyện:** dùng trực tiếp [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl) có sẵn sau khi clone. Không cần tải lại Kaggle hoặc chạy `src.build_dataset --public`. Mỗi lượt chạy tạo train/test và artifacts ở thư mục mới để không ghi đè demo đã khóa. Dừng nếu lệnh nào báo lỗi; soát `selection.json` trước khi đánh giá. Xem [Data Card](docs/DATA_CARD.md) để đối chiếu SHA-256 của corpus v1.
+**Để tái huấn luyện:** tệp corpus hiện chứa cả v1 và v2; tùy chọn `--sources kaggle_dduongdev_v1` chỉ giữ 9.599 dòng v1 nên tạo lại đúng 7.679 train / 1.920 test, cùng SHA-256 train `7d9222ef…` và test `b1b90ecf…` như báo cáo. Bỏ tùy chọn này sẽ chia tập trên toàn bộ v2 (9.525 / 2.382). Dùng trực tiếp [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl) có sẵn sau khi clone. Không cần tải lại Kaggle hoặc chạy `src.build_dataset --public`. Mỗi lượt chạy tạo train/test và artifacts ở thư mục mới để không ghi đè demo đã khóa. Dừng nếu lệnh nào báo lỗi; soát `selection.json` trước khi đánh giá. Xem [Data Card](docs/DATA_CARD.md) để đối chiếu SHA-256 của corpus v1.
 
 ```powershell
 $split = 'data/processed/reproduce-v1'
 $model = 'artifacts/reproduce-v1'
-& $python -m src.prepare_data --output-dir $split
+& $python -m src.prepare_data --output-dir $split --sources kaggle_dduongdev_v1
 & $python scripts/validate_dataset.py --train "$split/train.csv" --test "$split/test.csv"
 & $python -m src.eda --train "$split/train.csv" --output-dir "$model/eda"
 & $python -m src.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-main-v1
