@@ -1,6 +1,9 @@
 import csv
 import hashlib
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -93,6 +96,20 @@ class PrepareDataTest(unittest.TestCase):
         self.assertEqual(prepare(self.source, self.root / "all")["clean_rows"], 30)
         with self.assertRaisesRegex(ValueError, "Nguồn không hợp lệ"):
             prepare(self.source, self.root / "bad", sources=["unknown"])
+
+    def test_cli_handles_redirected_legacy_console(self):
+        self.write_source([{"id": str(i), "review": f"Review {i}", "rating": 3,
+                            "label": "positive" if i % 2 else "negative"} for i in range(20)])
+        output = self.root / "cli"
+        command = [sys.executable, "-m", "reviewscope.dataset.prepare_data", "--input", str(self.source),
+                   "--output-dir", str(output)]
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+        result = subprocess.run(command, capture_output=True, env=env, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+        self.assertIn("Gi\u1eef 20/20 d\u00f2ng", result.stdout.decode("utf-8"))
+        result = subprocess.run(command, capture_output=True, env=env, timeout=30)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Kh\u00f4ng chu\u1ea9n b\u1ecb", result.stderr.decode("utf-8"))
 
     def test_bad_jsonl_reports_only_line_number_and_writes_nothing(self):
         output = self.root / "out"

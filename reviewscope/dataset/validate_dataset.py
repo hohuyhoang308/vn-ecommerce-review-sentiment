@@ -155,4 +155,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    from reviewscope.cli import configure_console
+
+    configure_console()
     raise SystemExit(main())

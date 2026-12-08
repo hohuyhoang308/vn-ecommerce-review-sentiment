@@ -158,4 +158,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    from reviewscope.cli import configure_console
+
+    configure_console()
     main()
