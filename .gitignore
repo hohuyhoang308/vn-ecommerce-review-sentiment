@@ -20,8 +20,14 @@ kaggle.json
 !/data/raw/shopee_training.jsonl
 /data/processed/
 
-# Track only the checked v1 demo and aggregate evidence; keep all row outputs local.
+# Track checked models and aggregate evidence; keep all row outputs local.
 /artifacts/*
+!/artifacts/demo-v3/
+/artifacts/demo-v3/*
+!/artifacts/demo-v3/sentiment_pipeline.joblib
+!/artifacts/demo-v3/metadata.json
+!/artifacts/demo-v3/test_metrics.csv
+!/artifacts/demo-v3/confusion_matrix.csv
 !/artifacts/sentiment_pipeline.joblib
 !/artifacts/metadata.json
 !/artifacts/selection.json

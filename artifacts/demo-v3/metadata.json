@@ -1,0 +1,38 @@
+{
+  "model_id": "M3",
+  "model_name": "TF-IDF (từ và ký tự) + LinearSVC",
+  "dataset": "shopee-vn-demo-v3",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "input_column": "text",
+  "pipeline_sha256": "d91176f8943bf1faa54ab25883662fdfb2a73103d6a96415d298cb154a4a90da",
+  "split_lock": {
+    "train_source_counts": {
+      "kaggle_dduongdev_v1": 6984,
+      "kaggle_khuongxuandinh_v1": 1836,
+      "github_nhtlongcs_v1": 2460
+    }
+  },
+  "training": {
+    "synthetic_labels": {
+      "negative": 96,
+      "positive": 96
+    },
+    "synthetic_weight": 2,
+    "corpus_sha256": "1e75d3b0e289a903a9d1acc9c5deb2b1b30ca1dac8ab78cb740591dbed1ef3d9"
+  },
+  "evaluation": {
+    "metrics": "test_metrics.csv",
+    "confusion_matrix_csv": "confusion_matrix.csv",
+    "test_rows": 2994,
+    "test_sha256": "6a8598943bd59ded1ba57bcb8ccf830b4525646ed81d9d7deaef0da623ab7216"
+  },
+  "original_test": {
+    "rows": 1920,
+    "sha256": "b1b90ecf9f399fe93f818624678b4b46b832025d095b5916df145aa3bd988346",
+    "v1_macro_f1": 0.9378465494198549,
+    "demo_macro_f1": 0.9372704386942347
+  }
+}

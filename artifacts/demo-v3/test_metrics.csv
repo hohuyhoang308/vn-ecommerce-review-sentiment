@@ -1,0 +1,2 @@
+model_id,model_name,selected,accuracy,f1_macro,recall_negative
+M3,TF-IDF (từ và ký tự) + LinearSVC,True,0.9428857715430862,0.9422382484122891,0.93928035982009
