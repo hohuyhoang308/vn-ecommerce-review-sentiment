@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: EDA →](04_EDA_VA_TIEN_XU_LY.md)
 
-**Phạm vi:** đánh giá tiếng Việt trên Shopee Việt Nam, không giới hạn trước ngành hàng, nhưng corpus không đại diện mặc nhiên cho toàn sàn. **Hiện có:** 9.599 review Kaggle có nhãn và 0 review tự thu. Dùng một corpus chính, giữ nguồn mỗi dòng và chỉ bổ sung mẫu tự thu đã gán nhãn khi có kênh được phép. Xem [Data Card](DATA_CARD.md).
+**Phạm vi:** đánh giá tiếng Việt trên Shopee Việt Nam, không giới hạn trước ngành hàng, nhưng corpus không đại diện mặc nhiên cho toàn sàn. **Corpus hiện tại:** 14.968 review công khai từ ba nguồn, gồm 9.599 review có nhãn gốc dùng cho v1, 2.308 review bổ sung từ Kaggle và 3.061 review bổ sung từ GitHub có nhãn quy đổi từ sao. Nhóm chưa có review tự thu. Dùng một corpus chính, giữ nguồn mỗi dòng và chỉ bổ sung mẫu tự thu đã gán nhãn khi có kênh được phép. Xem [Data Card](DATA_CARD.md).
 
 ## 1. Bộ chính v1 và kênh bổ sung
 
@@ -35,7 +35,7 @@ Nếu kênh được phép xuất CSV, có thể chuẩn hóa thành CSV UTF-8/B
 
 ## 3. Chuẩn hóa và làm sạch theo thứ tự
 
-Schema đầu ra: `review_id` (đổi tên từ `id`, giữ string), `text` (từ `review`), `label`, `source` (`kaggle_dduongdev_v1` hoặc `shopee_vn_collected`), `rating` (chỉ dùng EDA; có thể rỗng). **X chỉ gồm `text`**, y = `label`. Không để ID, tên sàn, rating hoặc đường dẫn lọt vào X. Không đổi Shopee 3 sao thành `neutral`; bộ này chỉ có nhãn dương/âm.
+Schema đầu ra: `review_id` (đổi tên từ `id`, giữ string), `text` (từ `review`), `label`, `source` (`kaggle_dduongdev_v1`, `kaggle_khuongxuandinh_v1`, `github_nhtlongcs_v1` hoặc `shopee_vn_collected` cho dữ liệu tự thu sau này), `rating` (chỉ dùng EDA; có thể rỗng). **X chỉ gồm `text`**, y = `label`. Không để ID, tên sàn, rating hoặc đường dẫn lọt vào X. Không đổi Shopee 3 sao thành `neutral`; bộ này chỉ có nhãn dương/âm.
 
 | Kiểm tra | Cách xử lý và ghi lại |
 |---|---|

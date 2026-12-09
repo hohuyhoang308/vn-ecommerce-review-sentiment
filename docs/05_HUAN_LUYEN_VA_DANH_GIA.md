@@ -2,7 +2,7 @@
 
 [← Về mục lục](README.md) · [Tiếp: demo →](06_DEMO_WEB_VA_KIEM_THU.md)
 
-**Chủ trì:** Nguyễn Hoàng Anh Khoa. **Đầu vào:** split đã khóa và hợp đồng `text` → `label`. **Bàn giao:** code chạy lại được; `artifacts/` gồm bảng CV/test, pipeline, metadata, ma trận và phân tích lỗi.
+**Chủ trì:** Nguyễn Hoàng Anh Khoa. **Đầu vào:** split đã khóa và hợp đồng `text` → `label`. **Bàn giao:** code chạy lại được; `artifacts/` lưu bảng CV/test, pipeline, metadata và ma trận v1. Dự đoán từng dòng và tệp phân tích lỗi được tạo ở thư mục chạy lại local.
 
 ## 1. Chạy theo thứ tự để có bộ số liệu đáng tin
 
@@ -26,11 +26,20 @@ Từ thư mục gốc, trong môi trường Python đã tạo theo [hướng d�
 ```powershell
 python -m pip install -r requirements.txt
 python -m pip check
-python -m reviewscope.dataset.validate_dataset
-python -m reviewscope.ml.train --dataset shopee-vn-main-v1 --manifest data/processed/split_manifest.json
+$split = 'data/processed/reproduce-v1'
+$model = 'artifacts/reproduce-v1'
+python -m reviewscope.dataset.prepare_data --output-dir $split --sources kaggle_dduongdev_v1
+python -m reviewscope.dataset.validate_dataset --train "$split/train.csv" --test "$split/test.csv"
+python -m reviewscope.ml.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-main-v1
 ```
 
-`reviewscope.ml.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Sau khi xem CV và lưu quyết định trong `artifacts/selection.json`, mới chạy `python -m reviewscope.ml.evaluate` để đo trên test đã khóa. Chỉ nạp pipeline `.joblib` do nhóm tạo. Thư mục `artifacts/` mặc định để local; không commit dự đoán theo từng dòng hoặc tệp chứa dữ liệu review.
+`reviewscope.ml.train` chỉ đọc train và hash trong manifest; không mở CSV test. Khi dùng manifest, đánh giá từ chối tệp test không khớp ngay từ lần đầu. Trong `artifacts/cv_results.csv`, hai hàng B1 dùng cùng cấu hình ngoại trừ n-gram: unigram là baseline dùng để chọn, unigram + bigram chỉ để trả lời câu hỏi nghiên cứu. Dừng nếu một lệnh báo lỗi và chọn `$split`, `$model` mới nếu đã chạy trước đó. Sau khi xem `$model/selection.json`, chạy:
+
+```powershell
+python -m reviewscope.ml.evaluate --train "$split/train.csv" --test "$split/test.csv" --output-dir $model
+```
+
+Chỉ nạp pipeline `.joblib` do nhóm tạo. Giữ kết quả chạy lại trong thư mục local; không commit dự đoán từng dòng hoặc tệp chứa dữ liệu review.
 
 Luồng v1 chạy trên [bộ chính Kaggle](../README.md#mở-app-và-tái-tạo-bộ-chính-v1). Khi điền bảng, đối chiếu `selection.json`, `test_metrics.csv` và hash manifest của đúng lượt chạy; không dùng điểm smoke hoặc suy rằng điểm v1 là điểm trên review tự thu.
 

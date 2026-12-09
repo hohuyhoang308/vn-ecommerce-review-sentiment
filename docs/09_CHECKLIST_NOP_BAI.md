@@ -9,11 +9,11 @@
 - [x] Chỉ nghiên cứu Shopee Việt Nam. Bộ chính v1 có **9.599 review Kaggle**, nhãn do bên công bố cung cấp; **0 review tự thu**. Có [corpus chính](../data/raw/shopee_training.jsonl), [Data Card](DATA_CARD.md) và SHA-256 đối chiếu; các bản nguồn trùng và split sinh lại không theo dõi trong Git.
 - [x] Bản chạy local ghi nhận 7.679 train / 1.920 test; manifest và metadata lưu hash và nguồn. Có lệnh QA kiểm giao ID/text và lệnh tái tạo bộ chính trong [README](../README.md#mở-app-và-tái-tạo-bộ-chính-v1).
 - [x] Đã tạo 5 biểu đồ EDA trên train và đầu ra CV/test cho Dummy, baseline TF-IDF + Logistic Regression, LinearSVC và ComplementNB. Có pipeline và ma trận của mô hình đã chốt trên train. Điểm của v1 chỉ mô tả bộ Kaggle, không phải điểm đo trên review tự thu.
-- [x] Có giao diện React, API FastAPI và bundle v1 trong Git. Chạy demo không cần tải dữ liệu hoặc huấn luyện lại. Đã chạy 54 kiểm thử Python, 7 kiểm thử Playwright, smoke test với dữ liệu giả lập và build React.
+- [x] Có giao diện React, API FastAPI và hai bundle trong Git: v1 của báo cáo và `demo-v3` mặc định của web. Chạy demo không cần tải dữ liệu hoặc huấn luyện lại. Đã chạy 55 kiểm thử Python, 7 kiểm thử Playwright, smoke test với dữ liệu giả lập và build React.
 - [x] Có mã gán nhãn độc lập, phân xử và thống kê đồng thuận/kappa để dùng cho lô tự thu sau này; đã kiểm bằng dữ liệu giả lập, chưa thực hiện trên review tự thu thật.
-- [x] Có [báo cáo PDF 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pdf), [Word chỉnh sửa](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) và [slide PowerPoint 14 trang](../reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx). Bản PDF đã cập nhật mục lục và được kiểm các trang chứa ảnh demo React.
-- [x] **Chốt bản nộp là v1.** Corpus trong Git đã có thêm 2.308 review v2 (nhãn quy đổi từ số sao), nên `reviewscope.dataset.prepare_data --sources kaggle_dduongdev_v1` được thêm để tái tạo đúng bộ v1. Lượt tái chạy từ clone mới ngày 08/12/2026 (Linux, Python 3.13) cho train/test có SHA-256 `7d9222ef…`/`b1b90ecf…`, chọn lại M1, bảng điểm test và ma trận nhầm lẫn trùng `artifacts/`; 12 lỗi E01–E12 trong báo cáo đều khớp dự đoán của M1. Lượt này do trợ lý AI chạy, chưa thay cho lượt kiểm của thành viên.
-- [x] Đã đối chiếu các bảng số trong báo cáo và slide với `artifacts/` v1; cập nhật phần triển khai theo React + FastAPI, ghi chú về v2 và khai báo AI trong báo cáo.
+- [x] Có [báo cáo PDF 40 trang](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pdf), [Word chỉnh sửa](../reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) và [slide PowerPoint 15 slide](../reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx). Bản PDF đã cập nhật mục lục và được kiểm các trang chứa ảnh demo React.
+- [x] **Chốt bản nộp là v1.** Corpus trong Git có 14.968 review từ ba nguồn, gồm 5.369 review bổ sung có nhãn quy đổi từ sao, nên `reviewscope.dataset.prepare_data --sources kaggle_dduongdev_v1` được thêm để tái tạo đúng bộ v1. Lượt tái chạy từ clone mới ngày 08/12/2026 (Linux, Python 3.13) cho train/test có SHA-256 `7d9222ef…`/`b1b90ecf…`, chọn lại M1, bảng điểm test và ma trận nhầm lẫn trùng `artifacts/`; 12 lỗi E01–E12 trong báo cáo đều khớp dự đoán của M1. Lượt này do trợ lý AI chạy, chưa thay cho lượt kiểm của thành viên.
+- [x] Đã đối chiếu các bảng số trong báo cáo và slide với `artifacts/` v1; cập nhật phần triển khai theo React + FastAPI, phân biệt `demo-v3` mặc định với kết quả nghiên cứu v1 và giữ khai báo AI trong báo cáo.
 
 ## Còn thiếu để nộp
 
@@ -31,9 +31,10 @@
 | Đầu mối | Bàn giao | Kiểm chéo |
 |---|---|---|
 | Hồ Huy Hoàng | Xác nhận đề tài/nguồn, chốt phạm vi, gom báo cáo và slide, kiểm bản nộp. | Cả nhóm đối chiếu số liệu và yêu cầu môn học. |
-| Trần Tuấn Anh | Đối chiếu nguồn Kaggle, rà nhãn và thông tin riêng tư, soát Data Card, log, split và EDA; xác nhận kênh nếu bổ sung dữ liệu tự thu. | Khoa kiểm schema, split và số lớp. |
+| Trần Tuấn Anh | Đối chiếu nguồn Kaggle, rà nhãn và thông tin riêng tư, soát Data Card, log, split và EDA; xác nhận kênh nếu bổ sung dữ liệu tự thu; phụ trách thuyết trình. | Khoa kiểm schema, split và số lớp. |
 | Nguyễn Hoàng Anh Khoa | Chốt trước test, báo baseline/CV/test, giải thích lỗi và bàn giao pipeline đúng phiên bản. | Tuấn Anh kiểm chống rò rỉ; Nguyên nạp pipeline. |
 | Trần Trung Nguyên | Demo, ca nhập câu/CSV, ảnh minh chứng và kiểm clone sạch/máy khác. | Hoàng hoặc người không viết phần cài đặt chạy theo README. |
+| Nguyễn Thanh Trường | Phụ thuyết trình. | Phối hợp với Trần Tuấn Anh. |
 | Cả nhóm | Viết diễn giải, ghi đóng góp thực và luyện bảo vệ; khi có lô tự thu, chọn hai người gán nhãn độc lập và một người phân xử. | Người phân xử khác hai người gán; cả bốn duyệt bản cuối. |
 
 Khi bàn giao, ghi `đã làm → đường dẫn/commit → cách kiểm → vướng mắc/người nhận`. Nếu đổi nguồn, nhãn hoặc schema sau khi chia tập, ghi lý do và tạo phiên bản dữ liệu mới; không dùng lại số cũ cho phiên bản mới. Dùng [mẫu ghi nhanh](#mẫu-ghi-bằng-chứng) khi bắt đầu có việc thật để ghi.
@@ -63,3 +64,5 @@ Khi tổng hợp để nộp, ghi mỗi người đã viết/sửa, đã kiểm 
 - Sai khác, nguyên nhân và cách kiểm lại (nếu có): `[...]`
 
 Biên bản public không kèm review thô, phiếu nhãn, tệp dự đoán theo dòng hay thông tin đăng nhập.
+
+Xem [bảng mức độ đóng góp của từng thành viên](07_BAO_CAO_SLIDE_VA_BAO_VE.md#mức-độ-đóng-góp-vào-công-việc-nhóm).

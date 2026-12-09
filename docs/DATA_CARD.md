@@ -1,6 +1,8 @@
 # Thẻ dữ liệu — Shopee Việt Nam
 
-**Bộ dữ liệu chính:** [`data/raw/shopee_training.jsonl`](../data/raw/shopee_training.jsonl), có sẵn sau khi clone. Phiên bản hiện tại (**v3**) có **14.968 review công khai (từ Kaggle và GitHub) và 0 review tự thu** (đã giữ nguyên bộ kết quả `v1` tại `artifacts/` và lưu kết quả `v3` tại `artifacts/v3/`).
+**Bộ dữ liệu chính:** [`data/raw/shopee_training.jsonl`](../data/raw/shopee_training.jsonl), có sẵn sau khi clone. Phiên bản hiện tại (**v3**) có **14.968 review công khai (từ Kaggle và GitHub) và 0 review tự thu**.
+
+**Có sẵn trong Git:** [bundle v1 của báo cáo](../artifacts/metadata.json) và [bundle `demo-v3` mặc định của web](../artifacts/demo-v3/metadata.json), cùng các kết quả tổng hợp tương ứng. Các lượt thí nghiệm `v2` và `v3` trước đó không được bàn giao dưới dạng bundle trong bản clone; tên `v3` của corpus không đồng nghĩa với bundle `demo-v3`.
 
 | Nguồn trong tệp (`source`) | Dòng ở v3 | Xuất xứ và nhãn |
 |---|---:|---|

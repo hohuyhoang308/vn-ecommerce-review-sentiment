@@ -12,6 +12,7 @@ Mức độ đóng góp được đánh giá riêng cho từng thành viên trê
 | **Nguyễn Hoàng Anh Khoa** (`edacall199`) | `2305CT0458` | `[================----]` **80%** | Bổ sung 5.369 đánh giá công khai cho v2 và v3; cập nhật mã nhập và chuẩn bị dữ liệu, kiểm thử nguồn v2, Data Card và tên nguồn v3 trên web. Phần dữ liệu bổ sung được dùng để huấn luyện `demo-v3`. |
 | **Trần Trung Nguyên** (`nguyenoder`) | `2305CT0351` | `[==============------]` **70%** | Bàn giao báo cáo DOCX và slide PPTX CT07PM; cập nhật README, hướng dẫn bảo vệ và checklist nộp bài. Phần bàn giao phục vụ trực tiếp bản nộp. Được phân công phụ trách demo và kiểm thử web. |
 | **Trần Tuấn Anh** | `2305CT0418` | `[==========----------]` **50%** | Rà soát bản nộp với hỗ trợ của Claude (`e3547ee`): bổ sung tùy chọn tái tạo đúng tập v1, thêm kiểm thử và đồng bộ báo cáo, slide với kết quả v1. Được phân công đối chiếu nguồn, rà nhãn và thông tin riêng tư, soát tài liệu dữ liệu và EDA. Phụ trách thuyết trình. |
+| **Nguyễn Thanh Trường** | `2305CT2081` | `[=======-------------]` **35%** | Phụ thuyết trình. |
 
 ## Tổng quan dự án
 
@@ -35,9 +36,9 @@ Mức độ đóng góp được đánh giá riêng cho từng thành viên trê
 |---|---|
 | **Bản nộp chính thức** | **v1**: 9.599 review `kaggle_dduongdev_v1` (nhãn do bên công bố cung cấp), 7.679 train / 1.920 test, LinearSVC đạt Macro-F1 `0.9378` trên test. Báo cáo, slide và bundle gốc trong `artifacts/` dùng bộ này. v2 là hướng mở rộng: nhãn của 2.308 review bổ sung được quy đổi từ số sao, nên không dùng làm kết quả chính. |
 | Corpus trong repo | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **14.968 review công khai (9.599 `kaggle_dduongdev_v1` + 2.308 `kaggle_khuongxuandinh_v1` + 3.061 `github_nhtlongcs_v1`), 0 review nhóm tự thu**. Nguồn 1: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) (`dduongdev`, nhãn có sẵn). Nguồn 2: [Shopee and tiki reviews _ vietnamese version](https://www.kaggle.com/datasets/khngxuninh/shopee-and-tiki-reviews-vietnamese-version) (Khương Xuân Đinh, nhãn quy đổi từ 1–2 / 4–5 sao). Nguồn 3: [nhtlongcs/shopee-reviews-sentiment-analysis](https://github.com/nhtlongcs/shopee-reviews-sentiment-analysis) (`v3.csv`, nhãn quy đổi từ 1–2 / 4–5 sao). |
-| Thí nghiệm v1, v2 & v3 | `v1` (khóa trong `artifacts/`): 7.679 train / 1.920 test (Macro-F1 `0.9378`). `v2` (`artifacts/v2/`): 9.525 train / 2.382 test (Macro-F1 `0.9355`). `v3` (`artifacts/v3/`): 11.974 train / 2.994 test (Macro-F1 `0.9422`). Kết quả này chỉ nói về các bộ công khai, không phải kết quả trên review nhóm tự thu. |
+| Kết quả có sẵn trong Git | [v1](artifacts/test_metrics.csv): 7.679 train / 1.920 test, Macro-F1 `0.9378`. [`demo-v3`](artifacts/demo-v3/test_metrics.csv): 11.280 review huấn luyện công khai + 192 câu tổng hợp / 2.994 review test công khai, Macro-F1 `0.9422`. Các lượt thí nghiệm v2 và v3 trước đó không có bundle trong bản clone. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
-| Bộ nộp | [Báo cáo PDF 40 trang](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pdf) · [Word chỉnh sửa](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) · [Slide PowerPoint 14 trang](reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx). Báo cáo và slide dùng ảnh demo ReviewScope đang chạy. |
+| Bộ nộp | [Báo cáo PDF 40 trang](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pdf) · [Word chỉnh sửa](reports/Bao_cao_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.docx) · [Slide PowerPoint 15 slide](reports/Thuyet_trinh_Phan_tich_cam_xuc_danh_gia_Shopee_CT07PM.pptx). Báo cáo và slide dùng ảnh ReviewScope chạy với v1; web mặc định nạp `demo-v3`. |
 
 [Checklist nộp bài](docs/09_CHECKLIST_NOP_BAI.md) · [Data Card](docs/DATA_CARD.md) · [Quy trình thu thập và gán nhãn](docs/03_DU_LIEU_VA_GAN_NHAN.md)
 
@@ -110,15 +111,15 @@ $model = 'artifacts/reproduce-v1'
    & $python -m reviewscope.dataset.build_dataset --collected 'data/raw/batch-01/shopee_authorized_labeled.jsonl' --append
    ```
 
-3. Tạo split và artifacts mới để giữ nguyên v1. Đổi `v2` thành phiên bản tiếp theo ở mỗi lần chạy. Sau khi `reviewscope.ml.train` xong, soát `selection.json` rồi mới chạy `reviewscope.ml.evaluate`.
+3. Tạo split và artifacts mới để giữ nguyên v1. Đổi `local-run-01` thành tên thư mục mới ở mỗi lần chạy. Sau khi `reviewscope.ml.train` xong, soát `selection.json` rồi mới chạy `reviewscope.ml.evaluate`.
 
    ```powershell
-   $split = 'data/processed/v2'
-   $model = 'artifacts/v2'
+   $split = 'data/processed/local-run-01'
+   $model = 'artifacts/local-run-01'
    & $python -m reviewscope.dataset.prepare_data --output-dir $split
    & $python -m reviewscope.dataset.validate_dataset --train "$split/train.csv" --test "$split/test.csv"
    & $python -m reviewscope.ml.eda --train "$split/train.csv" --output-dir "$model/eda"
-   & $python -m reviewscope.ml.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-main-v2
+   & $python -m reviewscope.ml.train --train "$split/train.csv" --manifest "$split/split_manifest.json" --output-dir $model --dataset shopee-vn-local-run-01
    & $python -m reviewscope.ml.evaluate --train "$split/train.csv" --test "$split/test.csv" --output-dir $model
    # Dừng API cũ trước khi khởi động lại với bundle mới.
    $env:SENTIMENT_ARTIFACTS = (Resolve-Path $model).Path
