@@ -2,11 +2,11 @@
 
 [← Về mục lục](README.md) · [Tiếp: báo cáo và bảo vệ →](07_BAO_CAO_SLIDE_VA_BAO_VE.md)
 
-**Chủ trì:** Trần Trung Nguyên. **Đã có:** giao diện React, API FastAPI, CSV tự viết và mô hình v1 kèm bảng điểm và ma trận trong Git; không cần tải dữ liệu để mở demo. Tab đánh giá cho biết phiên bản và số dòng theo nguồn trên train nếu có metadata; không đồng nhất số train với tổng corpus. **Còn thiếu:** nghiệm thu độc lập, lưu bằng chứng và ảnh của bản sẽ nộp.
+**Chủ trì:** Trần Trung Nguyên. **Đã có:** giao diện React, API FastAPI, CSV tự viết và mô hình demo-v3 kèm bảng điểm và ma trận trong Git; không cần tải dữ liệu để mở demo. Tab đánh giá cho biết phiên bản và số dòng theo nguồn trên train nếu có metadata; không đồng nhất số train với tổng corpus. **Còn thiếu:** nghiệm thu độc lập, lưu bằng chứng và ảnh của bản sẽ nộp.
 
 Cài Python và Node.js theo [README](../README.md#cài-và-kiểm-thử). Mở hai terminal: chạy `python -m uvicorn reviewscope.api.main:app --host 127.0.0.1 --port 8000` từ thư mục gốc bằng Python của `.venv`; chạy `npm ci` rồi `npm run dev` trong `frontend/`. Giao diện ở [localhost:5173](http://localhost:5173), tài liệu API ở [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Vite chuyển các yêu cầu `/api` sang backend.
 
-API mặc định đọc mô hình và kết quả v1 trong `artifacts/`. Để thử lượt chạy khác, đặt `SENTIMENT_ARTIFACTS` trỏ đến thư mục có pipeline, metadata và kết quả của cùng lượt, rồi khởi động lại API. Khi thiếu pipeline, vẫn tải được CSV mẫu và API báo không thể dự đoán; khi chỉ thiếu kết quả đánh giá, dự đoán vẫn chạy được.
+API mặc định đọc mô hình và kết quả trong `artifacts/demo-v3/`. Đặt `SENTIMENT_ARTIFACTS=artifacts` để trình diễn đúng bundle v1 của báo cáo. Để thử lượt chạy khác, đặt `SENTIMENT_ARTIFACTS` trỏ đến thư mục có pipeline, metadata và kết quả của cùng lượt, rồi khởi động lại API. Khi thiếu pipeline, vẫn tải được CSV mẫu và API báo không thể dự đoán; khi chỉ thiếu kết quả đánh giá, dự đoán vẫn chạy được.
 
 ## 1. Các chức năng cần nghiệm thu
 

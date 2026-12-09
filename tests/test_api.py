@@ -16,10 +16,35 @@ from reviewscope.ml.predict import MAX_CHARS, MAX_CSV_BYTES, MAX_ROWS
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class CurrentDemoTest(unittest.TestCase):
+    def test_demo_bundle_handles_negation_in_single_and_csv_predictions(self):
+        cases = [
+            ("Đóng gói kỹ, hàng không bị móp méo.", "positive"),
+            ("Hàng bị móp méo.", "negative"),
+            ("Hộp không bị móp nhưng máy không lên nguồn.", "negative"),
+            ("Shop tư vấn nhiệt tình, hàng nhận được nguyên vẹn.", "positive"),
+        ]
+        with TestClient(create_app(ROOT / "artifacts" / "demo-v3")) as client:
+            evaluation = client.get("/api/evaluation").json()
+            self.assertEqual(evaluation["model"]["dataset"], "shopee-vn-demo-v3")
+            self.assertEqual(evaluation["test_rows"], 2994)
+            source = io.StringIO()
+            writer = csv.writer(source)
+            writer.writerow(["text"])
+            writer.writerows([text] for text, _ in cases)
+            batch = client.post("/api/predict/batch", content=source.getvalue().encode("utf-8"),
+                                headers={"Content-Type": "text/csv"})
+            self.assertEqual(batch.status_code, 200)
+            self.assertEqual([row["predicted_label"] for row in batch.json()["rows"]],
+                             [label for _, label in cases])
+            for text, label in cases:
+                self.assertEqual(client.post("/api/predict", json={"text": text}).json(), {"label": label})
+
+
 class ApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.client = cls.enterClassContext(TestClient(create_app()))
+        cls.client = cls.enterClassContext(TestClient(create_app(ROOT / "artifacts")))
 
     def test_health_and_single_prediction(self):
         health = self.client.get("/api/health")

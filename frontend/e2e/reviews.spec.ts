@@ -46,15 +46,16 @@ test('analyzes a sample, filters bad rows and downloads all results', async ({ p
   await expect(page.getByRole('table')).toBeHidden()
 })
 
-test('renders the locked metrics and navigates on a narrow screen', async ({ page }) => {
+test('renders the demo metrics and navigates on a narrow screen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('link', { name: 'Đánh giá mô hình' }).click()
   await expect(page).toHaveURL(/#mo-hinh$/)
   await expect(page.getByRole('heading', { name: 'Ma trận nhầm lẫn' })).toBeVisible()
-  await expect(page.getByText('0,9378', { exact: true }).first()).toBeVisible()
-  await expect(page.getByRole('cell', { name: '1.142', exact: true })).toBeVisible()
+  await expect(page.getByText('shopee-vn-demo-v3', { exact: true })).toBeVisible()
+  await expect(page.getByText('0,9422', { exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('cell', { name: '1.253', exact: true })).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await page.goBack()
   await expect(page.getByRole('heading', { name: 'Nội dung đánh giá' })).toBeVisible()

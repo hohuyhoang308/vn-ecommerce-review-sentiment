@@ -19,6 +19,7 @@ export function ModelEvaluation({ evaluation, error, onRetry }: { evaluation: Ev
 
   const originCounts = Object.entries(evaluation.model.train_sources)
   const sorted = [...evaluation.scores].sort((a, b) => b.macro_f1 - a.macro_f1)
+  const hasComparison = sorted.length > 1
 
   return <>
     <div className="metric-grid" aria-label="Chỉ số trên tập kiểm thử">
@@ -29,12 +30,12 @@ export function ModelEvaluation({ evaluation, error, onRetry }: { evaluation: Ev
     </div>
     <div className="evidence-grid">
       <section className="panel comparison-panel">
-        <PanelTitle icon={BarChart3} title="So sánh mô hình" description="Xếp theo Macro-F1 trên cùng tập kiểm thử." />
+        <PanelTitle icon={BarChart3} title={hasComparison ? 'So sánh mô hình' : 'Mô hình đang dùng'}
+          description={hasComparison ? 'Xếp theo Macro-F1 trên cùng tập kiểm thử.' : undefined} />
         <ul className="score-list">{sorted.map((score) => <li key={score.id} className={score.selected ? 'winner' : ''}>
           <div><span>{score.name}{score.selected && <span className="chosen">Đã chọn</span>}</span><strong>{decimal.format(score.macro_f1)}</strong></div>
           <div className="score-track" aria-hidden="true"><span style={{ width: `${score.macro_f1 * 100}%` }} /></div>
         </li>)}</ul>
-        <p className="meta-note">Mô hình được chọn bằng cross-validation trên tập huấn luyện trước khi chấm test.</p>
       </section>
       <section className="panel confusion-panel">
         <PanelTitle icon={Grid2X2} title="Ma trận nhầm lẫn" description="Hàng là nhãn thật, cột là dự đoán." />

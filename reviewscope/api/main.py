@@ -125,7 +125,9 @@ def evaluation(request: Request) -> Evaluation:
 
 
 def create_app(artifacts: Path | None = None) -> FastAPI:
-    directory = artifacts if artifacts is not None else Path(os.environ.get("SENTIMENT_ARTIFACTS", ROOT / "artifacts"))
+    directory = artifacts if artifacts is not None else Path(
+        os.environ.get("SENTIMENT_ARTIFACTS", ROOT / "artifacts" / "demo-v3")
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):

@@ -9,7 +9,7 @@
 | [`frontend/`](frontend/) | Giao diện React + TypeScript, chạy bằng Vite. |
 | [`reviewscope/`](reviewscope/) | Mã Python: `api/` phục vụ HTTP, `dataset/` chuẩn bị và kiểm dữ liệu, `ml/` chứa EDA, huấn luyện, đánh giá và suy luận. |
 | [`tests/`](tests/) · [`frontend/e2e/`](frontend/e2e/) | Kiểm thử Python, smoke test cả pipeline và Playwright. |
-| [`data/`](data/) · [`artifacts/`](artifacts/) | Corpus, CSV mẫu và bundle mô hình v1 dùng cho demo. |
+| [`data/`](data/) · [`artifacts/`](artifacts/) | Corpus, CSV mẫu, bundle v1 của báo cáo và bundle `demo-v3` của web. |
 | [`docs/`](docs/) · [`reports/`](reports/) | Hướng dẫn, báo cáo và slide của đồ án. |
 
 `src/` chỉ giữ đường dẫn tương thích để nạp bundle joblib v1 cũ; toàn bộ logic nằm trong `reviewscope/`.
@@ -20,7 +20,7 @@
 
 | Hạng mục | Hiện trạng |
 |---|---|
-| **Bản nộp chính thức** | **v1**: 9.599 review `kaggle_dduongdev_v1` (nhãn do bên công bố cung cấp), 7.679 train / 1.920 test, LinearSVC đạt Macro-F1 `0.9378` trên test. Báo cáo, slide, demo và `artifacts/` đều dùng đúng bộ này. v2 là hướng mở rộng: nhãn của 2.308 review bổ sung được quy đổi từ số sao, nên không dùng làm kết quả chính. |
+| **Bản nộp chính thức** | **v1**: 9.599 review `kaggle_dduongdev_v1` (nhãn do bên công bố cung cấp), 7.679 train / 1.920 test, LinearSVC đạt Macro-F1 `0.9378` trên test. Báo cáo, slide và bundle gốc trong `artifacts/` dùng bộ này. v2 là hướng mở rộng: nhãn của 2.308 review bổ sung được quy đổi từ số sao, nên không dùng làm kết quả chính. |
 | Corpus trong repo | [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl): **14.968 review công khai (9.599 `kaggle_dduongdev_v1` + 2.308 `kaggle_khuongxuandinh_v1` + 3.061 `github_nhtlongcs_v1`), 0 review nhóm tự thu**. Nguồn 1: [Shopee Vietnamese Product Reviews Sentiment v1](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) (`dduongdev`, nhãn có sẵn). Nguồn 2: [Shopee and tiki reviews _ vietnamese version](https://www.kaggle.com/datasets/khngxuninh/shopee-and-tiki-reviews-vietnamese-version) (Khương Xuân Đinh, nhãn quy đổi từ 1–2 / 4–5 sao). Nguồn 3: [nhtlongcs/shopee-reviews-sentiment-analysis](https://github.com/nhtlongcs/shopee-reviews-sentiment-analysis) (`v3.csv`, nhãn quy đổi từ 1–2 / 4–5 sao). |
 | Thí nghiệm v1, v2 & v3 | `v1` (khóa trong `artifacts/`): 7.679 train / 1.920 test (Macro-F1 `0.9378`). `v2` (`artifacts/v2/`): 9.525 train / 2.382 test (Macro-F1 `0.9355`). `v3` (`artifacts/v3/`): 11.974 train / 2.994 test (Macro-F1 `0.9422`). Kết quả này chỉ nói về các bộ công khai, không phải kết quả trên review nhóm tự thu. |
 | Dữ liệu sẽ bổ sung | Review nhóm tự thu cần được phép sử dụng, rà riêng tư, gán nhãn và phân xử trước khi thêm vào cùng tệp. `source` giữ nguồn của từng dòng; mã review tự thu phải ổn định và không trùng lô trước. |
@@ -45,7 +45,7 @@ macOS/Linux: dùng `python3 -m venv .venv` rồi thay `& $python` trong các l�
 
 ## Mở app và tái tạo bộ chính v1
 
-Repo có sẵn [pipeline v1](artifacts/sentiment_pipeline.joblib), [5 biểu đồ EDA](artifacts/eda), [bảng CV](artifacts/cv_results.csv), [điểm test](artifacts/test_metrics.csv) và [ma trận nhầm lẫn](artifacts/confusion_matrix.png). Sau khi cài dependencies, **không cần tải dữ liệu hoặc train lại để mở demo**:
+Web mặc định dùng [bundle demo-v3](artifacts/demo-v3/metadata.json): LinearSVC với TF-IDF từ và ký tự, huấn luyện trên 11.280 review công khai và 192 câu đối chứng phủ định tổng hợp. Các câu tổng hợp chỉ dùng lúc train; dự đoán dùng trực tiếp mô hình. Macro-F1 là 94,22% trên 2.994 review giữ riêng của corpus mở rộng; trên cùng 1.920 review test v1, demo-v3 đạt 93,73% và v1 đạt 93,78%. Sau khi cài dependencies, **không cần tải dữ liệu hoặc train lại để mở demo**:
 
 **Terminal 1 — API (từ thư mục gốc):**
 
@@ -62,7 +62,7 @@ npm ci
 npm run dev
 ```
 
-Mở [giao diện React](http://localhost:5173) để phân tích một review, xử lý CSV hoặc xem kết quả đánh giá mô hình. Vite proxy các yêu cầu `/api` đến FastAPI; xem [tài liệu API](http://127.0.0.1:8000/docs) hoặc [trạng thái nạp mô hình](http://127.0.0.1:8000/api/health). Để dùng bundle v1 mặc định trong `artifacts/`, khởi động API khi không đặt `SENTIMENT_ARTIFACTS`.
+Mở [giao diện React](http://localhost:5173) để phân tích một review, xử lý CSV hoặc xem kết quả đánh giá mô hình. Vite proxy các yêu cầu `/api` đến FastAPI; xem [tài liệu API](http://127.0.0.1:8000/docs) hoặc [trạng thái nạp mô hình](http://127.0.0.1:8000/api/health). Để tái hiện bản v1 trong báo cáo, đặt `$env:SENTIMENT_ARTIFACTS = 'artifacts'` trước khi chạy API. Để tái huấn luyện demo-v3, chạy `python -m reviewscope.ml.train_demo --output-dir artifacts/reproduce-demo-v3` từ thư mục gốc repo.
 
 **Kiểm tra bản build:** giữ API chạy, mở terminal trong `frontend/`, chạy `npm run build` rồi `npm run preview`. Mở URL Vite in ra (mặc định [http://localhost:4173](http://localhost:4173)). Preview cũng dùng proxy `/api` và chỉ dùng để kiểm tra bản build cục bộ. Khi triển khai, máy chủ web phục vụ `frontend/dist/` và chuyển nguyên đường dẫn `/api/*` tới Uvicorn trên cùng tên miền.
 
@@ -76,7 +76,7 @@ npm run test:e2e
 
 Trên macOS/Linux, dùng `PYTHON="$(pwd)/../.venv/bin/python" npm run test:e2e` sau khi cài Chromium. `PYTHON` là đường dẫn đến **tệp thực thi Python**, không phải thư mục `.venv`. Xem [hướng dẫn nghiệm thu demo](docs/06_DEMO_WEB_VA_KIEM_THU.md) để kiểm tra CSV và đối chiếu số liệu v1.
 
-**Để tái huấn luyện:** tệp corpus hiện chứa cả v1 và v2; tùy chọn `--sources kaggle_dduongdev_v1` chỉ giữ 9.599 dòng v1 nên tạo lại đúng 7.679 train / 1.920 test, cùng SHA-256 train `7d9222ef…` và test `b1b90ecf…` như báo cáo. Bỏ tùy chọn này sẽ chia tập trên toàn bộ v2 (9.525 / 2.382). Dùng trực tiếp [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl) có sẵn sau khi clone. Không cần tải lại Kaggle hoặc chạy `reviewscope.dataset.build_dataset --public`. Mỗi lượt chạy tạo train/test và artifacts ở thư mục mới để không ghi đè demo đã khóa. Dừng nếu lệnh nào báo lỗi; soát `selection.json` trước khi đánh giá. Xem [Data Card](docs/DATA_CARD.md) để đối chiếu SHA-256 của corpus v1.
+**Để tái huấn luyện:** tệp corpus hiện chứa cả ba nguồn công khai; tùy chọn `--sources kaggle_dduongdev_v1` chỉ giữ 9.599 dòng v1 nên tạo lại đúng 7.679 train / 1.920 test, cùng SHA-256 train `7d9222ef…` và test `b1b90ecf…` như báo cáo. Bỏ tùy chọn này sẽ chia tập trên toàn bộ corpus v3 (11.974 / 2.994). Dùng trực tiếp [`data/raw/shopee_training.jsonl`](data/raw/shopee_training.jsonl) có sẵn sau khi clone. Không cần tải lại Kaggle hoặc chạy `reviewscope.dataset.build_dataset --public`. Mỗi lượt chạy tạo train/test và artifacts ở thư mục mới để không ghi đè demo đã khóa. Dừng nếu lệnh nào báo lỗi; soát `selection.json` trước khi đánh giá. Xem [Data Card](docs/DATA_CARD.md) để đối chiếu SHA-256 của corpus v1.
 
 ```powershell
 $split = 'data/processed/reproduce-v1'
@@ -112,6 +112,6 @@ $model = 'artifacts/reproduce-v1'
    & $python -m uvicorn reviewscope.api.main:app --host 127.0.0.1 --port 8000
    ```
 
-   API chỉ đọc bundle lúc khởi động. Để quay lại v1, bỏ biến `SENTIMENT_ARTIFACTS` (`Remove-Item Env:SENTIMENT_ARTIFACTS` trong PowerShell hoặc `unset SENTIMENT_ARTIFACTS` trong Bash), rồi khởi động lại API.
+   API chỉ đọc bundle lúc khởi động. Để quay lại demo-v3 mặc định, bỏ biến `SENTIMENT_ARTIFACTS` (`Remove-Item Env:SENTIMENT_ARTIFACTS` trong PowerShell hoặc `unset SENTIMENT_ARTIFACTS` trong Bash), rồi khởi động lại API.
 
-`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Trong dữ liệu nghiên cứu, Git chỉ theo dõi corpus `data/raw/shopee_training.jsonl`. ZIP/tệp Kaggle gốc, tệp lô và phiếu nhãn, train/test sinh lại, dự đoán từng dòng và lượt chạy nháp để ngoài Git. Chỉ bổ sung vào corpus các review được phép công bố và đã rà thông tin nhận diện. Bundle demo v1 và số liệu tổng hợp được theo dõi trong `artifacts/`.
+`split_manifest.json` ghi hash, phân bố nhãn và số review theo nguồn ở từng tập; `selection.json` ghi quyết định chọn mô hình trước khi chấm test. Trong dữ liệu nghiên cứu, Git chỉ theo dõi corpus `data/raw/shopee_training.jsonl`. ZIP/tệp Kaggle gốc, tệp lô và phiếu nhãn, train/test sinh lại, dự đoán từng dòng và lượt chạy nháp để ngoài Git. Chỉ bổ sung vào corpus các review được phép công bố và đã rà thông tin nhận diện. Bundle v1, demo-v3 và số liệu tổng hợp được theo dõi trong `artifacts/`.
