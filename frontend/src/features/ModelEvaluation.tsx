@@ -5,6 +5,7 @@ import { ErrorMessage, Metric, PanelTitle, Spinner } from '../components/UI'
 const sources: Record<string, string> = {
   kaggle_dduongdev_v1: 'Kaggle · dduongdev',
   kaggle_khuongxuandinh_v1: 'Kaggle · Khương Xuân Đinh',
+  github_nhtlongcs_v1: 'GitHub · nhtlongcs',
   shopee_vn_collected: 'Nhóm tự thu',
 }
 

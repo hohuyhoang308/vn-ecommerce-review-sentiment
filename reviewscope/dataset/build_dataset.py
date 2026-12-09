@@ -12,6 +12,7 @@ from .prepare_data import (
     MAIN_DATASET,
     PUBLIC_ORIGIN,
     PUBLIC_V2_ORIGIN,
+    PUBLIC_V3_ORIGIN,
     annotation_reference,
     load_source,
 )
@@ -21,6 +22,7 @@ PUBLIC_SHA256 = "9e9c1c19b68c9d758ad5b006ae65777f97fce0f6b8ed8bbd75fe368321c1127
 PREFIXES = {
     PUBLIC_ORIGIN: "kaggle:",
     PUBLIC_V2_ORIGIN: "khuongxuandinh:",
+    PUBLIC_V3_ORIGIN: "nhtlongcs:",
     COLLECTED_ORIGIN: "collected:",
 }
 
@@ -96,7 +98,7 @@ def append_collected(source: Path, output: Path, *, summary_path: Path | None = 
 
 
 def append_public(source: Path, output: Path, *, origin: str = PUBLIC_V2_ORIGIN) -> int:
-    if origin not in (PUBLIC_V2_ORIGIN,):
+    if origin not in (PUBLIC_V2_ORIGIN, PUBLIC_V3_ORIGIN):
         raise ValueError("Nguồn công khai bổ sung chưa được khai báo hợp lệ.")
     return _append_batch(source, output, origin=origin, require_summary=False)
 

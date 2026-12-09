@@ -18,8 +18,9 @@ TEST_SIZE = 0.2
 MAIN_DATASET = Path("data/raw/shopee_training.jsonl")
 PUBLIC_ORIGIN = "kaggle_dduongdev_v1"
 PUBLIC_V2_ORIGIN = "kaggle_khuongxuandinh_v1"
+PUBLIC_V3_ORIGIN = "github_nhtlongcs_v1"
 COLLECTED_ORIGIN = "shopee_vn_collected"
-ORIGINS = {"shopee_vn", PUBLIC_ORIGIN, PUBLIC_V2_ORIGIN, COLLECTED_ORIGIN}
+ORIGINS = {"shopee_vn", PUBLIC_ORIGIN, PUBLIC_V2_ORIGIN, PUBLIC_V3_ORIGIN, COLLECTED_ORIGIN}
 
 
 def valid_rating(value):
