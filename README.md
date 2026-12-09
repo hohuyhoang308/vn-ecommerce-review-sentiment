@@ -8,10 +8,10 @@ Mức độ đóng góp được đánh giá riêng cho từng thành viên trê
 
 | Thành viên | MSSV | Mức độ đóng góp vào công việc nhóm | Công việc và đánh giá |
 |---|---|---|---|
-| **Hồ Huy Hoàng** (`hohuyhoang308`) | `2305CT0393` | `██████████` **100%** | Xây quy trình chuẩn bị và chia tập dữ liệu, phân tích dữ liệu (EDA), huấn luyện và đánh giá mô hình. Triển khai demo Streamlit ban đầu và chuyển sang React + FastAPI; bổ sung kiểm thử, CI, đóng gói và tích hợp `demo-v3`. Phần bàn giao bao phủ các khâu chính của dự án. |
-| **Nguyễn Hoàng Anh Khoa** | `2305CT0458` | `████████░░` **80%** | Bổ sung 5.369 đánh giá công khai cho v2 và v3; cập nhật mã nhập và chuẩn bị dữ liệu, kiểm thử nguồn v2, Data Card và tên nguồn v3 trên web. Phần dữ liệu bổ sung được dùng để huấn luyện `demo-v3`. |
-| **Trần Trung Nguyên** (`nguyenoder`) | `2305CT0351` | `███████░░░` **70%** | Bàn giao báo cáo DOCX và slide PPTX CT07PM; cập nhật README, hướng dẫn bảo vệ và checklist nộp bài. Phần bàn giao phục vụ trực tiếp bản nộp. Được phân công phụ trách demo và kiểm thử web. |
-| **Trần Tuấn Anh** | `2305CT0418` | `██▌░░░░░░░` **25%** | Được phân công đối chiếu nguồn, rà nhãn và thông tin riêng tư, soát tài liệu dữ liệu và EDA. |
+| **Hồ Huy Hoàng** (`hohuyhoang308`) | `2305CT0393` | `[====================]` **100%** | Xây quy trình chuẩn bị và chia tập dữ liệu, phân tích dữ liệu (EDA), huấn luyện và đánh giá mô hình. Triển khai demo Streamlit ban đầu và chuyển sang React + FastAPI; bổ sung kiểm thử, CI, đóng gói và tích hợp `demo-v3`. Phần bàn giao bao phủ các khâu chính của dự án. |
+| **Nguyễn Hoàng Anh Khoa** (`edacall199`) | `2305CT0458` | `[================----]` **80%** | Bổ sung 5.369 đánh giá công khai cho v2 và v3; cập nhật mã nhập và chuẩn bị dữ liệu, kiểm thử nguồn v2, Data Card và tên nguồn v3 trên web. Phần dữ liệu bổ sung được dùng để huấn luyện `demo-v3`. |
+| **Trần Trung Nguyên** (`nguyenoder`) | `2305CT0351` | `[==============------]` **70%** | Bàn giao báo cáo DOCX và slide PPTX CT07PM; cập nhật README, hướng dẫn bảo vệ và checklist nộp bài. Phần bàn giao phục vụ trực tiếp bản nộp. Được phân công phụ trách demo và kiểm thử web. |
+| **Trần Tuấn Anh** | `2305CT0418` | `[=====---------------]` **25%** | Rà soát bản nộp với hỗ trợ của Claude (`e3547ee`): bổ sung tùy chọn tái tạo đúng tập v1, thêm kiểm thử và đồng bộ báo cáo, slide với kết quả v1. Được phân công đối chiếu nguồn, rà nhãn và thông tin riêng tư, soát tài liệu dữ liệu và EDA. |
 
 ## Tổng quan dự án
 
